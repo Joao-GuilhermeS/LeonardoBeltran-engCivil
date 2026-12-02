@@ -1,0 +1,24 @@
+---
+import { navigation, site } from '../data/site';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/#inicio" aria-label={`${site.name} — início`}>
+      <span class="wordmark-mark" aria-hidden="true">LB</span>
+      <span class="wordmark-copy">
+        <strong>{site.name}</strong>
+        <span>{site.profession}</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <a class="header-cta" href="#contato">
+      <span>Vamos conversar</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>

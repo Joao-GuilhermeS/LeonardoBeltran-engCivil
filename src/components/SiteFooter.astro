@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="wordmark footer-wordmark" href="/#inicio" aria-label={`${site.name} — voltar ao início`}>
+      <span class="wordmark-mark" aria-hidden="true">LB</span>
+      <span class="wordmark-copy">
+        <strong>{site.name}</strong>
+        <span>{site.profession}</span>
+      </span>
+    </a>
+    <p>© {new Date().getFullYear()} {site.name}. Conteúdo sujeito à aprovação do cliente.</p>
+    <a class="back-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
