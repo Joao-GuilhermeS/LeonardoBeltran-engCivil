@@ -1,150 +1,126 @@
-# Briefing do site — Leonardo Beltran
+# Briefing do cliente — VERTH
 
-**Como preencher:** responda nos campos indicados. Se ainda não souber, escreva “a definir”. Anexe ou compartilhe materiais usando um canal combinado. Não envie senhas neste documento.
+**Como preencher:** responda nos campos. Se algo ainda estiver em aberto, escreva “a definir”. Os serviços incluídos hoje no código são exemplos provisórios. Não coloque senhas, tokens ou dados de acesso neste arquivo.
 
-## 1. Responsáveis e empresa
+## 1. Ideia e oferta da startup
 
-- Nome completo que deve aparecer no site:
-- Nome profissional ou nome da empresa:
-- Responsável pelas aprovações:
-- E-mail de contato público:
-- Telefone/WhatsApp público:
-- Cidade/estado e endereço (se aplicável):
-- Horário de atendimento:
-- Site ou redes sociais existentes:
+- Em uma frase, o que é a VERTH?
+- Qual problema específico de engenharia civil a VERTH resolve?
+- Como a VERTH gera valor: presta serviços diretamente, capta clientes para o engenheiro, conecta clientes a outros profissionais ou outro modelo?
+- Leonardo Beltran será o único profissional atendendo no início? Se não, quem mais poderá receber contatos?
+- Quais são os diferenciais verificáveis da solução?
+- Quais afirmações ainda não podem ser divulgadas (ex.: startup em validação, operação piloto)?
 
-## 2. Objetivo e público
+## 2. Público e conversão
 
-- Qual é o objetivo principal do site?
-- Qual ação você espera que o visitante realize?
-- Como você medirá o sucesso do site?
-- Quem são os clientes que deseja alcançar?
-- Quais necessidades desses clientes seus serviços atendem?
-- Qual é o diferencial que deseja destacar?
-- Quais concorrentes ou referências devemos conhecer? Inclua links e explique o que gosta ou não gosta.
+- Quem é o público prioritário? (pessoa física, condomínio, construtora, incorporadora, comércio, arquiteto, outro)
+- Quais necessidades/momentos fazem esse público procurar a VERTH?
+- Em quais cidades e regiões deve atender?
+- O principal objetivo do site é captar pedido de orçamento, iniciar uma conversa, vender outro produto ou mais de uma dessas ações?
+- A pessoa deve ver/selecionar primeiro uma categoria de serviço e depois ir ao WhatsApp? (sim/não/observações)
+- Qual texto deve aparecer na mensagem inicial do WhatsApp?
 
-## 3. Atuação profissional
+## 3. Catálogo de serviços
 
-- Quais serviços devem ser apresentados? Descreva cada um.
-- Quais serviços não devem ser divulgados?
-- Quais cidades ou regiões atende?
-- Quais setores ou tipos de projeto atende?
-- Quais formações, registros, certificações ou associações podem ser publicados? Informe o texto exato e envie comprovação/arquivo se necessário.
-- Há restrições de divulgação impostas por clientes, contratos ou parceiros?
+As categorias abaixo são exemplos de organização, não confirmação de que todos os serviços são oferecidos. Marque, edite ou remova cada item:
 
-## 4. Páginas e conteúdo
+- [ ] Projetos de engenharia — quais tipos, entregáveis e limites?
+- [ ] Acompanhamento de obras — qual frequência e responsabilidades?
+- [ ] Laudos e inspeções — quais tipos e condições?
+- [ ] Regularização — quais processos e cidades?
+- [ ] Orçamento e planejamento — quais entregáveis e etapas?
+- [ ] Consultoria técnica — em quais assuntos?
+- [ ] Outro serviço ou departamento:
 
-Marque as páginas desejadas:
+Para cada serviço confirmado, informe nome público, para quem serve, o que inclui, o que não inclui, região atendida e como será feita a primeira conversa.
 
-- [ ] Página inicial
-- [ ] Sobre/perfil profissional
-- [ ] Serviços
-- [ ] Projetos/portfólio
-- [ ] Depoimentos
-- [ ] Perguntas frequentes
-- [ ] Artigos/notícias
-- [ ] Contato
+## 4. WhatsApp e contato
+
+- Número público com DDI e DDD:
+- A conta é WhatsApp Business? (sim/não)
+- Quem responderá aos pedidos e em qual horário?
+- Os pedidos podem ser encaminhados diretamente a Leonardo Beltran?
+- E-mail alternativo:
+- Existe endereço público ou apenas atendimento por região?
+- Redes sociais oficiais da VERTH e do engenheiro:
+
+O número será colocado no código apenas após confirmação de que pode ser divulgado publicamente.
+
+## 5. Portfólio e perfil profissional
+
+Para cada trabalho autorizado para publicação:
+
+- Nome/título e tipo de projeto:
+- Local/ano que pode ser divulgado:
+- Papel exato de Leonardo Beltran no trabalho:
+- Resumo do escopo, desafio e solução aprovada:
+- Fotos, desenhos ou vídeo disponíveis:
+- Créditos das imagens:
+- A autorização do cliente/proprietário para divulgar imagens e informações está documentada? (sim/não/a confirmar)
+- Dados que devem ser omitidos:
+
+Perfil do profissional:
+
+- Nome e forma de apresentação:
+- Formação e instituição:
+- Registro profissional que pode ser exibido (CREA/UF, se aplicável):
+- Experiência, certificações e associações que podem ser divulgadas:
+- Especialidades confirmadas:
+
+## 6. Marca e linguagem
+
+- O nome público deve ser sempre “VERTH”? Existe complemento/slogan aprovado?
+- Existe manual de marca e tipografia além do SVG compartilhado?
+- Há variações do logo (horizontal, reduzida, clara/escura)?
+- Como a marca deve soar: técnica, próxima, premium, acessível, inovadora ou outra?
+- Quais termos/afirmações devemos evitar?
+- Revisores e aprovadores finais:
+
+## 7. Requisitos e integrações
+
+- [ ] Link contextual de WhatsApp por serviço
+- [ ] Formulário de contato
+- [ ] Google Maps/localização
+- [ ] Agendamento
+- [ ] Perfil da Empresa no Google
+- [ ] Analytics ou conversões
+- [ ] CRM/planilha de leads
 - [ ] Outra:
 
-- Quais páginas/seções são indispensáveis?
-- Quem fornecerá os textos?
-- Quem revisará e aprovará os textos?
-- Há palavras, expressões ou afirmações que devem ser evitadas?
+Para qualquer item marcado, explique finalidade, responsável, acesso disponível e custos recorrentes esperados.
 
-## 5. Projetos e imagens
+## 8. Busca, domínio e operação
 
-Para cada projeto que poderá aparecer, informe:
+- Termos que as pessoas usariam para encontrar cada serviço:
+- Cidades e bairros a priorizar em busca local:
+- Domínio atual ou desejado:
+- Quem controla o domínio/DNS?
+- Hospedagem e titular da conta:
+- Quem pagará domínio, hospedagem, WhatsApp/API e ferramentas externas?
+- Quem atualizará serviços e projetos após o lançamento?
+- Necessidade de suporte ou manutenção:
 
-- Nome ou título autorizado:
-- Local e ano (se puderem ser divulgados):
-- Tipo de serviço e participação do engenheiro:
-- Resumo do desafio, solução e resultado que pode ser publicado:
-- Fotos, plantas, vídeos ou documentos disponíveis:
-- Créditos de imagem/autoria:
-- Autorização de divulgação concedida pelo proprietário/cliente? (sim/não/a confirmar)
-- Informações confidenciais que devem ser omitidas:
+## 9. Privacidade e permissões
 
-Repita esta seção para cada projeto.
+- O site coletará dados fora do WhatsApp? Quais e com qual finalidade?
+- Há política de privacidade/termos aprovados?
+- Quem revisa os textos legais e requisitos profissionais?
+- Há contratos ou normas que restrinjam divulgação de obras/clientes?
+- Confirma que textos, fotos, logos e depoimentos compartilhados podem ser utilizados no site? (sim/não)
 
-## 6. Marca e referências visuais
+## 10. Cronograma, escopo e orçamento
 
-- Existe logotipo? Anexe arquivo vetorial ou imagem em alta resolução.
-- Existe manual de marca?
-- Cores e fontes da marca:
-- Fotos profissionais disponíveis?
-- O que o visual deve transmitir? (ex.: confiança, precisão, proximidade)
-- Há referências visuais de sites? O que deve ser aproveitado como inspiração?
-- Há cores, estilos ou elementos que devem ser evitados?
+- Data de lançamento desejada e motivo:
+- O que é indispensável para a primeira versão?
+- O que pode ficar para uma etapa posterior?
+- Faixa de investimento:
+- Número de ciclos de revisão previstos:
+- Contato principal e tempo esperado para retorno:
 
-## 7. Recursos e integrações
-
-Marque o que deseja:
-
-- [ ] Botão para WhatsApp
-- [ ] Formulário de contato/orçamento
-- [ ] Mapa/localização
-- [ ] Integração com redes sociais
-- [ ] Agendamento
-- [ ] Blog editável pelo cliente
-- [ ] Outro:
-
-- Quais dados o formulário deve solicitar?
-- Para qual e-mail os pedidos devem ser enviados?
-- Já usa CRM, agenda, analytics ou outra ferramenta? Informe qual.
-- Deseja editar páginas e projetos sem apoio técnico? (sim/não/a definir)
-
-## 8. Domínio, hospedagem e manutenção
-
-- Já possui domínio? Qual?
-- Quem controla o domínio e pode configurar o DNS?
-- Já possui hospedagem? Qual?
-- Quem será titular e responsável por custos recorrentes?
-- Precisa de manutenção após o lançamento? Que tipo e frequência?
-- Quem atualizará textos, imagens e projetos depois da entrega?
-
-Compartilhamento de acessos será feito separadamente e por método seguro; não inclua senhas, tokens ou códigos neste arquivo.
-
-## 9. Busca e divulgação
-
-- Quais termos as pessoas usariam para encontrar seus serviços?
-- Quais localidades devem ser priorizadas nos mecanismos de busca?
-- Há Perfil da Empresa no Google?
-- Já usa Google Analytics, Search Console, Meta Pixel ou ferramenta semelhante?
-- Há campanhas ou canais de divulgação que o site precisa apoiar?
-
-## 10. Privacidade e requisitos do setor
-
-- O site coletará dados pessoais? Quais e para qual finalidade?
-- Já possui política de privacidade, termos de uso ou aviso de cookies?
-- Quem fornecerá e aprovará esses textos?
-- Há requisitos profissionais, contratuais ou regulatórios que precisam aparecer no site?
-- Há alguma informação que não pode ser divulgada?
-
-## 11. Cronograma e aprovações
-
-- Data desejada para lançamento e motivo:
-- Há evento ou prazo comercial associado?
-- Quem será o contato principal durante o projeto?
-- Quem aprova estrutura, textos, visual e publicação?
-- Prazo esperado para enviar comentários e aprovações:
-- Datas em que os responsáveis estarão indisponíveis:
-
-## 12. Orçamento, escopo e manutenção
-
-- Faixa de orçamento aprovada:
-- Há limite de páginas, projetos ou funcionalidades?
-- O que é essencial para a primeira versão?
-- O que pode ficar para uma segunda etapa?
-- Há custos recorrentes já previstos (domínio, hospedagem, serviços externos)?
-
-## 13. Observações e confirmação
-
-- Outras informações importantes:
-- Materiais anexados/compartilhados:
-- A pessoa responsável confirma que tem autorização para compartilhar os textos, imagens, depoimentos, marcas e informações fornecidos? (sim/não)
+## Confirmação
 
 **Nome:**
 
 **Data:**
 
-**Aprovação/observações:**
+**Observações/aprovação:**

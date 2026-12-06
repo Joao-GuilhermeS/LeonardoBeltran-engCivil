@@ -4,10 +4,13 @@
 
 - [ ] Todas as informações profissionais foram confirmadas pelo cliente.
 - [ ] Nenhum texto de exemplo, placeholder ou dado fictício permanece.
+- [ ] Categorias, descrições, entregáveis e regiões do catálogo foram validados pelo engenheiro.
+- [ ] Todos os CTAs por serviço abrem o WhatsApp correto com texto contextual aprovado.
 - [ ] Projetos, imagens, marcas, créditos e depoimentos têm autorização documentada.
 - [ ] Navegação funciona por teclado e os estados de foco são visíveis.
 - [ ] Contraste, títulos, rótulos, links e texto alternativo foram revisados.
 - [ ] Layout foi conferido em larguras de celular, tablet e desktop.
+- [ ] Fotos do portfólio aparecem em cor em telas touch e ao passar o mouse/foco em desktop.
 - [ ] Botões e links levam ao destino correto.
 - [ ] Formulário (se houver) informa sucesso e erro e foi testado com envio real controlado.
 - [ ] Metadados sociais e descrição foram revisados.

@@ -4,13 +4,17 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 
 | ID | Decisão / hipótese | Status | Motivo / consequência |
 | --- | --- | --- | --- |
-| D-001 | Usar Astro para o site institucional inicial. | Aprovada como base técnica | Site predominantemente editorial e estático; reduz complexidade. |
-| D-002 | Usar TypeScript e CSS nativo, sem framework de UI neste início. | Aprovada como base técnica | Mantém a estrutura simples e facilita controlar o visual. |
-| D-003 | Considerar Vercel como hospedagem inicial. | A confirmar com cliente | Publicação depende de conta, domínio, DNS, titularidade e custos acordados. |
-| D-004 | Estruturar a primeira versão como página institucional com seções. | Provisória | Confirmar páginas e navegação no briefing. |
-| D-005 | Não adicionar banco de dados ou CMS antes de confirmar necessidade. | Aprovada como base técnica | Evita infraestrutura e manutenção sem requisito definido. |
-| D-006 | Usar direção visual industrial, clara e minimalista com acento laranja. | Provisória | Aguardar validação de marca, referências e preferência do cliente. |
-| D-007 | Não publicar projetos, credenciais ou depoimentos sem validação e autorização. | Regra do projeto | Evita informação inexata ou divulgação não autorizada. |
+| D-001 | A marca principal do produto é VERTH; Leonardo Beltran é o engenheiro responsável pela iniciativa. | Aprovada pelo cliente | Identidade e textos do site devem priorizar VERTH. |
+| D-002 | Usar Astro estático, TypeScript e CSS nativo para a primeira versão. | Aprovada como base técnica | Landing page e catálogo editorial não precisam de servidor ou banco neste início. |
+| D-003 | Usar carvão `#1A1A1A`, violeta `#7B2CBF` e degradês derivados do SVG VERTH. | Aprovada como direção | Ver tokens e limites em `design-system/verth/MASTER.md`. |
+| D-004 | Usar navegação enxuta inspirada na hierarquia da Linear. | Aprovada como referência | Referência de layout; não copiar componentes, textos ou identidade. |
+| D-005 | Mostrar fotos do portfólio em cinza e revelar cor no hover. | Aprovada como referência | Em touch, mostrar cor por padrão; a informação não pode depender do hover. |
+| D-006 | Principal fluxo: visitante escolhe serviço, lê resumo e conversa com o engenheiro pelo WhatsApp. | Aprovada | Link terá mensagem pré-preenchida com o serviço selecionado. Ativar após receber o número. |
+| D-007 | Exibir exemplos iniciais de catálogo (projetos, acompanhamento, laudos, regularização, orçamento/planejamento, consultoria). | Provisória aprovada para estrutura | O engenheiro deve confirmar nomes, escopo e disponibilidade antes da publicação. |
+| D-008 | Manter identidade profissional e escopo regulatório em aberto até validação. | A confirmar | Não afirmar formação, CREA, habilitação, especialidades ou áreas atendidas sem confirmação. |
+| D-009 | Não adicionar CMS, backend ou banco antes de confirmar necessidade. | Aprovada como base técnica | Reduz custo e manutenção da primeira versão. |
+| D-010 | Vercel é uma opção de hospedagem; não configurar produção ainda. | A confirmar | Domínio, titularidade, conta e custos precisam ser acordados. |
+| D-011 | Não publicar projetos, credenciais ou depoimentos sem validação e autorização. | Regra do projeto | Evita informação inexata ou divulgação sem consentimento. |
 
 ## Modelo para novas decisões
 

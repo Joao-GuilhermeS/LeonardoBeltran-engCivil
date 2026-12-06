@@ -9,8 +9,8 @@ interface Props {
 }
 
 const {
-  title = 'Leonardo Beltran | Engenharia Civil',
-  description = 'Site profissional de Leonardo Beltran, engenheiro civil.',
+  title = 'VERTH | Engenharia Civil',
+  description = 'Encontre serviços de engenharia civil e converse diretamente com o engenheiro responsável.',
 } = Astro.props;
 ---
 
@@ -21,6 +21,9 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <meta name="theme-color" content="#f5f4f0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>

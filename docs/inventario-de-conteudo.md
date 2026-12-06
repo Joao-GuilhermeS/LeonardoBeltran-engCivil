@@ -4,9 +4,11 @@ Use esta lista para acompanhar arquivos recebidos, revisão, autorização e des
 
 | Item | Recebido? | Aprovado? | Autorização de uso? | Local/destino | Observações |
 | --- | --- | --- | --- | --- | --- |
-| Logotipo | Não | Não | A confirmar | `public/images/brand/` | Preferir SVG/PDF vetorial e variações necessárias. |
+| Logotipo VERTH (arquivo recebido) | Sim | A confirmar | Fornecido pelo cliente | `public/images/brand/VERTH.svg` | Confirmar variação horizontal e versão para favicon, se existirem. |
 | Foto profissional | Não | Não | A confirmar | `public/images/profile/` | Confirmar crédito e uso. |
 | Imagens de projetos | Não | Não | A confirmar | `public/images/projects/<slug>/` | Registrar projeto, crédito, legendas e autorização. |
+| Categorias/descrições de serviços | Parcial (exemplos) | Não | A confirmar | `src/data/site.ts` | O engenheiro deve confirmar oferta, entregáveis, limites e regiões. |
+| WhatsApp público | Não | Não | A confirmar | `src/data/site.ts` | Incluir somente após confirmação de divulgação pública. |
 | Textos institucionais | Não | Não | A confirmar | `src/data/` | Não publicar sem aprovação. |
 | Depoimentos | Não | Não | A confirmar | Conteúdo do projeto | Confirmar texto final e consentimento. |
 | Política de privacidade | Não | Não | A confirmar | Rota a definir | Texto fornecido/aprovado pelo responsável. |

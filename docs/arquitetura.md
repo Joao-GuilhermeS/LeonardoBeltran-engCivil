@@ -1,34 +1,48 @@
-# Arquitetura do projeto
+# Arquitetura técnica — VERTH
 
 ## Visão geral
 
-O projeto começa como um site institucional estático em Astro. A maior parte do conteúdo é editorial e pode ser gerada durante o build, evitando servidor e banco de dados enquanto não houver uma necessidade funcional que os justifique.
+Site de marketing estático em Astro com TypeScript e CSS nativo. O conteúdo inicial é pequeno e editorial; gera-se o HTML durante o build e não há banco/API necessários para a navegação do catálogo. O WhatsApp recebe o lead diretamente e mantém a primeira versão operacional simples.
 
-## Organização
+## Estrutura e responsabilidades
 
-- `src/pages/`: páginas e rotas públicas.
-- `src/layouts/`: HTML compartilhado, idioma, metadados e estilos globais.
-- `src/components/`: navegação, rodapé, cartões e chamadas reutilizáveis.
-- `src/data/`: informações de marca, contatos e conteúdo que precisa de validação.
-- `src/styles/`: tokens visuais, reset e estilos globais.
-- `public/`: favicon e arquivos estáticos referenciados por URL.
-- `design-system/`: sistema visual e possíveis regras específicas de página.
-- `docs/`: documentação funcional e operacional.
+- `src/pages/`: página pública e futuras rotas de campanha/serviço aprovadas.
+- `src/layouts/BaseLayout.astro`: HTML semântico, idioma, metadados e layout comum.
+- `src/components/`: navbar, rodapé, cards e chamadas reutilizáveis.
+- `src/data/site.ts`: marca, serviços, telefone, projetos e função de mensagem contextual.
+- `src/styles/global.css`: tokens VERTH, layout responsivo, estados e interação visual.
+- `public/images/brand/VERTH.svg`: arte original entregue pelo cliente.
+- `public/images/projects/`: fotos otimizadas e aprovadas para portfólio.
+- `design-system/verth/`: identidade, paleta, degradês e padrões de interface.
+- `docs/`: escopo, briefing, pendências, decisões, roteiro e critérios de entrega.
 
-## Fluxo de dados
+## Modelos de conteúdo
 
-O conteúdo institucional deve ter uma fonte clara em `src/data/` ou, quando aprovado o volume e fluxo editorial, em coleções de conteúdo Astro (por exemplo, projetos em Markdown/MDX com metadados). A adoção de CMS só será decidida se o cliente precisar editar conteúdo sem suporte de desenvolvimento.
+### Serviço
 
-## Decisões de implementação
+Cada serviço tem `id`, `title` e `description`. A mesma categoria/objeto alimenta o card e o texto do WhatsApp, reduzindo divergência entre o que o visitante escolhe e o assunto da conversa.
 
-- HTML semântico e acessibilidade são requisitos de base.
-- Mobile-first, CSS responsivo e componentes pequenos.
-- Imagens devem ter autorização, texto alternativo e tamanho/formato adequados.
-- Formulários só serão considerados concluídos quando houver destino de envio, feedback de sucesso/erro e tratamento apropriado dos dados.
-- Não incluir segredos no código ou no Git.
-- Evitar dependências e JavaScript client-side sem necessidade observável.
-- A direção tipográfica usa Archivo e Space Grotesk como candidatas; nesta base há fallbacks locais para evitar dependência externa. Confirmar a escolha e a forma de carregamento (preferencialmente arquivos locais licenciados) antes do lançamento.
+### Projeto
 
-## Evolução
+Cada item do portfólio deve ter `title`, `category`, `location` (quando publicável), `image`, `imageAlt` e `summary`. Só entra após autorização de uso de imagens e aprovação do texto. Projetos podem futuramente ter páginas próprias se houver conteúdo e benefício suficientes.
 
-Adicionar backend, CMS, banco de dados ou renderização sob demanda apenas quando o briefing confirmar uma necessidade concreta (login, agendamento, dados ao vivo, edição pelo cliente ou automação). Registrar toda mudança relevante em `docs/decisoes.md`.
+## Fluxo do contato
+
+1. Visitante seleciona um card de serviço.
+2. O código gera `https://wa.me/<telefone>?text=<mensagem codificada>` com nome do serviço.
+3. O link abre em nova aba após o telefone ser confirmado e configurado.
+4. Sem número configurado, o CTA leva à seção de contato e o site sinaliza que o canal aguarda configuração.
+
+Não coletamos nem armazenamos leads na primeira versão. Se surgir requisito de formulário, CRM ou análise de conversão, definir campos, destino, retenção, consentimento e custos antes da implementação.
+
+## Desempenho e segurança
+
+- Evitar dependências de UI e JavaScript no cliente sem requisito comprovado.
+- Usar imagens WebP/AVIF ou SVG apropriados, dimensões responsivas e lazy loading abaixo da dobra.
+- Não carregar fontes externas enquanto a tipografia da marca não estiver confirmada.
+- Não incluir segredos, números privados ou dados de clientes no Git.
+- Configurar domínio e HTTPS na hospedagem aprovada; não manter um telefone fictício de exemplo.
+
+## Hospedagem
+
+Build estático Astro em `dist/`; Vercel é uma opção, sujeita à confirmação de domínio, conta, titularidade e custos. Não há configuração de produção neste momento.

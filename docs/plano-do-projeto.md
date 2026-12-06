@@ -1,47 +1,63 @@
-# Plano do projeto
+# Plano de construção — VERTH
 
-## Etapas
+## Estado atual
 
-### 0. Preparação — em andamento
+O repositório já tem a base Astro/TypeScript, marca VERTH aplicada, estrutura da landing page e documentação inicial. O catálogo contém exemplos; o número do WhatsApp, descrição final do produto e trabalhos do portfólio ainda aguardam validação do engenheiro. O site não está pronto para publicação.
 
-- [x] Criar repositório local a partir do GitHub vazio.
-- [x] Inicializar projeto Astro e instalar dependências.
-- [x] Criar estrutura base, documentação e direção visual inicial.
-- [ ] Fazer o primeiro commit e enviar ao repositório remoto.
+## Etapas de trabalho
 
-### 1. Descoberta e escopo — aguarda cliente
+### 0. Fundamentos técnicos e organização — concluída
 
-- [ ] Receber briefing preenchido e materiais.
-- [ ] Confirmar objetivo, público, serviços, regiões e chamada principal.
-- [ ] Confirmar páginas, funcionalidades e integrações.
-- [ ] Confirmar domínio, hospedagem, titularidade e responsável por custos.
-- [ ] Fechar escopo, prazo, orçamento e processo de aprovação.
+- [x] Confirmar o repositório e branch principal `main`.
+- [x] Inicializar Astro e TypeScript.
+- [x] Estruturar componentes, dados, estilos e documentação.
+- [x] Incorporar o ativo VERTH e registrar paleta/degradês.
+- [x] Preparar fluxo de CTA contextual para WhatsApp, sem ativar número inventado.
 
-### 2. Conteúdo e direção visual
+### 1. Descoberta do produto e conversão — andamento
 
-- [ ] Organizar textos, imagens, projetos e autorizações.
-- [ ] Confirmar identidade visual e referências.
-- [ ] Aprovar wireframe e conteúdo da página inicial.
+- [x] Registrar VERTH como startup de soluções/serviços de engenharia e geração de contato.
+- [ ] Definir proposta de valor em uma frase e limites do serviço da startup.
+- [ ] Confirmar se Leonardo é o único prestador que atenderá os pedidos inicialmente.
+- [ ] Validar segmentos prioritários e regiões atendidas.
+- [ ] Confirmar categorias, serviços, entregáveis e itens não oferecidos.
+- [ ] Receber o telefone/WhatsApp do engenheiro e aprovar a mensagem de contato.
 
-### 3. Implementação
+### 2. Conteúdo, marca e portfólio
 
-- [ ] Criar páginas e componentes conforme escopo aprovado.
-- [ ] Integrar formulário, WhatsApp, mapa ou ferramentas aprovadas.
-- [ ] Implementar metadados, compartilhamento social e SEO local conforme briefing.
-- [ ] Otimizar imagens e revisar acessibilidade e responsividade.
+- [x] Registrar referência visual e carregar o ativo fornecido.
+- [ ] Aprovar texto final do hero, perfil e descrições de serviço.
+- [ ] Receber credenciais/registro e texto que pode ser publicado.
+- [ ] Selecionar projetos, fotos, participação do engenheiro, créditos e autorizações.
+- [ ] Confirmar identidade tipográfica e eventuais variações do logo.
 
-### 4. Revisão e publicação
+### 3. Implementar experiência final
 
-- [ ] Compartilhar prévia para o cliente.
-- [ ] Consolidar correções incluídas no escopo e obter aprovação final.
-- [ ] Configurar hospedagem, domínio, DNS e variáveis de ambiente, se necessárias.
-- [ ] Publicar e conferir as rotas e formulários em produção.
-- [ ] Entregar instruções de manutenção e acessos acordados.
+- [x] Preparar a composição inicial: hero, serviços, portfólio, sobre e contato.
+- [ ] Refletir a hierarquia da navbar de referência em desktop e mobile.
+- [ ] Configurar cada serviço para abrir WhatsApp com assunto pré-preenchido.
+- [ ] Inserir projetos aprovados e efeito cinza → colorido para hover/foco.
+- [ ] Definir metadados, favicon e imagem de compartilhamento finais.
 
-## Dependências do cliente
+### 4. Revisão de qualidade
 
-O cronograma de implementação depende do recebimento de conteúdo, materiais com autorização de uso, decisões de escopo e feedback dentro dos prazos combinados. A data de lançamento só deve ser comprometida depois dessas dependências e do escopo estarem aprovados.
+- [ ] Verificar builds e links; validar a conversa do WhatsApp com o telefone final.
+- [ ] Revisar conteúdo e aparência em celular, tablet e desktop.
+- [ ] Revisar contraste, foco, rótulos, texto alternativo e redução de movimento.
+- [ ] Otimizar fotos do portfólio e avaliar tamanho do bundle/recursos externos.
+- [ ] Obter aprovação do engenheiro para publicação.
 
-## Critério de conclusão
+### 5. Domínio, publicação e manutenção
 
-O site estará pronto quando todas as páginas e funcionalidades aprovadas estiverem implementadas, o conteúdo e os ativos tiverem aprovação do cliente, as revisões previstas tiverem sido concluídas e a versão publicada estiver acessível no domínio acordado.
+- [ ] Definir conta de hospedagem, domínio, titularidade e responsável por custos.
+- [ ] Configurar preview e fluxo de publicação aprovado.
+- [ ] Publicar no domínio combinado e conferir a experiência real.
+- [ ] Entregar instruções de atualização e definir suporte/manutenção.
+
+## Gestão no GitHub
+
+Manter uma issue para cada bloco entregável, usar `enhancement` para implementação e `documentation` para conteúdo/decisões. Fechar uma issue quando o critério de aceite estiver satisfeito e referenciar o número no commit/PR. Começar pela validação da oferta e do WhatsApp, pois esses dados determinam o conteúdo e a chamada comercial.
+
+## Critério para lançamento
+
+Publicar somente depois que escopo de serviços, telefone, textos, fotos e permissões estiverem confirmados; os CTAs estiverem testados; a página passar pelas revisões de acessibilidade/responsividade; e o engenheiro aprovar a versão final.

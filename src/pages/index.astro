@@ -1,126 +1,136 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { draftServices, projects, site } from '../data/site';
+import { projects, serviceCategories, serviceWhatsAppLink, site } from '../data/site';
 
 const hasProjects = projects.length > 0;
 ---
 
-<BaseLayout title={`${site.name} | ${site.profession}`} description={site.description}>
-  <section class="hero section" id="inicio" aria-labelledby="hero-title">
+<BaseLayout title="VERTH | Serviços de Engenharia Civil" description={site.description}>
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Engenharia civil · Portfólio profissional</p>
-        <h1 id="hero-title">Projetos bem planejados começam com <em>clareza.</em></h1>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> VERTH · Engenharia civil</p>
+        <h1 id="hero-title">Encontre o serviço de engenharia que você <span>precisa.</span></h1>
         <p class="hero-description">
-          Este espaço apresentará a atuação, os serviços e os projetos de {site.name}. O conteúdo final será definido com base no briefing aprovado.
+          Explore as áreas de atuação, conheça trabalhos de {site.engineer} e inicie uma conversa direta sobre o seu projeto.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contato">Fale sobre seu projeto <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#projetos">Conheça os projetos <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#servicos">Explorar serviços</a>
+          <a class="button button-secondary" href="#projetos">Ver portfólio</a>
         </div>
-        <p class="draft-note"><span aria-hidden="true">●</span> Estrutura inicial — conteúdo aguardando validação</p>
+        <p class="draft-note">Catálogo inicial com exemplos de serviços, sujeito à confirmação do engenheiro.</p>
       </div>
 
-      <div class="hero-art" aria-label="Ilustração abstrata de linhas de projeto arquitetônico" role="img">
-        <div class="art-topline"><span>ESTUDO / 00</span><span>ESCALA 1:100</span></div>
-        <svg class="blueprint" viewBox="0 0 560 560" fill="none" aria-hidden="true">
-          <path d="M82 397V173l104-61 103 61v224H82Z" />
-          <path d="M186 112v285m103-224 103-59 86 50v233H289" />
-          <path d="M82 224h207M82 334h207M186 112l103 61 103-59M392 114v283" />
-          <path d="M117 397v-85h52v85m67 0V267h53v130m103 0V236h55v161" />
-          <path class="blueprint-accent" d="M61 438h360m-335-24v48m312-48v48M457 102v295m-18-271h36m-36 247h36" />
-          <circle cx="392" cy="114" r="8" />
-        </svg>
-        <div class="art-caption"><span>01</span><span>Imagem e projeto de referência a definir</span></div>
-        <span class="art-stamp" aria-hidden="true">LB</span>
+      <div class="hero-visual" role="img" aria-label="Identidade visual da VERTH em carvão e violeta">
+        <div class="visual-glow" aria-hidden="true"></div>
+        <img class="brand-art" src="/images/brand/VERTH.svg" alt="" width="500" height="500" fetchpriority="high" />
+        <span class="visual-caption">Engenharia, planejamento e execução</span>
       </div>
     </div>
-    <div class="hero-index" aria-hidden="true">01 / 04</div>
+    <a class="scroll-cue" href="#servicos">Veja as soluções</a>
   </section>
 
-  <section class="intro-strip" aria-label="Resumo">
-    <div class="container intro-strip-inner">
-      <span>Engenharia Civil</span>
-      <span class="strip-separator" aria-hidden="true"></span>
-      <span>Atuação e regiões a confirmar</span>
-      <span class="strip-separator" aria-hidden="true"></span>
-      <span>Projetos sob aprovação</span>
-    </div>
-  </section>
-
-  <section class="section about-section" id="sobre" aria-labelledby="about-title">
-    <div class="container about-grid">
-      <div class="section-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> 01 — Perfil</p>
-        <h2 id="about-title">Engenharia construída com <em>intenção.</em></h2>
-      </div>
-      <div class="about-copy">
-        <p class="large-copy">A apresentação profissional de {site.name} será escrita a partir da sua trajetória, especialidades e forma de trabalho.</p>
-        <p>Formação, experiência, registros profissionais e diferenciais serão inseridos somente após confirmação e aprovação do cliente.</p>
-        <a class="text-link" href="#contato">Conheça a atuação <span aria-hidden="true">↗</span></a>
-      </div>
+  <section class="trust-strip" aria-label="Sobre a VERTH">
+    <div class="container trust-inner">
+      <span>Uma iniciativa de {site.engineer}</span>
+      <span>Serviços de engenharia civil</span>
+      <span>Contato direto pelo WhatsApp</span>
     </div>
   </section>
 
   <section class="section services-section" id="servicos" aria-labelledby="services-title">
     <div class="container">
-      <div class="section-heading section-heading-row">
+      <div class="section-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> 02 — Atuação</p>
-          <h2 id="services-title">Serviços com foco <em>no essencial.</em></h2>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Encontre seu serviço</p>
+          <h2 id="services-title">Da sua necessidade ao <span>próximo passo.</span></h2>
         </div>
-        <p class="section-aside">A lista final será ajustada às especialidades, ao público e às regiões de atendimento confirmadas.</p>
+        <p class="section-intro">Escolha uma área para entender o tipo de apoio e iniciar uma conversa já com o assunto identificado.</p>
       </div>
-      <div class="service-list">
-        {draftServices.map((service) => (
-          <article class="service-item">
-            <span class="service-number">{service.number}</span>
-            <div><h3>{service.title}</h3><p>{service.description}</p></div>
-            <span class="service-arrow" aria-hidden="true">↗</span>
-          </article>
-        ))}
+
+      <div class="service-grid">
+        {serviceCategories.map((service) => {
+          const whatsappLink = serviceWhatsAppLink(service);
+          return (
+            <article class="service-card">
+              <span class="service-marker" aria-hidden="true"></span>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <a
+                class="service-link"
+                href={whatsappLink ?? '#contato'}
+                target={whatsappLink ? '_blank' : undefined}
+                rel={whatsappLink ? 'noreferrer' : undefined}
+              >
+                {whatsappLink ? 'Conversar sobre este serviço' : 'Ver como entrar em contato'}
+              </a>
+            </article>
+          );
+        })}
       </div>
+      <p class="catalog-note">As categorias acima são exemplos de estrutura e precisam ser confirmadas pelo engenheiro antes da publicação.</p>
     </div>
   </section>
 
-  <section class="section projects-section" id="projetos" aria-labelledby="projects-title">
+  <section class="section portfolio-section" id="projetos" aria-labelledby="portfolio-title">
     <div class="container">
-      <div class="section-heading section-heading-row">
+      <div class="section-heading">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span> 03 — Portfólio</p>
-          <h2 id="projects-title">Projetos que ganham <em>forma.</em></h2>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Portfólio</p>
+          <h2 id="portfolio-title">Trabalho que fala <span>por si.</span></h2>
         </div>
-        <p class="section-aside">Imagens e descrições serão publicadas após validação de conteúdo, créditos e autorização de uso.</p>
+        <p class="section-intro">Projetos, contexto e imagens reais mostram o cuidado aplicado em cada etapa da engenharia.</p>
       </div>
+
       {hasProjects ? (
         <div class="project-grid">
           {projects.map((project) => (
             <article class="project-card">
-              <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              <div class="project-image-wrap">
+                <img src={project.image} alt={project.imageAlt} loading="lazy" />
+              </div>
               <div class="project-meta"><span>{project.category}</span><span>{project.location}</span></div>
               <h3>{project.title}</h3>
+              <p>{project.summary}</p>
             </article>
           ))}
         </div>
       ) : (
-        <div class="project-empty">
-          <div class="empty-mark" aria-hidden="true">+</div>
-          <p>Área reservada para projetos autorizados</p>
-          <span>Os estudos de caso serão adicionados após o recebimento dos materiais.</span>
+        <div class="portfolio-empty">
+          <div class="portfolio-empty-art" aria-hidden="true"><span>VERTH</span></div>
+          <div>
+            <h3>Os primeiros projetos entram aqui.</h3>
+            <p>Vamos incluir trabalhos selecionados, com descrição e imagens aprovadas para divulgação.</p>
+          </div>
         </div>
       )}
+      <p class="catalog-note">Cada projeto precisa de descrição aprovada e autorização para uso de imagens e informações.</p>
+    </div>
+  </section>
+
+  <section class="section about-section" id="sobre" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="about-heading">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Sobre a VERTH</p>
+        <h2 id="about-title">Engenharia civil, <span>mais acessível.</span></h2>
+      </div>
+      <div class="about-copy">
+        <p>A VERTH está sendo desenvolvida por {site.engineer} para apresentar soluções de engenharia civil e facilitar o caminho entre encontrar um serviço e conversar com o profissional responsável.</p>
+        <p>O perfil, a experiência e as áreas de atuação serão detalhados depois da validação das informações do engenheiro.</p>
+        <a class="text-link" href="#contato">Converse com o engenheiro</a>
+      </div>
     </div>
   </section>
 
   <section class="contact-section" id="contato" aria-labelledby="contact-title">
     <div class="container contact-grid">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> 04 — Contato</p>
-        <h2 id="contact-title">Vamos conversar sobre <em>seu projeto?</em></h2>
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Próximo passo</p>
+        <h2 id="contact-title">Conte o que você precisa <span>resolver.</span></h2>
       </div>
       <div class="contact-copy">
-        <p>Os canais de contato e o formulário serão configurados assim que os dados e o fluxo de atendimento forem confirmados.</p>
-        <span class="button button-light is-disabled" aria-disabled="true">Contato a configurar <span aria-hidden="true">↗</span></span>
+        <p>Escolha o serviço de interesse e fale diretamente com {site.engineer} pelo WhatsApp. O número será conectado aqui após confirmação.</p>
+        <a class="button button-light" href="#servicos">Escolher um serviço</a>
       </div>
     </div>
   </section>

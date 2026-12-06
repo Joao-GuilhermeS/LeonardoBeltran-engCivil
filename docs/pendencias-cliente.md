@@ -1,46 +1,43 @@
-# Pendências para o cliente
+# Pendências para iniciar a versão comercial
 
-Atualize o estado de cada item quando houver resposta. Não trate uma hipótese como conteúdo aprovado.
+## Oferta e posicionamento
 
-## Identidade e objetivo
+- [x] Marca VERTH e intenção de captar clientes para serviços de engenharia civil.
+- [x] Ação pretendida: encontrar serviço e seguir ao contato do engenheiro.
+- [ ] Descrever a proposta de valor da VERTH em uma frase aprovada.
+- [ ] Confirmar como a startup opera e se Leonardo será o único profissional que recebe leads.
+- [ ] Definir segmentos prioritários e áreas geográficas.
 
-- [ ] Nome exato e forma de apresentação profissional.
-- [ ] Objetivo principal do site e ação desejada do visitante.
-- [ ] Público-alvo, diferencial e concorrentes/referências.
-- [ ] Identidade visual, logo, cores, fontes e fotos.
+## Conversão
 
-## Atuação e conteúdo
+- [x] Usar uma rota de WhatsApp contextual por serviço.
+- [ ] Receber número público com DDI/DDD.
+- [ ] Aprovar mensagem inicial, horário de atendimento e pessoa que responderá.
+- [ ] Confirmar se haverá e-mail/formulário como alternativa.
 
-- [ ] Lista e descrição de serviços confirmados.
-- [ ] Formação, registro profissional, certificações e texto aprovado.
-- [ ] Cidades/regiões atendidas.
-- [ ] Textos de apresentação, serviços e contato.
-- [ ] Projetos com descrição, imagens, créditos e autorização de divulgação.
-- [ ] Depoimentos com autorização, se houver.
+## Catálogo inicial — confirmar, editar ou remover
 
-## Funcionalidades
+- [ ] Projetos de engenharia.
+- [ ] Acompanhamento de obras.
+- [ ] Laudos e inspeções.
+- [ ] Regularização.
+- [ ] Orçamento e planejamento.
+- [ ] Consultoria técnica.
+- [ ] Outros departamentos/serviços:
+- [ ] Para cada serviço: entregáveis, exclusões, público e cidades/regiões.
 
-- [ ] Preferência por WhatsApp, formulário ou ambos.
-- [ ] Dados pedidos pelo formulário e destinatário das mensagens.
-- [ ] Agendamento, mapa, redes sociais ou ferramentas de terceiros.
-- [ ] Necessidade de edição autônoma de conteúdo/CMS.
+## Conteúdo e portfólio
 
-## Infraestrutura e operação
+- [ ] Perfil e bio aprovados de Leonardo Beltran.
+- [ ] Formação, CREA/UF, certificados e especialidades a publicar.
+- [ ] Lista de projetos, papel exato do engenheiro, descrições e datas.
+- [ ] Fotos otimizadas, créditos e autorizações de clientes.
+- [ ] Logo/brandbook e tipografia oficial, se houver além do SVG.
 
-- [ ] Domínio atual ou desejado e acesso administrativo/DNS.
-- [ ] Conta e preferência de hospedagem; responsável por custos.
-- [ ] Responsável principal e aprovadores.
-- [ ] Prazo de lançamento e tempo de retorno para feedback.
-- [ ] Necessidade de manutenção e responsável por atualizações.
+## Operação e lançamento
 
-## Privacidade e divulgação
-
-- [ ] Quais dados pessoais serão coletados e para qual finalidade.
-- [ ] Política de privacidade/termos/cookies e responsável pela aprovação.
-- [ ] Restrições contratuais ou regulatórias de divulgação.
-
-## Acordos do projeto
-
-- [ ] Escopo final, entregáveis, limites de revisão e itens fora de escopo.
-- [ ] Orçamento e forma de pagamento.
-- [ ] Titularidade do código e ativos na entrega.
+- [ ] Domínio, titularidade e acesso a DNS.
+- [ ] Hospedagem, conta titular e custos recorrentes.
+- [ ] Responsável pela revisão e data-alvo de lançamento.
+- [ ] Analytics/CRM e regras de privacidade, se necessários.
+- [ ] Aprovador final do conteúdo e do site.
