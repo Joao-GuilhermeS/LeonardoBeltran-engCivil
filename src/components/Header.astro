@@ -1,0 +1,165 @@
+---
+import { contactLink, navigation, site } from '../data/site';
+
+const contactHref = contactLink('Olá! Encontrei a VERTH pelo site e gostaria de conversar.');
+const hasWhatsApp = contactHref.startsWith('https://wa.me/');
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="VERTH — início">
+      <svg class="brand-mark" viewBox="0 0 164 44" role="img" aria-labelledby="verth-logo-title">
+        <title id="verth-logo-title">VERTH Engenharia Civil</title>
+        <defs>
+          <linearGradient id="header-arc-gradient" x1="0" y1="28" x2="164" y2="44" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7B2CBF" />
+            <stop offset=".55" stop-color="#C77DFF" />
+            <stop offset="1" stop-color="#512078" />
+          </linearGradient>
+        </defs>
+        <text x="0" y="27" class="brand-word">VERTH</text>
+        <path d="M1 34C47 34 111 44 162 34" />
+        <path d="M2 41C48 31 111 30 161 39" />
+      </svg>
+      <span class="brand-descriptor">Engenharia civil</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="Abrir navegação">Menu</summary>
+      <nav aria-label="Navegação móvel">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </details>
+
+    <a
+      class="header-cta"
+      href={contactHref}
+      target={hasWhatsApp ? '_blank' : undefined}
+      rel={hasWhatsApp ? 'noreferrer' : undefined}
+      aria-label={hasWhatsApp ? 'Conversar pelo WhatsApp' : site.contactPendingLabel}
+    >
+      <span>{hasWhatsApp ? 'Falar com engenheiro' : 'Contato provisório'}</span>
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+        <path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 20;
+    inset: 0 0 auto;
+    border-bottom: 1px solid var(--verth-line);
+    background: rgb(26 26 26 / 75%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .header-inner {
+    display: flex;
+    min-height: var(--header-height);
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .brand { display: inline-flex; min-width: max-content; align-items: center; gap: .9rem; }
+  .brand-mark { display: block; width: 126px; height: 42px; overflow: visible; }
+  .brand-word { fill: var(--verth-text); font: 600 26px/1 var(--font-ui); letter-spacing: 4px; }
+  .brand-mark path { fill: none; stroke: url(#header-arc-gradient); stroke-width: 1.1; }
+  .brand-descriptor { padding-left: .9rem; border-left: 1px solid var(--verth-line); color: var(--verth-muted); font-size: .78rem; }
+
+  .main-nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); }
+  .main-nav a, .mobile-menu nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--verth-muted);
+    font-size: .88rem;
+    transition: color 180ms var(--motion-precise);
+  }
+  .main-nav a:hover, .mobile-menu nav a:hover { color: var(--verth-text); }
+
+  .header-cta {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    padding: .55rem .9rem;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: .35rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 2%));
+    box-shadow: var(--verth-highlight-edge);
+    color: var(--verth-text);
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 220ms var(--motion-precise), background-color 220ms var(--motion-precise), box-shadow 220ms var(--motion-precise);
+  }
+  .header-cta:hover { border-color: rgb(123 44 191 / 65%); box-shadow: 0 0 22px rgb(123 44 191 / 14%), var(--verth-highlight-edge); }
+  .header-cta svg { width: 17px; height: 17px; color: var(--verth-lilac); }
+  .mobile-menu { display: none; }
+
+  @media (max-width: 820px) {
+    .header-inner { gap: .8rem; }
+    .main-nav { display: none; }
+    .mobile-menu { position: relative; display: block; margin-left: auto; }
+    .mobile-menu summary {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      padding: .45rem .72rem;
+      border: 1px solid var(--verth-line);
+      border-radius: .3rem;
+      color: var(--verth-text);
+      cursor: pointer;
+      font-size: .82rem;
+      list-style: none;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary::after {
+      width: 7px;
+      height: 7px;
+      margin-left: .55rem;
+      transform: translateY(-2px) rotate(45deg);
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      content: '';
+    }
+    .mobile-menu nav {
+      position: absolute;
+      top: calc(100% + .65rem);
+      right: 0;
+      display: grid;
+      min-width: 180px;
+      gap: .15rem;
+      padding: .55rem;
+      border: 1px solid var(--verth-line);
+      border-radius: .45rem;
+      background: rgb(30 30 34 / 96%);
+      box-shadow: 0 18px 50px rgb(0 0 0 / 42%);
+    }
+    .mobile-menu nav a { padding-inline: .7rem; border-radius: .25rem; }
+    .mobile-menu nav a:hover { background: rgb(123 44 191 / 13%); }
+  }
+
+  @media (max-width: 520px) {
+    .header-inner { gap: .5rem; }
+    .brand { gap: .5rem; }
+    .brand-mark { width: 99px; }
+    .brand-descriptor { display: none; }
+    .header-cta { gap: .35rem; padding-inline: .6rem; font-size: .74rem; }
+    .header-cta svg { width: 15px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .main-nav a, .mobile-menu nav a, .header-cta { transition: none; }
+  }
+</style>

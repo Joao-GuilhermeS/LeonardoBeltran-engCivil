@@ -1,137 +1,77 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { projects, serviceCategories, serviceWhatsAppLink, site } from '../data/site';
-
-const hasProjects = projects.length > 0;
+import Hero from '../components/Hero.astro';
+import { site } from '../data/site';
 ---
 
-<BaseLayout title="VERTH | Serviços de Engenharia Civil" description={site.description}>
-  <section class="hero" id="inicio" aria-labelledby="hero-title">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> VERTH · Engenharia civil</p>
-        <h1 id="hero-title">Encontre o serviço de engenharia que você <span>precisa.</span></h1>
-        <p class="hero-description">
-          Explore as áreas de atuação, conheça trabalhos de {site.engineer} e inicie uma conversa direta sobre o seu projeto.
-        </p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#servicos">Explorar serviços</a>
-          <a class="button button-secondary" href="#projetos">Ver portfólio</a>
-        </div>
-        <p class="draft-note">Catálogo inicial com exemplos de serviços, sujeito à confirmação do engenheiro.</p>
-      </div>
+<BaseLayout title="VERTH | Engenharia Civil" description={site.description}>
+  <Hero />
 
-      <div class="hero-visual" role="img" aria-label="Identidade visual da VERTH em carvão e violeta">
-        <div class="visual-glow" aria-hidden="true"></div>
-        <img class="brand-art" src="/images/brand/VERTH.svg" alt="" width="500" height="500" fetchpriority="high" />
-        <span class="visual-caption">Engenharia, planejamento e execução</span>
-      </div>
-    </div>
-    <a class="scroll-cue" href="#servicos">Veja as soluções</a>
-  </section>
-
-  <section class="trust-strip" aria-label="Sobre a VERTH">
-    <div class="container trust-inner">
-      <span>Uma iniciativa de {site.engineer}</span>
-      <span>Serviços de engenharia civil</span>
-      <span>Contato direto pelo WhatsApp</span>
-    </div>
-  </section>
-
-  <section class="section services-section" id="servicos" aria-labelledby="services-title">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Encontre seu serviço</p>
-          <h2 id="services-title">Da sua necessidade ao <span>próximo passo.</span></h2>
-        </div>
-        <p class="section-intro">Escolha uma área para entender o tipo de apoio e iniciar uma conversa já com o assunto identificado.</p>
-      </div>
-
-      <div class="service-grid">
-        {serviceCategories.map((service) => {
-          const whatsappLink = serviceWhatsAppLink(service);
-          return (
-            <article class="service-card">
-              <span class="service-marker" aria-hidden="true"></span>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <a
-                class="service-link"
-                href={whatsappLink ?? '#contato'}
-                target={whatsappLink ? '_blank' : undefined}
-                rel={whatsappLink ? 'noreferrer' : undefined}
-              >
-                {whatsappLink ? 'Conversar sobre este serviço' : 'Ver como entrar em contato'}
-              </a>
-            </article>
-          );
-        })}
-      </div>
-      <p class="catalog-note">As categorias acima são exemplos de estrutura e precisam ser confirmadas pelo engenheiro antes da publicação.</p>
-    </div>
-  </section>
-
-  <section class="section portfolio-section" id="projetos" aria-labelledby="portfolio-title">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Portfólio</p>
-          <h2 id="portfolio-title">Trabalho que fala <span>por si.</span></h2>
-        </div>
-        <p class="section-intro">Projetos, contexto e imagens reais mostram o cuidado aplicado em cada etapa da engenharia.</p>
-      </div>
-
-      {hasProjects ? (
-        <div class="project-grid">
-          {projects.map((project) => (
-            <article class="project-card">
-              <div class="project-image-wrap">
-                <img src={project.image} alt={project.imageAlt} loading="lazy" />
-              </div>
-              <div class="project-meta"><span>{project.category}</span><span>{project.location}</span></div>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <div class="portfolio-empty">
-          <div class="portfolio-empty-art" aria-hidden="true"><span>VERTH</span></div>
-          <div>
-            <h3>Os primeiros projetos entram aqui.</h3>
-            <p>Vamos incluir trabalhos selecionados, com descrição e imagens aprovadas para divulgação.</p>
-          </div>
-        </div>
-      )}
-      <p class="catalog-note">Cada projeto precisa de descrição aprovada e autorização para uso de imagens e informações.</p>
-    </div>
-  </section>
-
-  <section class="section about-section" id="sobre" aria-labelledby="about-title">
-    <div class="container about-grid">
-      <div class="about-heading">
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Sobre a VERTH</p>
-        <h2 id="about-title">Engenharia civil, <span>mais acessível.</span></h2>
-      </div>
-      <div class="about-copy">
-        <p>A VERTH está sendo desenvolvida por {site.engineer} para apresentar soluções de engenharia civil e facilitar o caminho entre encontrar um serviço e conversar com o profissional responsável.</p>
-        <p>O perfil, a experiência e as áreas de atuação serão detalhados depois da validação das informações do engenheiro.</p>
-        <a class="text-link" href="#contato">Converse com o engenheiro</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact-section" id="contato" aria-labelledby="contact-title">
-    <div class="container contact-grid">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Próximo passo</p>
-        <h2 id="contact-title">Conte o que você precisa <span>resolver.</span></h2>
-      </div>
+  <section class="contact-placeholder" id="contato" aria-labelledby="contact-title">
+    <div class="container contact-panel">
       <div class="contact-copy">
-        <p>Escolha o serviço de interesse e fale diretamente com {site.engineer} pelo WhatsApp. O número será conectado aqui após confirmação.</p>
-        <a class="button button-light" href="#servicos">Escolher um serviço</a>
+        <p class="contact-index">VERTH <span>///</span> PRÓXIMO PASSO</p>
+        <h2 id="contact-title">{site.contactTitle}</h2>
+        <p>{site.contactDescription}</p>
       </div>
+      <a class="contact-action" href="#contact-status">
+        Contato em validação
+        <span aria-hidden="true">↗</span>
+      </a>
+      <p class="contact-status" id="contact-status" role="status">{site.contactPendingLabel}</p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .contact-placeholder {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4.5rem, 9vw, 7rem) 0;
+    border-top: 1px solid var(--verth-line);
+    background:
+      radial-gradient(ellipse at 88% 50%, rgb(81 32 120 / 18%), transparent 45%),
+      linear-gradient(180deg, var(--verth-ink), var(--verth-carbon));
+  }
+
+  .contact-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid var(--verth-line);
+    background: linear-gradient(145deg, rgb(255 255 255 / 3%), rgb(255 255 255 / 1%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 5%);
+  }
+
+  .contact-index {
+    margin-bottom: 1rem;
+    color: var(--verth-muted);
+    font: 500 .68rem/1.4 var(--font-mono);
+    letter-spacing: .13em;
+  }
+  .contact-index span { color: var(--verth-lilac); }
+  .contact-copy h2 { max-width: 680px; margin-bottom: .8rem; font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.08; }
+  .contact-copy > p:last-child { margin-bottom: 0; color: var(--verth-muted); }
+  .contact-action {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    gap: .9rem;
+    padding: .7rem 1rem;
+    border: 1px solid rgb(255 255 255 / 13%);
+    background: rgb(255 255 255 / 3%);
+    box-shadow: inset 0 1px rgb(255 255 255 / 6%);
+    font-size: .86rem;
+  }
+  .contact-action:hover { border-color: rgb(123 44 191 / 55%); }
+  .contact-action span { color: var(--verth-lilac); }
+  .contact-status { grid-column: 1 / -1; margin: -.6rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
+
+  @media (max-width: 640px) {
+    .contact-panel { grid-template-columns: 1fr; align-items: start; gap: 1.5rem; }
+    .contact-status { grid-column: auto; margin-top: -.7rem; }
+  }
+</style>

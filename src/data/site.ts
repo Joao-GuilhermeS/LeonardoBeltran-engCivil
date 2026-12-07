@@ -1,18 +1,30 @@
 export const site = {
   name: 'VERTH',
   engineer: 'Leonardo Beltran',
-  description:
-    'Encontre serviços de engenharia civil, conheça trabalhos e converse diretamente com o engenheiro responsável.',
+  description: 'Engenharia civil com clareza, precisão e responsabilidade em cada etapa.',
+  heroKicker: 'Engenharia civil / soluções técnicas',
+  heroTitle: ['Engenharia civil,', 'para construir melhor.'],
+  heroDescription: 'A VERTH conecta pessoas a soluções de engenharia com clareza, precisão e responsabilidade em cada etapa do projeto.',
+  heroPrimaryLabel: 'Conversar sobre um projeto',
+  heroSecondaryLabel: 'Ver contato provisório',
+  contactMessage: 'Olá! Encontrei a VERTH pelo site e gostaria de conversar.',
+  contactTitle: 'Vamos conversar sobre o seu projeto.',
+  contactDescription: 'O canal direto será ativado assim que os dados de contato forem confirmados.',
   whatsappNumber: '', // TODO: incluir DDI + DDD + número, apenas dígitos, após validação.
+  contactFallback: '#contato',
+  contactPendingLabel: 'Contato provisório: dados do WhatsApp aguardam validação.',
   email: '', // TODO: confirmar se haverá um e-mail público.
   location: '', // TODO: confirmar cidades e regiões atendidas.
 } as const;
 
 export const navigation = [
-  { label: 'Serviços', href: '#servicos' },
-  { label: 'Portfólio', href: '#projetos' },
-  { label: 'Sobre', href: '#sobre' },
+  { label: 'Início', href: '#inicio' },
+  { label: 'Contato', href: '#contato' },
 ] as const;
+
+export function contactLink(message: string): string {
+  return createWhatsAppLink(message) ?? site.contactFallback;
+}
 
 /**
  * Exemplos de catálogo aprovados para a estrutura inicial.

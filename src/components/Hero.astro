@@ -1,0 +1,523 @@
+---
+import { contactLink, site } from '../data/site';
+
+const contactHref = contactLink(site.contactMessage);
+const hasWhatsApp = contactHref.startsWith('https://wa.me/');
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <svg class="hero-arc-motif" viewBox="0 0 800 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="hero-arc-gradient" x1="70" y1="700" x2="760" y2="170" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#7B2CBF" stop-opacity="0" />
+        <stop offset=".48" stop-color="#C77DFF" />
+        <stop offset="1" stop-color="#7B2CBF" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path class="hero-arc-base" d="M34 104C280 182 453 324 762 790" />
+    <path class="hero-arc-base" d="M40 808C255 492 492 301 786 112" />
+    <path class="hero-arc-beam" d="M40 808C255 492 492 301 786 112" />
+  </svg>
+
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="hero-kicker" data-reveal style="--reveal-order: 0">
+        <span class="hero-kicker-mark" aria-hidden="true"></span>
+        {site.heroKicker}
+      </p>
+
+      <h1 id="hero-title" class="hero-title">
+        <span class="hero-title-mask" data-reveal style="--reveal-order: 1">
+          <span>{site.heroTitle[0]}</span>
+        </span>
+        <span class="hero-title-mask hero-title-highlight" data-reveal style="--reveal-order: 2">
+          <span>{site.heroTitle[1]}</span>
+        </span>
+      </h1>
+
+      <p class="hero-description" data-reveal style="--reveal-order: 3">
+        {site.heroDescription}
+      </p>
+
+      <div class="hero-actions" data-reveal style="--reveal-order: 4">
+        <a class="hero-button hero-button-primary" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined} aria-describedby="contact-status">
+          <span>{site.heroPrimaryLabel}</span>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="hero-button hero-button-secondary" href="#contato">{site.heroSecondaryLabel}</a>
+      </div>
+
+      <p class="hero-footnote" data-reveal style="--reveal-order: 5">
+        Uma iniciativa de <span>{site.engineer}</span>
+      </p>
+    </div>
+
+    <div class="hero-scene-wrap" data-reveal style="--reveal-order: 5">
+      <div class="hero-scene" data-hero-scene role="img" aria-label="Ilustração técnica abstrata de uma estrutura arquitetônica">
+        <div class="scene-topline" aria-hidden="true">
+          <span>VERTH <i>·</i> ESTUDO CONCEITUAL</span>
+          <span class="scene-status"><b></b> VISUAL 01</span>
+        </div>
+
+        <div class="blueprint-card" data-tilt-card>
+          <div class="blueprint-shine" aria-hidden="true"></div>
+          <svg class="blueprint-drawing" viewBox="0 0 720 590" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="beam-gradient" x1="115" y1="470" x2="580" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7B2CBF" stop-opacity="0" />
+                <stop offset=".52" stop-color="#C77DFF" />
+                <stop offset="1" stop-color="#7B2CBF" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="structure-gradient" x1="166" y1="438" x2="556" y2="130" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#A1A1AA" stop-opacity=".25" />
+                <stop offset=".52" stop-color="#F5F5F7" stop-opacity=".82" />
+                <stop offset="1" stop-color="#C77DFF" stop-opacity=".5" />
+              </linearGradient>
+              <pattern id="blueprint-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="1" fill="#F5F5F7" fill-opacity=".16" />
+              </pattern>
+            </defs>
+
+            <rect width="720" height="590" fill="url(#blueprint-dots)" />
+            <g class="drawing-guides" stroke="#A1A1AA" stroke-opacity=".18" stroke-width="1">
+              <path d="M75 492H652M75 502H652M93 85V520M623 85V520" />
+              <path d="M92 146H623M92 224H623M92 302H623M92 380H623" stroke-dasharray="3 8" />
+            </g>
+
+            <g class="structure-lines" stroke="url(#structure-gradient)" stroke-width="2">
+              <path d="m176 405 145-84 151 88 144-83" />
+              <path d="m176 405 1-143 145-83 1 142" />
+              <path d="m322 321 1-142 149-86v143" />
+              <path d="m472 409 1-173 143-83v173" />
+              <path d="m177 262 146 83 149-86 144 82" />
+              <path d="M177 405v39l145 82 150-86 144 83v-38" />
+              <path d="m323 486-1-39 150-86" />
+              <path d="m177 300 145 82 150-86 144 82" stroke-opacity=".5" />
+              <path d="M177 262 323 345l149-86 144 82" stroke-opacity=".5" />
+              <path d="M220 430v-143m42 167V311m41 190V335m44-11v143m42-167v144m43-169v144m43-167v143m42-167v142m42-167v143" stroke-opacity=".55" />
+              <path d="m176 405 145-84 151 88 144-83" stroke-width="3" />
+            </g>
+
+            <path class="beam-trace" d="m176 405 145-84 151 88 144-83" stroke="url(#beam-gradient)" stroke-width="3" stroke-linecap="round" />
+            <g class="drawing-points" fill="#C77DFF">
+              <circle cx="176" cy="405" r="4" /><circle cx="321" cy="321" r="4" />
+              <circle cx="472" cy="409" r="4" /><circle cx="616" cy="326" r="4" />
+            </g>
+            <g class="drawing-labels" fill="#A1A1AA" font-family="monospace" font-size="10" letter-spacing="1.5">
+              <text x="96" y="535">PLANTA CONCEITUAL</text>
+              <text x="532" y="535">ESTUDO 01</text>
+              <text x="98" y="127">VERTH / 001</text>
+              <text x="518" y="112">ESTRUTURA</text>
+            </g>
+          </svg>
+
+          <div class="scene-axis scene-axis-x" aria-hidden="true"><span>A</span><span>A</span></div>
+          <div class="scene-axis scene-axis-y" aria-hidden="true"><span>01</span><span>02</span></div>
+          <span class="scene-coordinate scene-coordinate-one" aria-hidden="true">SISTEMA VERTH</span>
+          <span class="scene-coordinate scene-coordinate-two" aria-hidden="true">EIXO A—A</span>
+        </div>
+
+        <div class="scene-footer" aria-hidden="true">
+          <span>CONCEITO <b>VERTH—01</b></span>
+          <span class="scene-footer-rule"></span>
+          <span>PRECISÃO EM CADA ETAPA</span>
+        </div>
+      </div>
+      <span class="scene-orbit scene-orbit-one" aria-hidden="true"></span>
+      <span class="scene-orbit scene-orbit-two" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#contato" data-reveal style="--reveal-order: 6">
+    <span class="hero-scroll-line" aria-hidden="true"></span>
+    <span>Descubra as soluções</span>
+  </a>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const scene = hero?.querySelector<HTMLElement>('[data-hero-scene]');
+  const tiltCard = scene?.querySelector<HTMLElement>('[data-tilt-card]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  if (hero && !reduceMotion.matches) {
+    if (scene && tiltCard && finePointer.matches) {
+      hero.addEventListener('pointermove', (event) => {
+        const bounds = hero.getBoundingClientRect();
+        hero.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+        hero.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+      }, { passive: true });
+
+      scene.addEventListener('pointermove', (event) => {
+        const bounds = scene.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        const rotateX = (0.5 - y) * 10;
+        const rotateY = (x - 0.5) * 10;
+
+        scene.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
+        scene.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+        tiltCard.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+        tiltCard.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+      }, { passive: true });
+
+      scene.addEventListener('pointerleave', () => {
+        tiltCard.style.setProperty('--tilt-x', '0deg');
+        tiltCard.style.setProperty('--tilt-y', '0deg');
+        scene.style.setProperty('--pointer-x', '50%');
+        scene.style.setProperty('--pointer-y', '42%');
+      });
+    }
+
+    let scrollFrame = 0;
+    const updateScrollProgress = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        const distance = Math.max(hero.offsetHeight * 0.72, 1);
+        const progress = Math.min(window.scrollY / distance, 1);
+        hero.style.setProperty('--scroll-progress', progress.toFixed(3));
+        hero.style.setProperty('--scroll-opacity', (1 - progress * 0.4).toFixed(3));
+        hero.style.setProperty('--scroll-shift', `${(-progress * 28).toFixed(1)}px`);
+        hero.style.setProperty('--scroll-scale', (1 - progress * 0.02).toFixed(3));
+        scrollFrame = 0;
+      });
+    };
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+  }
+</script>
+
+<style>
+  .hero {
+    --scroll-progress: 0;
+    --pointer-x: 50%;
+    --pointer-y: 40%;
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: calc(var(--header-height, 76px) + clamp(3.5rem, 8vh, 6.5rem)) 0 clamp(6.25rem, 10vh, 8rem);
+    background:
+      radial-gradient(580px circle at var(--pointer-x) var(--pointer-y), rgb(123 44 191 / 12%), transparent 72%),
+      linear-gradient(180deg, var(--verth-carbon) 0%, var(--verth-ink) 100%);
+  }
+
+  .hero-aurora {
+    position: absolute;
+    z-index: -2;
+    top: -22%;
+    right: -10%;
+    width: min(78vw, 1080px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(123 44 191 / 22%) 0%, rgb(81 32 120 / 15%) 30%, transparent 70%);
+    filter: blur(32px);
+    pointer-events: none;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: .32;
+    background-image:
+      linear-gradient(rgb(245 245 247 / 3%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(245 245 247 / 3%) 1px, transparent 1px);
+    background-size: 92px 92px;
+    mask-image: linear-gradient(90deg, transparent 4%, #000 48%, #000 92%, transparent);
+    pointer-events: none;
+  }
+
+  .hero-arc-motif {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: min(72%, 1050px);
+    height: 100%;
+    overflow: visible;
+    opacity: .72;
+    mask-image: linear-gradient(90deg, transparent, #000 28%, #000 82%, transparent);
+    pointer-events: none;
+  }
+  .hero-arc-base { fill: none; stroke: #a1a1aa; stroke-opacity: .11; stroke-width: 1; }
+  .hero-arc-beam { fill: none; stroke: url(#hero-arc-gradient); stroke-dasharray: 150 1850; stroke-dashoffset: 2000; stroke-linecap: round; stroke-width: 2; }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(350px, .96fr);
+    align-items: center;
+    gap: clamp(2.75rem, 6vw, 6.75rem);
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-copy { position: relative; z-index: 2; max-width: 720px; }
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: .72rem;
+    margin: 0 0 clamp(1.35rem, 2.5vw, 2rem);
+    color: var(--verth-muted);
+    font-size: .76rem;
+    font-weight: 620;
+    letter-spacing: .16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .hero-kicker-mark {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--verth-lilac);
+    box-shadow: 0 0 16px rgb(199 125 255 / 82%);
+  }
+  .hero-kicker-mark::after {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgb(199 125 255 / 42%);
+    border-radius: inherit;
+    content: '';
+  }
+  .hero-kicker-divider { color: rgb(161 161 170 / 55%); }
+
+  .hero-title {
+    display: grid;
+    max-width: 800px;
+    margin: 0 0 clamp(1.5rem, 3vw, 2.1rem);
+    font-size: clamp(3.4rem, 6vw, 5.5rem);
+    font-weight: 560;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+  }
+  .hero-title-mask { display: block; overflow: hidden; padding: .025em .08em .12em 0; }
+  .hero-title-mask > span { display: inline-block; }
+  .hero-title-highlight > span {
+    background: linear-gradient(105deg, #f5f5f7 6%, #c77dff 48%, #7b2cbf 78%, #f5f5f7 98%);
+    background-size: 220% 100%;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-reveal] { opacity: 1; }
+
+  .hero-description {
+    max-width: 580px;
+    margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+    color: var(--verth-muted);
+    font-size: clamp(1.04rem, 1.35vw, 1.22rem);
+    line-height: 1.75;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .hero-button {
+    position: relative;
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
+    padding: .8rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: .35rem;
+    font-size: .91rem;
+    font-weight: 630;
+    letter-spacing: -.01em;
+    transition: color 220ms var(--motion-precise), border-color 220ms var(--motion-precise), background-color 220ms var(--motion-precise), box-shadow 220ms var(--motion-precise), transform 220ms var(--motion-precise);
+  }
+  .hero-button svg { width: 19px; height: 19px; transition: transform 220ms var(--motion-precise); }
+  .hero-button-primary {
+    overflow: hidden;
+    border-color: rgb(214 180 240 / 60%);
+    color: #fff;
+    background: linear-gradient(105deg, #7b2cbf, #64269e 62%, #512078);
+    box-shadow: 0 8px 30px rgb(123 44 191 / 24%), inset 0 1px rgb(255 255 255 / 18%);
+  }
+  .hero-button-primary::before {
+    position: absolute;
+    inset: -1px;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 23%), transparent);
+    content: '';
+    transition: transform 650ms var(--motion-precise);
+  }
+  .hero-button-primary:hover { transform: translateY(-2px); border-color: #d6b4f0; box-shadow: 0 10px 38px rgb(123 44 191 / 43%), inset 0 1px rgb(255 255 255 / 22%); }
+  .hero-button-primary:hover::before { transform: translateX(120%) skewX(-18deg); }
+  .hero-button-primary:hover svg { transform: translateX(3px); }
+  .hero-button-secondary { border-color: rgb(245 245 247 / 17%); color: var(--verth-text); background: rgb(30 30 34 / 55%); }
+  .hero-button-secondary:hover { transform: translateY(-2px); border-color: rgb(199 125 255 / 55%); background: rgb(123 44 191 / 10%); }
+  .hero-footnote { margin: 1.6rem 0 0; color: var(--verth-subtle); font-size: .84rem; }
+  .hero-footnote span { color: #d9d4df; }
+
+  .hero-scene-wrap { position: relative; perspective: 1000px; }
+  .hero-scene {
+    --pointer-x: 50%;
+    --pointer-y: 42%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: clamp(1rem, 2.3vw, 1.65rem);
+    border: 1px solid rgb(245 245 247 / 10%);
+    border-radius: .5rem;
+    background:
+      radial-gradient(360px circle at var(--pointer-x) var(--pointer-y), rgb(123 44 191 / 16%), transparent 75%),
+      linear-gradient(148deg, rgb(30 30 34 / 94%), rgb(18 18 18 / 92%) 60%, rgb(39 24 48 / 96%));
+    box-shadow: 0 40px 110px rgb(0 0 0 / 42%), 0 0 0 1px rgb(255 255 255 / 2%), inset 0 1px rgb(255 255 255 / 6%);
+    transform-style: preserve-3d;
+  }
+  .hero-scene::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(130deg, rgb(199 125 255 / 16%), transparent 30%, transparent 68%, rgb(81 32 120 / 16%));
+    content: '';
+    pointer-events: none;
+  }
+  .scene-topline, .scene-footer { display: flex; align-items: center; justify-content: space-between; gap: .8rem; color: #a1a1aa; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em; }
+  .scene-topline { min-height: 24px; }
+  .scene-topline i { color: #c77dff; font-style: normal; }
+  .scene-status { display: inline-flex; align-items: center; gap: .42rem; font-size: .55rem; }
+  .scene-status b { width: 6px; height: 6px; border-radius: 50%; background: #c77dff; box-shadow: 0 0 10px #7b2cbf; }
+  .blueprint-card {
+    position: relative;
+    margin: .8rem 0;
+    overflow: hidden;
+    border: 1px solid rgb(245 245 247 / 5%);
+    background: linear-gradient(145deg, rgb(255 255 255 / 1.5%), transparent 55%);
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 380ms var(--motion-precise);
+    will-change: transform;
+  }
+  .blueprint-shine { position: absolute; z-index: 1; inset: 0; background: linear-gradient(135deg, rgb(199 125 255 / 8%), transparent 38%, transparent 70%, rgb(123 44 191 / 7%)); pointer-events: none; }
+  .blueprint-drawing {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+  .structure-lines { transform-origin: center; }
+  .beam-trace { stroke-dasharray: 190 1200; stroke-dashoffset: 1390; }
+  .drawing-points { filter: drop-shadow(0 0 7px rgb(199 125 255 / 75%)); }
+  .scene-axis { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: space-between; color: rgb(161 161 170 / 70%); font-family: var(--font-mono); font-size: .55rem; }
+  .scene-axis-x { top: 50%; right: .5rem; left: .5rem; }
+  .scene-axis-y { top: 12%; bottom: 12%; left: .45rem; flex-direction: column; }
+  .scene-coordinate { position: absolute; z-index: 2; right: .75rem; color: rgb(199 125 255 / 72%); font-family: var(--font-mono); font-size: .54rem; letter-spacing: .08em; }
+  .scene-coordinate-one { top: .75rem; }
+  .scene-coordinate-two { bottom: .75rem; }
+  .scene-footer { min-height: 21px; font-size: .54rem; }
+  .scene-footer b { margin-left: .3rem; color: #d6b4f0; font-weight: 500; }
+  .scene-footer-rule { height: 1px; flex: 1; background: linear-gradient(90deg, rgb(161 161 170 / 25%), rgb(199 125 255 / 45%), rgb(161 161 170 / 15%)); }
+  .scene-orbit { position: absolute; z-index: -1; display: block; border: 1px solid rgb(199 125 255 / 11%); border-radius: 50%; pointer-events: none; }
+  .scene-orbit-one { top: 50%; left: 50%; width: 125%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(-24deg) scaleY(.55); }
+  .scene-orbit-two { top: 50%; left: 50%; width: 142%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(24deg) scaleY(.42); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 1.35rem;
+    left: 50%;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .7rem;
+    transform: translateX(-50%);
+    color: var(--verth-subtle);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    transition: color 180ms var(--motion-precise);
+  }
+  .hero-scroll:hover { color: var(--verth-text); }
+  .hero-scroll-line { position: relative; display: inline-block; width: 30px; height: 1px; overflow: hidden; background: rgb(161 161 170 / 35%); }
+  .hero-scroll-line::after { position: absolute; inset: 0; background: #c77dff; content: ''; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-layout {
+      opacity: var(--scroll-opacity, 1);
+      transform: translate3d(0, var(--scroll-shift, 0px), 0) scale(var(--scroll-scale, 1));
+      will-change: transform, opacity;
+    }
+    .hero-aurora { animation: aurora-breathe 14s var(--motion-precise) infinite alternate; }
+    .hero-arc-beam { animation: arc-traverse 11s var(--motion-precise) infinite; }
+    .hero-title-mask > span {
+      transform: translateY(115%);
+      animation: mask-rise 1.05s var(--motion-precise) both;
+      animation-delay: calc(.12s + var(--reveal-order) * .13s);
+    }
+    .hero-title-highlight > span {
+      animation: mask-rise 1.05s var(--motion-precise) both, highlight-flow 9s var(--motion-precise) 1.2s infinite;
+      animation-delay: calc(.12s + var(--reveal-order) * .13s), 1.2s;
+    }
+    [data-reveal] {
+      opacity: 0;
+      animation: reveal-in .85s var(--motion-precise) both;
+      animation-delay: calc(.14s + var(--reveal-order) * .13s);
+    }
+    .hero-title-mask[data-reveal] { opacity: 1; animation: none; }
+    .structure-lines { animation: structure-breathe 8s var(--motion-precise) infinite alternate; }
+    .beam-trace { animation: beam-pass 6.5s var(--motion-precise) infinite; }
+    .hero-scroll-line::after { transform: translateX(-110%); animation: scroll-prompt 2s var(--motion-precise) infinite; }
+  }
+
+  @keyframes reveal-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes mask-rise { to { transform: translateY(0); } }
+  @keyframes highlight-flow { 0%, 100% { background-position: 100% 50%; } 50% { background-position: 0 50%; } }
+  @keyframes aurora-breathe { from { transform: translate3d(2%, -1%, 0) scale(.96); opacity: .78; } to { transform: translate3d(-4%, 4%, 0) scale(1.04); opacity: 1; } }
+  @keyframes structure-breathe { from { opacity: .78; } to { opacity: 1; } }
+  @keyframes beam-pass { 0%, 8% { stroke-dashoffset: 1390; opacity: .25; } 48%, 58% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1390; opacity: .25; } }
+  @keyframes arc-traverse { 0%, 12% { stroke-dashoffset: 2000; opacity: .12; } 50%, 62% { stroke-dashoffset: 0; opacity: .7; } 100% { stroke-dashoffset: -2000; opacity: .12; } }
+  @keyframes scroll-prompt { 0% { transform: translateX(-110%); } 65%, 100% { transform: translateX(110%); } }
+
+  @media (max-width: 1050px) {
+    .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: clamp(2rem, 4vw, 3.75rem); }
+    .hero-title { font-size: clamp(3.2rem, 5.8vw, 4.75rem); }
+    .scene-topline, .scene-footer { letter-spacing: .06em; }
+  }
+  @media (max-width: 760px) {
+    .hero { min-height: auto; padding-top: calc(var(--header-height, 72px) + 5rem); padding-bottom: 6.75rem; }
+    .hero-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-copy { max-width: 680px; }
+    .hero-title { max-width: 700px; font-size: clamp(3.5rem, 12vw, 6rem); }
+    .hero-description { max-width: 540px; }
+    .hero-scene-wrap { width: min(100%, 620px); justify-self: center; }
+    .hero-scroll { bottom: .75rem; }
+    .hero-aurora { top: -5%; right: -40%; width: 125vw; }
+    .hero-arc-motif { width: 100%; opacity: .4; }
+  }
+  @media (max-width: 480px) {
+    .hero { padding-top: calc(var(--header-height, 68px) + 4.5rem); }
+    .hero-kicker { flex-wrap: wrap; gap: .55rem; font-size: .65rem; letter-spacing: .12em; }
+    .hero-title { font-size: clamp(3.1rem, 13.1vw, 4.5rem); letter-spacing: -.035em; }
+    .hero-description { font-size: 1rem; }
+    .hero-actions { align-items: stretch; flex-direction: column; }
+    .hero-button { width: 100%; min-height: 54px; }
+    .hero-scene { padding: .8rem; }
+    .scene-topline { font-size: .53rem; }
+    .scene-status { font-size: .46rem; }
+    .scene-footer { font-size: .47rem; }
+    .hero-scroll { font-size: .7rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-aurora, .hero-title-mask > span, .hero-title-highlight > span, [data-reveal], .structure-lines, .beam-trace, .hero-arc-beam, .hero-scroll-line::after {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .hero-title-highlight > span { background-position: 0 50%; }
+    .blueprint-card { transition: none; transform: none; }
+    .hero-layout { opacity: 1; transform: none; will-change: auto; }
+    .hero-button, .hero-button svg, .hero-button-primary::before, .hero-scroll { transition: none; }
+  }
+  @media (hover: none) {
+    .blueprint-card { transform: none; }
+  }
+</style>
