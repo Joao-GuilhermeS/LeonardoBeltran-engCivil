@@ -38,7 +38,7 @@ Requisito: Node.js `>=22.23.4` (o projeto está fixado em Node 24 via `.nvmrc`).
 
 ```bash
 npm install
-npm run dev
+npx astro dev --background
 ```
 
 Comandos adicionais:
@@ -47,6 +47,9 @@ Comandos adicionais:
 | --- | --- |
 | `npm run build` | Gerar a versão estática em `dist/`. |
 | `npm run preview` | Visualizar localmente o build. |
+| `npx astro dev status` | Consultar o servidor em segundo plano. |
+| `npx astro dev logs` | Consultar os logs do servidor. |
+| `npx astro dev stop` | Encerrar o servidor em segundo plano. |
 | `npm run astro -- --help` | Consultar comandos do Astro. |
 
 ## Estrutura
@@ -55,18 +58,20 @@ Comandos adicionais:
 .
 ├── design-system/verth/        # Paleta, tipografia e regras visuais VERTH
 ├── docs/                        # Briefing, escopo, fluxo, roadmap e publicação
-├── public/images/brand/         # Ativos oficiais da marca
-├── public/images/projects/      # Fotos aprovadas para o portfólio
+├── public/
+│   ├── favicon.svg
+│   └── images/brand/             # Logo e ativos de marca
 └── src/
-    ├── components/              # Navbar, rodapé, cards e chamadas reutilizáveis
-    ├── data/site.ts             # Marca, categorias, projetos e contato
+    ├── components/              # Header, Hero, previews e rodapé
+    ├── data/site.ts             # Marca, textos, categorias, projetos e contato
     ├── layouts/                 # Shell comum e metadados
     ├── pages/                   # Rotas do site
-    └── styles/                  # Tokens e estilos responsivos
+    └── styles/                  # Tokens, reveal e estilos responsivos
 ```
 
 ## Documentação do projeto
 
+- [Estado atual do site: o que foi feito, como funciona e o que falta](docs/estado-atual-do-site.md)
 - [Briefing do cliente](docs/briefing-cliente.md)
 - [Resumo do produto e requisitos](docs/escopo.md)
 - [Plano e etapas](docs/plano-do-projeto.md)

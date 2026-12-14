@@ -15,6 +15,27 @@
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --container: 1200px;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
-  --header-height: 76px;
+  --header-height: 72px;
   --motion-precise: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-enabled .reveal-on-scroll[data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 700ms var(--motion-precise),
+      transform 700ms var(--motion-precise);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal-on-scroll[data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

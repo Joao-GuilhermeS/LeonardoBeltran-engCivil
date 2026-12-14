@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import { site } from '../data/site';
+
+interface Props {
+  sectionId: string;
+  index: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+const { sectionId, index, label, title, description } = Astro.props;
+---
+
+<BaseLayout title={`${label} | ${site.name}`} description={description}>
+  <Header />
+  <main id="conteudo">
+    <section class="route-preview" id={sectionId} aria-labelledby="page-title">
+      <div class="container route-layout">
+        <a class="back-home" href="/">← <span>Home</span></a>
+        <div class="route-copy reveal-on-scroll" data-reveal>
+          <p class="route-index">{index} <span>//</span> {label.toUpperCase()}</p>
+          <h1 id="page-title">{title}</h1>
+          <p class="route-description">{description}</p>
+          {sectionId === 'contato' ? (
+            <p class="route-status" id="contact-status" role="status">{site.contactPendingLabel}</p>
+          ) : (
+            <p class="route-status">Mais informações serão apresentadas nesta página em breve.</p>
+          )}
+          <a class="route-cta" href="/#contato">Conversar com a VERTH <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="route-art reveal-on-scroll" data-reveal data-reveal-delay="140" aria-hidden="true">
+          <span>{site.name}</span>
+          <i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .route-preview {
+    position: relative;
+    display: flex;
+    min-height: 100svh;
+    align-items: center;
+    overflow: hidden;
+    padding: calc(var(--header-height) + 3rem) 0 5rem;
+    background:
+      radial-gradient(ellipse at 80% 34%, rgb(123 44 191 / 18%), transparent 44%),
+      linear-gradient(180deg, var(--verth-carbon), var(--verth-ink));
+  }
+  .route-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, .75fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 6rem);
+  }
+  .back-home {
+    position: absolute;
+    top: -3rem;
+    left: 0;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: .5rem;
+    color: var(--verth-muted);
+    font-size: .85rem;
+  }
+  .back-home:hover { color: var(--verth-text); }
+  .route-index { margin-bottom: 1.2rem; color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
+  .route-index span { color: var(--verth-lilac); }
+  .route-copy h1 { max-width: 780px; margin-bottom: 1.1rem; font-size: clamp(2.7rem, 6vw, 5.2rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.05; }
+  .route-description { max-width: 600px; margin-bottom: 1.4rem; color: var(--verth-muted); font-size: clamp(1rem, 1.5vw, 1.18rem); }
+  .route-status { margin-bottom: 1.7rem; color: var(--verth-subtle); font-size: .83rem; }
+  .route-cta { display: inline-flex; min-height: 48px; align-items: center; gap: .75rem; padding: .7rem 1rem; border: 1px solid var(--verth-line); box-shadow: var(--verth-highlight-edge); font-size: .88rem; }
+  .route-cta:hover { border-color: rgb(123 44 191 / 55%); }
+  .route-cta span { color: var(--verth-lilac); }
+  .route-art { position: relative; display: grid; min-height: 320px; place-items: center; overflow: hidden; border: 1px solid var(--verth-line); background: linear-gradient(145deg, rgb(255 255 255 / 3%), transparent 58%); box-shadow: inset 0 1px rgb(255 255 255 / 7%); }
+  .route-art::before { position: absolute; inset: 12%; border: 1px solid rgb(199 125 255 / 18%); background-image: linear-gradient(rgb(245 245 247 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(245 245 247 / 4%) 1px, transparent 1px); background-size: 34px 34px; content: ''; transform: perspective(700px) rotateX(58deg) rotateZ(-24deg); }
+  .route-art span { position: relative; z-index: 1; color: rgb(245 245 247 / 82%); font-size: clamp(2.3rem, 5vw, 4.2rem); font-weight: 650; letter-spacing: -.08em; }
+  .route-art i { position: absolute; z-index: 1; width: 74%; height: 1px; background: linear-gradient(90deg, transparent, var(--verth-lilac), transparent); transform: rotate(-26deg); }
+  .route-art i:nth-of-type(2) { transform: rotate(31deg); opacity: .55; }
+  .route-art i:nth-of-type(3) { width: 42%; transform: rotate(67deg); opacity: .35; }
+  @media (max-width: 760px) {
+    .route-preview { min-height: auto; padding: calc(var(--header-height) + 4rem) 0 4rem; }
+    .route-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .route-art { min-height: 240px; }
+  }
+</style>

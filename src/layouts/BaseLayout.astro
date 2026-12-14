@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -17,6 +16,7 @@ const {
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <script is:inline>document.documentElement.classList.add('js-enabled');</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
@@ -30,9 +30,40 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <Header />
-    <main id="conteudo">
-      <slot />
-    </main>
+    <slot />
   </body>
 </html>
+
+<script>
+  const revealTargets = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const revealImmediately = () => {
+    revealTargets.forEach((element) => element.classList.add('is-visible'));
+  };
+
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+
+    revealTargets.forEach((element) => {
+      const delay = Number(element.dataset.revealDelay ?? 0);
+      element.style.setProperty('--reveal-delay', `${Number.isFinite(delay) ? Math.max(0, delay) : 0}ms`);
+      revealObserver.observe(element);
+    });
+  } else {
+    revealImmediately();
+  }
+
+  const navigationLinks = [...document.querySelectorAll<HTMLAnchorElement>('.main-nav a, .mobile-menu nav a')];
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  navigationLinks.forEach((link) => {
+    const linkPath = new URL(link.href).pathname.replace(/\/+$/, '') || '/';
+    if (linkPath === currentPath) link.setAttribute('aria-current', 'page');
+  });
+</script>

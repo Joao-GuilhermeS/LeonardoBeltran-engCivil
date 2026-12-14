@@ -1,0 +1,49 @@
+---
+interface Props {
+  idPrefix?: string;
+  class?: string;
+}
+
+const { idPrefix = 'verth', class: className } = Astro.props;
+const wordGradient = `${idPrefix}-word-gradient`;
+const upperArcGradient = `${idPrefix}-upper-arc-gradient`;
+const lowerArcGradient = `${idPrefix}-lower-arc-gradient`;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 330 100"
+  fill="none"
+  role="img"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={wordGradient} x1="65" y1="30" x2="423" y2="138" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F5F7" />
+      <stop offset=".52" stop-color="#C77DFF" />
+      <stop offset="1" stop-color="#7B2CBF" />
+    </linearGradient>
+    <linearGradient id={upperArcGradient} x1="65" y1="144" x2="424" y2="144" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E0AAFF" />
+      <stop offset="1" stop-color="#7B2CBF" />
+    </linearGradient>
+    <linearGradient id={lowerArcGradient} x1="80" y1="180" x2="424" y2="145" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B2CBF" />
+      <stop offset="1" stop-color="#F5F5F7" />
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(-55 -14) scale(.89 .58)">
+    <!-- Traços geométricos redesenhados a partir da assinatura visual VERTH. -->
+    <g transform="translate(9.52 0) scale(.86 1)" stroke={`url(#${wordGradient})`} stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M68 32 114 132 160 32" />
+      <path d="M215 32H169V132H215M171 81H209" />
+      <path d="M238 132V32H278C301 32 311 43 311 62C311 81 300 91 279 91H238M276 91 310 132" />
+      <path d="M326 32H414M370 34V132" />
+      <path d="M436 32V132M436 81H486M486 32V132" />
+    </g>
+    <path d="M67 158C166 137 297 136 423 159" stroke={`url(#${upperArcGradient})`} stroke-width="4.5" stroke-linecap="butt" />
+    <path d="M79 184C175 143 311 145 423 159" stroke={`url(#${lowerArcGradient})`} stroke-width="4.5" stroke-linecap="butt" />
+  </g>
+</svg>

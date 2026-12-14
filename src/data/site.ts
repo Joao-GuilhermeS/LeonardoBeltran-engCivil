@@ -10,16 +10,25 @@ export const site = {
   contactMessage: 'Olá! Encontrei a VERTH pelo site e gostaria de conversar.',
   contactTitle: 'Vamos conversar sobre o seu projeto.',
   contactDescription: 'O canal direto será ativado assim que os dados de contato forem confirmados.',
+  projectPreviewTitle: 'Projetos que traduzem rigor em resultado.',
+  projectPreviewDescription: 'Uma seleção de estudos e obras com contexto e ficha técnica será apresentada aqui.',
+  servicePreviewTitle: 'Engenharia para cada etapa.',
+  servicePreviewDescription: 'As frentes de atuação da VERTH serão organizadas para facilitar a escolha do próximo passo.',
+  aboutPreviewTitle: 'Técnica, clareza e responsabilidade.',
+  aboutPreviewDescription: 'Conheça a equipe e a visão por trás da VERTH em uma próxima etapa.',
   whatsappNumber: '', // TODO: incluir DDI + DDD + número, apenas dígitos, após validação.
-  contactFallback: '#contato',
+  contactFallback: '/#contato',
   contactPendingLabel: 'Contato provisório: dados do WhatsApp aguardam validação.',
   email: '', // TODO: confirmar se haverá um e-mail público.
   location: '', // TODO: confirmar cidades e regiões atendidas.
 } as const;
 
 export const navigation = [
-  { label: 'Início', href: '#inicio' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Home', href: '/' },
+  { label: 'Projetos', href: '/projetos/' },
+  { label: 'Serviços', href: '/servicos/' },
+  { label: 'Sobre nós', href: '/sobre/' },
+  { label: 'Contato', href: '/contato/' },
 ] as const;
 
 export function contactLink(message: string): string {

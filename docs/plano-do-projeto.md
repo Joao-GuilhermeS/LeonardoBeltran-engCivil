@@ -2,62 +2,59 @@
 
 ## Estado atual
 
-O repositório já tem a base Astro/TypeScript, marca VERTH aplicada, estrutura da landing page e documentação inicial. O catálogo contém exemplos; o número do WhatsApp, descrição final do produto e trabalhos do portfólio ainda aguardam validação do engenheiro. O site não está pronto para publicação.
+A v0.1.0 tem a base visual dark, tokens, Header responsivo, Hero cinematográfica, rotas independentes para cada item da navegação e previews das páginas na Home. O scroll reveal está implementado com fallback para movimento reduzido e navegadores sem `IntersectionObserver`.
 
-## Etapas de trabalho
+As rotas de Projetos, Serviços, Sobre nós e Contato ainda são previews. A navegação estrutural não significa que o conteúdo comercial esteja concluído. A release aguarda revisão visual, responsiva, de acessibilidade e build; não considerar publicada ou pronta para produção.
 
-### 0. Fundamentos técnicos e organização — concluída
+## Releases
 
-- [x] Confirmar o repositório e branch principal `main`.
-- [x] Inicializar Astro e TypeScript.
-- [x] Estruturar componentes, dados, estilos e documentação.
-- [x] Incorporar o ativo VERTH e registrar paleta/degradês.
-- [x] Preparar fluxo de CTA contextual para WhatsApp, sem ativar número inventado.
+### v0.1.0 — Fundamentos visuais e navegação
 
-### 1. Descoberta do produto e conversão — andamento
+- [x] Tokens de cor, tipografia e movimento.
+- [x] Header responsivo com rotas Home, Projetos, Serviços, Sobre nós e Contato.
+- [x] Hero com iluminação, arte técnica, spotlight, tilt e parallax.
+- [x] Scroll reveal reaproveitável com atraso escalonado.
+- [x] Previews e rotas estruturais para as páginas do site.
+- [ ] Revisar em navegadores e tamanhos de tela.
+- [ ] Executar build e corrigir eventuais problemas.
+- [ ] Revisar acessibilidade e desempenho.
+- [ ] Validar conteúdo visual da v0.1.0 com o cliente.
 
-- [x] Registrar VERTH como startup de soluções/serviços de engenharia e geração de contato.
-- [ ] Definir proposta de valor em uma frase e limites do serviço da startup.
-- [ ] Confirmar se Leonardo é o único prestador que atenderá os pedidos inicialmente.
-- [ ] Validar segmentos prioritários e regiões atendidas.
-- [ ] Confirmar categorias, serviços, entregáveis e itens não oferecidos.
-- [ ] Receber o telefone/WhatsApp do engenheiro e aprovar a mensagem de contato.
+### v0.2.0 — Projetos
 
-### 2. Conteúdo, marca e portfólio
+- [ ] Inserir projetos e imagens autorizadas.
+- [ ] Adicionar fichas técnicas aprovadas.
+- [ ] Implementar tratamento em escala de cinza com cor em hover/foco; mostrar cor por padrão em touch.
 
-- [x] Registrar referência visual e carregar o ativo fornecido.
-- [ ] Aprovar texto final do hero, perfil e descrições de serviço.
-- [ ] Receber credenciais/registro e texto que pode ser publicado.
-- [ ] Selecionar projetos, fotos, participação do engenheiro, créditos e autorizações.
-- [ ] Confirmar identidade tipográfica e eventuais variações do logo.
+### v0.3.0 — Serviços
 
-### 3. Implementar experiência final
+- [ ] Validar os seis exemplos atuais ou substituir/remover categorias.
+- [ ] Apresentar descrições e diferenciais técnicos aprovados.
+- [ ] Ligar cada serviço a uma mensagem contextual de WhatsApp/Contato.
 
-- [x] Preparar a composição inicial: hero, serviços, portfólio, sobre e contato.
-- [ ] Refletir a hierarquia da navbar de referência em desktop e mobile.
-- [ ] Configurar cada serviço para abrir WhatsApp com assunto pré-preenchido.
-- [ ] Inserir projetos aprovados e efeito cinza → colorido para hover/foco.
-- [ ] Definir metadados, favicon e imagem de compartilhamento finais.
+### v0.4.0 — Sobre, Contato e lançamento
 
-### 4. Revisão de qualidade
+- [ ] Publicar perfil aprovado do engenheiro e informações da startup.
+- [ ] Finalizar canal de contato e rodapé.
+- [ ] Completar metadados, Open Graph e imagem de compartilhamento.
+- [ ] Fazer auditoria final de conteúdo, acessibilidade, responsividade e performance.
+- [ ] Definir hospedagem, domínio e responsável por custos; publicar após aprovação.
 
-- [ ] Verificar builds e links; validar a conversa do WhatsApp com o telefone final.
-- [ ] Revisar conteúdo e aparência em celular, tablet e desktop.
-- [ ] Revisar contraste, foco, rótulos, texto alternativo e redução de movimento.
-- [ ] Otimizar fotos do portfólio e avaliar tamanho do bundle/recursos externos.
-- [ ] Obter aprovação do engenheiro para publicação.
+## Pendências do cliente
 
-### 5. Domínio, publicação e manutenção
+- Proposta de valor, segmentos e regiões atendidas.
+- Catálogo real, escopo, entregáveis e exclusões de cada serviço.
+- Telefone público do WhatsApp, mensagem final e responsável pelo atendimento.
+- Bio, formação, registro profissional e especialidades que podem ser divulgados.
+- Projetos, papel do engenheiro, descrições, datas, imagens, créditos e autorizações.
+- E-mail ou canal alternativo, se aplicável.
+- Domínio, hospedagem, titularidade, custos e aprovador final.
 
-- [ ] Definir conta de hospedagem, domínio, titularidade e responsável por custos.
-- [ ] Configurar preview e fluxo de publicação aprovado.
-- [ ] Publicar no domínio combinado e conferir a experiência real.
-- [ ] Entregar instruções de atualização e definir suporte/manutenção.
+## Fluxo de trabalho
 
-## Gestão no GitHub
+1. Fechar uma release por vez e validar o resultado antes de começar a seguinte.
+2. Manter textos editáveis e dados de contato em `src/data/site.ts`.
+3. Evitar publicar conteúdo comercial, profissional ou visual sem aprovação.
+4. Antes do lançamento, verificar as rotas, os links de contato, mobile, teclado, contraste, movimento reduzido e build estático.
 
-Manter uma issue para cada bloco entregável, usar `enhancement` para implementação e `documentation` para conteúdo/decisões. Fechar uma issue quando o critério de aceite estiver satisfeito e referenciar o número no commit/PR. Começar pela validação da oferta e do WhatsApp, pois esses dados determinam o conteúdo e a chamada comercial.
-
-## Critério para lançamento
-
-Publicar somente depois que escopo de serviços, telefone, textos, fotos e permissões estiverem confirmados; os CTAs estiverem testados; a página passar pelas revisões de acessibilidade/responsividade; e o engenheiro aprovar a versão final.
+Para a lista detalhada de dados pendentes, consulte [`pendencias-cliente.md`](pendencias-cliente.md). O estado técnico detalhado está em [`estado-atual-do-site.md`](estado-atual-do-site.md).

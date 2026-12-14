@@ -1,39 +1,175 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import { site } from '../data/site';
 ---
 
 <BaseLayout title="VERTH | Engenharia Civil" description={site.description}>
-  <Hero />
+  <Header isHome />
+  <main id="conteudo">
+    <Hero />
 
-  <section class="contact-placeholder" id="contato" aria-labelledby="contact-title">
+    <section class="preview-section projects-preview" id="projetos" aria-labelledby="projects-title">
+    <div class="container preview-layout">
+      <div class="preview-copy reveal-on-scroll" data-reveal data-reveal-delay="0">
+        <p class="section-index">01 <span>//</span> PORTFÓLIO</p>
+        <h2 id="projects-title">{site.projectPreviewTitle}</h2>
+        <p>{site.projectPreviewDescription}</p>
+      </div>
+      <div class="preview-card reveal-on-scroll" data-reveal data-reveal-delay="120" aria-label="Área reservada para projetos VERTH">
+        <span class="preview-card-index">VERTH <b>—</b> 001</span>
+        <div class="preview-drawing" aria-hidden="true">
+          <span class="drawing-line drawing-line-one"></span>
+          <span class="drawing-line drawing-line-two"></span>
+          <span class="drawing-node drawing-node-one"></span>
+          <span class="drawing-node drawing-node-two"></span>
+          <span class="drawing-node drawing-node-three"></span>
+        </div>
+        <p>Projetos selecionados <span>·</span> em preparação</p>
+      </div>
+    </div>
+    </section>
+
+    <section class="preview-section services-preview" id="servicos" aria-labelledby="services-title">
+    <div class="container preview-layout preview-layout-reverse">
+      <div class="preview-card service-preview-card reveal-on-scroll" data-reveal data-reveal-delay="120" aria-label="Área reservada para serviços de engenharia">
+        <span class="preview-card-index">ESPECIALIDADES <b>///</b> VERTH</span>
+        <div class="service-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Atuação técnica <span>·</span> em organização</p>
+      </div>
+      <div class="preview-copy reveal-on-scroll" data-reveal data-reveal-delay="0">
+        <p class="section-index">02 <span>//</span> SERVIÇOS</p>
+        <h2 id="services-title">{site.servicePreviewTitle}</h2>
+        <p>{site.servicePreviewDescription}</p>
+      </div>
+    </div>
+    </section>
+
+    <section class="preview-section about-preview" id="sobre" aria-labelledby="about-title">
+    <div class="container about-preview-inner reveal-on-scroll" data-reveal>
+      <p class="section-index">03 <span>//</span> SOBRE NÓS</p>
+      <h2 id="about-title">{site.aboutPreviewTitle}</h2>
+      <p>{site.aboutPreviewDescription}</p>
+      <span class="about-signature">{site.name} <i>·</i> {site.engineer}</span>
+    </div>
+    </section>
+
+    <section class="preview-section contact-preview" id="contato" aria-labelledby="contact-title">
     <div class="container contact-panel">
-      <div class="contact-copy">
-        <p class="contact-index">VERTH <span>///</span> PRÓXIMO PASSO</p>
+      <div class="contact-copy reveal-on-scroll" data-reveal data-reveal-delay="0">
+        <p class="section-index">04 <span>//</span> CONTATO</p>
         <h2 id="contact-title">{site.contactTitle}</h2>
         <p>{site.contactDescription}</p>
       </div>
-      <a class="contact-action" href="#contact-status">
+      <a class="contact-action reveal-on-scroll" data-reveal data-reveal-delay="100" href="#contact-status">
         Contato em validação
         <span aria-hidden="true">↗</span>
       </a>
-      <p class="contact-status" id="contact-status" role="status">{site.contactPendingLabel}</p>
+      <p class="contact-status reveal-on-scroll" data-reveal data-reveal-delay="160" id="contact-status" role="status">{site.contactPendingLabel}</p>
     </div>
-  </section>
+    </section>
+  </main>
 </BaseLayout>
 
 <style>
-  .contact-placeholder {
+  .preview-section {
     position: relative;
     overflow: hidden;
-    padding: clamp(4.5rem, 9vw, 7rem) 0;
+    padding: clamp(5rem, 10vw, 9rem) 0;
     border-top: 1px solid var(--verth-line);
-    background:
-      radial-gradient(ellipse at 88% 50%, rgb(81 32 120 / 18%), transparent 45%),
-      linear-gradient(180deg, var(--verth-ink), var(--verth-carbon));
+    background: linear-gradient(180deg, var(--verth-ink), var(--verth-carbon));
   }
 
+  .projects-preview::before,
+  .services-preview::before,
+  .contact-preview::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 44%, rgb(123 44 191 / 13%), transparent 43%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .preview-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, .82fr);
+    align-items: center;
+    gap: clamp(2.5rem, 8vw, 8rem);
+  }
+  .preview-layout-reverse { grid-template-columns: minmax(300px, .82fr) minmax(0, 1fr); }
+  .preview-copy { max-width: 590px; }
+  .section-index {
+    margin-bottom: 1.2rem;
+    color: var(--verth-muted);
+    font: 500 .7rem/1.5 var(--font-mono);
+    letter-spacing: .13em;
+  }
+  .section-index span { color: var(--verth-lilac); }
+  .preview-copy h2, .about-preview-inner h2, .contact-copy h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    font-weight: 550;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+  }
+  .preview-copy > p:last-child, .about-preview-inner > p:not(.section-index), .contact-copy > p:last-child {
+    max-width: 550px;
+    margin-bottom: 0;
+    color: var(--verth-muted);
+    font-size: 1rem;
+  }
+
+  .preview-card {
+    position: relative;
+    display: flex;
+    min-height: clamp(260px, 30vw, 390px);
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 1.25rem;
+    border: 1px solid var(--verth-line);
+    background: linear-gradient(145deg, rgb(255 255 255 / 4%), rgb(255 255 255 / 1%));
+    box-shadow: inset 0 1px rgb(255 255 255 / 7%);
+  }
+  .preview-card-index { color: var(--verth-muted); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .12em; }
+  .preview-card-index b { color: var(--verth-lilac); font-weight: 500; }
+  .preview-card > p { margin: 0; color: var(--verth-muted); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+  .preview-card > p span { color: var(--verth-lilac); }
+
+  .preview-drawing { position: absolute; inset: 18% 10%; overflow: hidden; opacity: .82; }
+  .preview-drawing::before {
+    position: absolute;
+    inset: 10% 10%;
+    border: 1px solid rgb(199 125 255 / 24%);
+    background-image: linear-gradient(rgb(245 245 247 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(245 245 247 / 4%) 1px, transparent 1px);
+    background-size: 30px 30px;
+    content: '';
+    transform: perspective(700px) rotateX(58deg) rotateZ(-28deg) scale(1.1);
+  }
+  .drawing-line { position: absolute; z-index: 1; display: block; height: 1px; background: linear-gradient(90deg, transparent, var(--verth-lilac), transparent); transform-origin: left; }
+  .drawing-line-one { top: 58%; left: 17%; width: 75%; transform: rotate(-26deg); }
+  .drawing-line-two { top: 34%; left: 25%; width: 63%; transform: rotate(32deg); opacity: .55; }
+  .drawing-node { position: absolute; z-index: 2; width: 6px; height: 6px; border: 1px solid var(--verth-lilac); border-radius: 50%; background: var(--verth-carbon); box-shadow: 0 0 12px rgb(199 125 255 / 55%); }
+  .drawing-node-one { top: 57%; left: 16%; }
+  .drawing-node-two { top: 24%; left: 48%; }
+  .drawing-node-three { top: 39%; right: 10%; }
+
+  .services-preview { background: linear-gradient(180deg, #141416, #17171a); }
+  .service-preview-card { min-height: 310px; }
+  .service-lines { display: grid; gap: .65rem; }
+  .service-lines i { display: block; height: 1px; background: linear-gradient(90deg, rgb(199 125 255 / 58%), rgb(255 255 255 / 10%) 55%, transparent); }
+  .service-lines i:nth-child(2) { width: 76%; margin-left: 12%; opacity: .72; }
+  .service-lines i:nth-child(3) { width: 55%; margin-left: 25%; opacity: .48; }
+
+  .about-preview { background: var(--verth-carbon); }
+  .about-preview-inner { max-width: 850px; }
+  .about-preview-inner h2 { max-width: 720px; }
+  .about-signature { display: inline-flex; align-items: center; gap: .55rem; margin-top: 2rem; color: var(--verth-muted); font: 500 .72rem/1.5 var(--font-mono); letter-spacing: .08em; }
+  .about-signature i { color: var(--verth-lilac); font-style: normal; }
+
+  .contact-preview { padding-block: clamp(4.5rem, 9vw, 7rem); }
   .contact-panel {
     position: relative;
     display: grid;
@@ -45,16 +181,6 @@ import { site } from '../data/site';
     background: linear-gradient(145deg, rgb(255 255 255 / 3%), rgb(255 255 255 / 1%));
     box-shadow: inset 0 1px rgb(255 255 255 / 5%);
   }
-
-  .contact-index {
-    margin-bottom: 1rem;
-    color: var(--verth-muted);
-    font: 500 .68rem/1.4 var(--font-mono);
-    letter-spacing: .13em;
-  }
-  .contact-index span { color: var(--verth-lilac); }
-  .contact-copy h2 { max-width: 680px; margin-bottom: .8rem; font-size: clamp(2rem, 4.5vw, 3.6rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.08; }
-  .contact-copy > p:last-child { margin-bottom: 0; color: var(--verth-muted); }
   .contact-action {
     display: inline-flex;
     min-height: 48px;
@@ -70,7 +196,11 @@ import { site } from '../data/site';
   .contact-action span { color: var(--verth-lilac); }
   .contact-status { grid-column: 1 / -1; margin: -.6rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
+    .preview-layout, .preview-layout-reverse { grid-template-columns: 1fr; gap: 2rem; }
+    .preview-layout-reverse .preview-card { order: 2; }
+    .preview-layout-reverse .preview-copy { order: 1; }
+    .preview-card { min-height: 280px; }
     .contact-panel { grid-template-columns: 1fr; align-items: start; gap: 1.5rem; }
     .contact-status { grid-column: auto; margin-top: -.7rem; }
   }

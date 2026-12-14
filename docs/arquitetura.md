@@ -2,47 +2,53 @@
 
 ## Visão geral
 
-Site de marketing estático em Astro com TypeScript e CSS nativo. O conteúdo inicial é pequeno e editorial; gera-se o HTML durante o build e não há banco/API necessários para a navegação do catálogo. O WhatsApp recebe o lead diretamente e mantém a primeira versão operacional simples.
+O site usa Astro para gerar páginas estáticas e TypeScript/CSS para os dados e a interface. Não existe backend, banco de dados, CMS ou coleta de leads no código atual. A navegação principal usa rotas de página independentes.
 
-## Estrutura e responsabilidades
+## Rotas
 
-- `src/pages/`: página pública e futuras rotas de campanha/serviço aprovadas.
-- `src/layouts/BaseLayout.astro`: HTML semântico, idioma, metadados e layout comum.
-- `src/components/`: navbar, rodapé, cards e chamadas reutilizáveis.
-- `src/data/site.ts`: marca, serviços, telefone, projetos e função de mensagem contextual.
-- `src/styles/global.css`: tokens VERTH, layout responsivo, estados e interação visual.
-- `public/images/brand/VERTH.svg`: arte original entregue pelo cliente.
-- `public/images/projects/`: fotos otimizadas e aprovadas para portfólio.
-- `design-system/verth/`: identidade, paleta, degradês e padrões de interface.
-- `docs/`: escopo, briefing, pendências, decisões, roteiro e critérios de entrega.
+| Arquivo | URL | Estado atual |
+| --- | --- | --- |
+| `src/pages/index.astro` | `/` | Home com Header, Hero e previews das demais áreas. |
+| `src/pages/projetos/index.astro` | `/projetos/` | Estrutura provisória; aguarda projetos aprovados. |
+| `src/pages/servicos/index.astro` | `/servicos/` | Estrutura provisória; o catálogo ainda não está renderizado. |
+| `src/pages/sobre/index.astro` | `/sobre/` | Estrutura provisória; perfil aguarda validação. |
+| `src/pages/contato/index.astro` | `/contato/` | Estrutura provisória com aviso de contato pendente. |
 
-## Modelos de conteúdo
+## Responsabilidades dos arquivos
 
-### Serviço
+- `src/layouts/BaseLayout.astro`: documento HTML comum, metadados básicos, fontes, skip link, scroll reveal e destaque da rota atual.
+- `src/components/Header.astro`: marca, navegação desktop/mobile, CTA de contato e estado de página ativa.
+- `src/components/Hero.astro`: mensagem de apresentação, iluminação, arcos vetoriais, arte técnica e efeitos de mouse/rolagem.
+- `src/components/PagePreview.astro`: layout compartilhado das quatro páginas estruturais secundárias.
+- `src/data/site.ts`: textos, destinos da navegação, número do WhatsApp, mensagens, categorias provisórias e coleção de projetos.
+- `src/styles/tokens.css`: tokens de identidade, tipografia, espaçamentos, movimento e utilitário de reveal.
+- `src/styles/global.css`: estilos globais, container, foco, skip link e rolagem.
+- `src/components/SiteFooter.astro`: componente disponível para uso futuro; ainda não está montado nas páginas.
+- `public/images/brand/VERTH.svg`: ativo original da marca. O Header usa um wordmark vetorial inline adaptado ao fundo escuro.
 
-Cada serviço tem `id`, `title` e `description`. A mesma categoria/objeto alimenta o card e o texto do WhatsApp, reduzindo divergência entre o que o visitante escolhe e o assunto da conversa.
+## Dados e links de contato
 
-### Projeto
+`site` centraliza conteúdo geral, textos da Home e previews, além de `whatsappNumber`, `contactMessage` e `contactFallback`.
 
-Cada item do portfólio deve ter `title`, `category`, `location` (quando publicável), `image`, `imageAlt` e `summary`. Só entra após autorização de uso de imagens e aprovação do texto. Projetos podem futuramente ter páginas próprias se houver conteúdo e benefício suficientes.
+`createWhatsAppLink(message)` transforma o telefone configurado em dígitos e cria um link `wa.me` com a mensagem codificada. Se o telefone estiver vazio, retorna `null`. `contactLink(message)` fornece o fallback `/#contato` enquanto o número aguarda validação.
 
-## Fluxo do contato
+`serviceCategories` contém seis exemplos provisórios. `serviceWhatsAppLink(service)` já prepara uma mensagem contextual, mas os cards de serviço e os respectivos links ainda não estão ligados à interface atual. `projects` está vazio, então nenhum projeto real é mostrado.
 
-1. Visitante seleciona um card de serviço.
-2. O código gera `https://wa.me/<telefone>?text=<mensagem codificada>` com nome do serviço.
-3. O link abre em nova aba após o telefone ser confirmado e configurado.
-4. Sem número configurado, o CTA leva à seção de contato e o site sinaliza que o canal aguarda configuração.
+## Interações e acessibilidade
 
-Não coletamos nem armazenamos leads na primeira versão. Se surgir requisito de formulário, CRM ou análise de conversão, definir campos, destino, retenção, consentimento e custos antes da implementação.
+- O menu mobile é um elemento `<details>` nativo. O estado `aria-expanded` acompanha a abertura e o menu fecha após selecionar uma rota.
+- A rota atual recebe `aria-current="page"` e um indicador visual no Header.
+- Os elementos com `data-reveal` são observados por `IntersectionObserver`, recebem `.is-visible` uma única vez e podem usar `data-reveal-delay` para stagger.
+- Sem suporte ao observer, os reveals são liberados imediatamente. Com movimento reduzido, conteúdo e parallax permanecem estáticos.
+- A Hero limita a inclinação 3D a 5 graus e só ativa tracking de mouse em dispositivos com ponteiro fino.
+- Estilos globais definem foco de teclado e link para pular ao conteúdo.
 
-## Desempenho e segurança
+## Estilos e recursos externos
 
-- Evitar dependências de UI e JavaScript no cliente sem requisito comprovado.
-- Usar imagens WebP/AVIF ou SVG apropriados, dimensões responsivas e lazy loading abaixo da dobra.
-- Não carregar fontes externas enquanto a tipografia da marca não estiver confirmada.
-- Não incluir segredos, números privados ou dados de clientes no Git.
-- Configurar domínio e HTTPS na hospedagem aprovada; não manter um telefone fictício de exemplo.
+As cores e fontes usam tokens em `tokens.css`. Inter e JetBrains Mono são carregadas pelo Google Fonts no layout. Essa dependência deve ser revisada em relação à privacidade, disponibilidade e desempenho antes do lançamento.
 
-## Hospedagem
+O projeto não adiciona framework de UI ou integração de dados. O JavaScript de cliente serve apenas ao scroll reveal, estado da rota, menu mobile e efeitos da Hero.
 
-Build estático Astro em `dist/`; Vercel é uma opção, sujeita à confirmação de domínio, conta, titularidade e custos. Não há configuração de produção neste momento.
+## Build e publicação
+
+O Astro está configurado sem adaptador (`astro.config.mjs` usa a configuração padrão). O build estático é gerado em `dist/` com `npm run build`. Não há projeto de hospedagem, domínio ou fluxo de produção configurado neste repositório. Vercel permanece uma opção a confirmar.
