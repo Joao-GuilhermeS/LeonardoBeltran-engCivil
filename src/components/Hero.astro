@@ -42,13 +42,13 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       </p>
 
       <div class="hero-actions" data-hero-reveal style="--reveal-order: 4">
-        <a class="hero-button hero-button-primary" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined} aria-describedby="contact-status">
+        <a class="hero-button hero-button-primary" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined}>
           <span>{site.heroPrimaryLabel}</span>
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
             <path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </a>
-        <a class="hero-button hero-button-secondary" href="#contato">{site.heroSecondaryLabel}</a>
+        <a class="hero-button hero-button-secondary" href="#projetos">{site.heroSecondaryLabel}</a>
       </div>
 
       <p class="hero-footnote" data-hero-reveal style="--reveal-order: 5">
@@ -206,18 +206,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       let pointerX = 0;
       let pointerY = 0;
 
-      hero.addEventListener('pointermove', (event) => {
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (pointerFrame) return;
-        pointerFrame = window.requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
-          hero.style.setProperty('--pointer-x', `${pointerX - heroBounds.left}px`);
-          hero.style.setProperty('--pointer-y', `${pointerY + scrollY - heroDocumentTop}px`);
-          pointerFrame = 0;
-        });
-      }, { passive: true });
-
       scene.addEventListener('pointermove', (event) => {
         pointerX = event.clientX;
         pointerY = event.clientY;
@@ -233,11 +221,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
             const y = (pointerY - sceneTop) / Math.max(sceneBounds.height * scrollScale, 1);
             tiltCard.style.setProperty('--tilt-x', `${((.5 - y) * 10).toFixed(2)}deg`);
             tiltCard.style.setProperty('--tilt-y', `${((x - .5) * 10).toFixed(2)}deg`);
-            scene.style.setProperty('--pointer-x', `${pointerX - sceneLeft}px`);
-            scene.style.setProperty('--pointer-y', `${pointerY - sceneTop}px`);
           }
-          hero.style.setProperty('--pointer-x', `${pointerX - heroBounds.left}px`);
-          hero.style.setProperty('--pointer-y', `${pointerY + scrollY - heroDocumentTop}px`);
           pointerFrame = 0;
         });
       }, { passive: true });
@@ -245,8 +229,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       scene.addEventListener('pointerleave', () => {
         tiltCard.style.setProperty('--tilt-x', '0deg');
         tiltCard.style.setProperty('--tilt-y', '0deg');
-        scene.style.setProperty('--pointer-x', '50%');
-        scene.style.setProperty('--pointer-y', '42%');
       }, { passive: true });
     }
   }
@@ -255,8 +237,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 <style>
   .hero {
     --scroll-progress: 0;
-    --pointer-x: 50%;
-    --pointer-y: 40%;
     position: relative;
     display: flex;
     min-height: 100svh;
@@ -264,9 +244,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     overflow: hidden;
     isolation: isolate;
     padding: calc(var(--header-height, 72px) + 170px) 0 clamp(6.25rem, 10vh, 8rem);
-    background:
-      radial-gradient(580px circle at var(--pointer-x) var(--pointer-y), rgb(123 44 191 / 12%), transparent 72%),
-      linear-gradient(180deg, var(--verth-carbon) 0%, var(--verth-ink) 100%);
+    background: linear-gradient(180deg, var(--verth-carbon) 0%, var(--verth-ink) 100%);
   }
 
   .hero-aurora {
@@ -419,17 +397,13 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 
   .hero-scene-wrap { position: relative; perspective: 1000px; }
   .hero-scene {
-    --pointer-x: 50%;
-    --pointer-y: 42%;
     position: relative;
     z-index: 1;
     overflow: hidden;
     padding: clamp(1rem, 2.3vw, 1.65rem);
     border: 1px solid rgb(245 245 247 / 10%);
     border-radius: .5rem;
-    background:
-      radial-gradient(360px circle at var(--pointer-x) var(--pointer-y), rgb(123 44 191 / 16%), transparent 75%),
-      linear-gradient(148deg, rgb(30 30 34 / 94%), rgb(18 18 18 / 92%) 60%, rgb(39 24 48 / 96%));
+    background: linear-gradient(148deg, rgb(30 30 34 / 94%), rgb(18 18 18 / 92%) 60%, rgb(39 24 48 / 96%));
     box-shadow: 0 40px 110px rgb(0 0 0 / 42%), 0 0 0 1px rgb(255 255 255 / 2%), inset 0 1px rgb(255 255 255 / 6%);
     transform-style: preserve-3d;
   }

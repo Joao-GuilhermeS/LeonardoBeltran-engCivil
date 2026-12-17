@@ -1,12 +1,42 @@
 ---
-import PagePreview from '../../components/PagePreview.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projetos } from '../../data/projetos';
 import { site } from '../../data/site';
 ---
 
-<PagePreview
-  sectionId="projetos"
-  index="01"
-  label="Projetos"
-  title={site.projectPreviewTitle}
-  description={site.projectPreviewDescription}
-/>
+<BaseLayout title={`Projetos | ${site.name}`} description={site.projectPreviewDescription}>
+  <Header />
+  <main id="conteudo" class="projects-page">
+    <section class="container page-content" aria-labelledby="page-title">
+      <a class="back-home" href="/#projetos">← Voltar à Home</a>
+      <header data-reveal>
+        <p class="eyebrow">01 <span>//</span> PORTFÓLIO</p>
+        <h1 id="page-title">Projetos em destaque</h1>
+        <p class="intro">Uma seleção visual preparada para receber os trabalhos e fichas técnicas aprovados pela VERTH.</p>
+      </header>
+      <p class="portfolio-note" role="note">As imagens e informações abaixo são placeholders editoriais. O portfólio real será publicado após validação do engenheiro.</p>
+      <div class="projects-grid">
+        {projetos.map((projeto, index) => <ProjectCard projeto={projeto} delay={index * 80} />)}
+      </div>
+      <a class="contact-link" href="/#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .projects-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-carbon); }
+  .page-content > header { max-width: 760px; margin-bottom: 2rem; }
+  .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
+  .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
+  .eyebrow span { color: var(--verth-lilac); }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
+  .intro { max-width: 620px; color: var(--verth-muted); }
+  .portfolio-note { margin: 0 0 1.5rem; padding: .85rem 1rem; border: 1px solid var(--verth-line); border-radius: 8px; color: var(--verth-muted); font-size: .8rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .contact-link { display: flex; min-height: 52px; justify-content: center; align-items: center; gap: .7rem; margin-top: 2rem; color: var(--verth-text); }
+  .contact-link span { color: var(--verth-lilac); }
+  @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .projects-page { padding-top: calc(var(--header-height, 72px) + 2rem); } .projects-grid { grid-template-columns: 1fr; } }
+</style>

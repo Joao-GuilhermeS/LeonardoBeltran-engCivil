@@ -41,6 +41,24 @@ summary:focus-visible {
   margin-inline: auto;
 }
 
+#global-cursor-glow {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mouse-x, 50vw) var(--mouse-y, 50vh), rgba(123, 44, 191, 0.12), transparent 45%);
+}
+
+.interactive-card { border: 1px solid rgba(255, 255, 255, 0.08); transition: border-color 300ms var(--motion-precise); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #global-cursor-glow { display: block; }
+  .interactive-card:hover { border-color: rgba(123, 44, 191, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) { .interactive-card { transition: none; } }
+
 .skip-link {
   position: fixed;
   z-index: 50;

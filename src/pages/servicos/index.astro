@@ -1,12 +1,49 @@
 ---
-import PagePreview from '../../components/PagePreview.astro';
-import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { servicos } from '../../data/servicos';
+import { serviceWhatsAppLink, site } from '../../data/site';
 ---
 
-<PagePreview
-  sectionId="servicos"
-  index="02"
-  label="Serviços"
-  title={site.servicePreviewTitle}
-  description={site.servicePreviewDescription}
-/>
+<BaseLayout title={`Serviços | ${site.name}`} description={site.servicePreviewDescription}>
+  <Header />
+  <main id="conteudo" class="services-page">
+    <section class="container page-content" aria-labelledby="page-title">
+      <a class="back-home" href="/#servicos">← Voltar à Home</a>
+      <header data-reveal>
+        <p class="eyebrow">02 <span>//</span> SERVIÇOS</p>
+        <h1 id="page-title">Engenharia para cada etapa.</h1>
+        <p class="intro">Exemplos iniciais de atuação. O escopo de cada serviço deve ser confirmado diretamente com o engenheiro.</p>
+      </header>
+      <div class="services-list">
+        {servicos.map((servico, index) => (
+          <article id={servico.id} class="service-card interactive-card" data-reveal data-reveal-delay={index * 60}>
+            <span class="service-number">{servico.numero}</span>
+            <div><h2>{servico.title}</h2><p>{servico.description}</p></div>
+            <a href={serviceWhatsAppLink(servico) ?? '/#contato'} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+      <p class="service-note" role="note">Esta lista é uma referência inicial e poderá ser ajustada após a confirmação dos serviços oferecidos pela VERTH.</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .services-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-carbon); }
+  .page-content > header { max-width: 760px; margin-bottom: 2.5rem; }
+  .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
+  .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
+  .eyebrow span, .service-number { color: var(--verth-lilac); }
+  h1 { margin: 0 0 1rem; font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
+  .intro { max-width: 620px; color: var(--verth-muted); }
+  .services-list { border-top: 1px solid var(--verth-line); }
+  .service-card { display: grid; grid-template-columns: 55px minmax(0, 1fr) auto; align-items: start; gap: 1rem; padding: 1.4rem 1rem; border-right: 0; border-left: 0; border-radius: 0; background: rgb(255 255 255 / 1%); }
+  .service-number { padding-top: .2rem; font: 500 .7rem/1.5 var(--font-mono); }
+  .service-card h2 { margin: 0 0 .35rem; font-size: 1.08rem; font-weight: 550; }
+  .service-card p { max-width: 650px; margin: 0; color: var(--verth-muted); font-size: .88rem; }
+  .service-card a { display: inline-flex; min-height: 44px; align-items: center; gap: .55rem; color: var(--verth-text); font-size: .82rem; }
+  .service-card a span { color: var(--verth-lilac); }
+  .service-note { margin: 1.5rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
+  @media (max-width: 600px) { .services-page { padding-top: calc(var(--header-height, 72px) + 2rem); } .service-card { grid-template-columns: 38px 1fr; gap: .7rem; padding: 1.15rem .6rem; } .service-card a { grid-column: 2; } }
+</style>

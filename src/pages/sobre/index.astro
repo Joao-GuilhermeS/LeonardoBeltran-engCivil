@@ -1,12 +1,57 @@
 ---
-import PagePreview from '../../components/PagePreview.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
 import { site } from '../../data/site';
 ---
 
-<PagePreview
-  sectionId="sobre"
-  index="03"
-  label="Sobre nós"
-  title={site.aboutPreviewTitle}
-  description={site.aboutPreviewDescription}
-/>
+<BaseLayout title={`Sobre | ${site.name}`} description={site.aboutPreviewDescription}>
+  <Header />
+  <main id="conteudo" class="about-page">
+    <section class="container about-layout" aria-labelledby="page-title">
+      <div class="about-copy">
+        <a class="back-home" href="/#sobre">← Voltar à Home</a>
+        <p class="eyebrow">03 <span>//</span> SOBRE A VERTH</p>
+        <h1 id="page-title">Técnica, clareza e responsabilidade.</h1>
+        <p class="intro">{site.aboutPreviewDescription}</p>
+        <p class="pending" role="note">A apresentação institucional, trajetória profissional e dados de registro serão publicados após validação com o engenheiro.</p>
+        <div class="pillars">
+          <article class="interactive-card" data-reveal><span>01</span><h2>Precisão</h2><p>Decisões apoiadas por critério técnico.</p></article>
+          <article class="interactive-card" data-reveal data-reveal-delay="80"><span>02</span><h2>Clareza</h2><p>Escopo e próximos passos explicados com objetividade.</p></article>
+          <article class="interactive-card" data-reveal data-reveal-delay="160"><span>03</span><h2>Responsabilidade</h2><p>Acompanhamento cuidadoso em cada etapa.</p></article>
+        </div>
+        <a class="contact-link" href="/#contato">Fale com a VERTH <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="portrait interactive-card" data-reveal data-reveal-delay="120" aria-label="Moldura reservada para fotografia profissional do engenheiro">
+        <div aria-hidden="true"><b>VERTH <i>///</i></b><svg viewBox="0 0 400 500" fill="none"><path d="M72 424V154l128-76 128 76v270M72 202l128 77 128-77M200 279v145M104 424V221m64 241V256m64 206V256m64 168V221" stroke="currentColor" stroke-width="2" /></svg><span>Retrato profissional em preparação</span></div>
+        <figcaption>{site.engineer} · Engenharia civil</figcaption>
+      </figure>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .about-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 3rem) 0 5rem; background: radial-gradient(ellipse at 82% 26%, rgb(123 44 191 / 12%), transparent 35%), var(--verth-carbon); }
+  .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
+  .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
+  .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
+  .eyebrow span, .pillars article > span { color: var(--verth-lilac); }
+  h1 { max-width: 760px; margin: 0 0 1rem; font-size: clamp(2.7rem, 5.7vw, 4.8rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
+  .intro { color: var(--verth-muted); }
+  .pending { margin: 1.5rem 0; padding: .9rem 1rem; border: 1px solid var(--verth-line); border-radius: 8px; color: var(--verth-subtle); font-size: .78rem; }
+  .pillars { display: grid; gap: .65rem; }
+  .pillars article { padding: 1rem; border-radius: 10px; background: rgb(255 255 255 / 2%); }
+  .pillars article > span { font: 500 .65rem/1.4 var(--font-mono); }
+  .pillars h2 { margin: .25rem 0; font-size: .95rem; font-weight: 550; }
+  .pillars p { margin: 0; color: var(--verth-muted); font-size: .82rem; }
+  .contact-link { display: inline-flex; min-height: 48px; align-items: center; gap: .65rem; margin-top: 1rem; }
+  .contact-link span { color: var(--verth-lilac); }
+  .portrait { width: min(100%, 430px); justify-self: end; overflow: hidden; padding: .6rem; border-radius: 12px; background: rgb(255 255 255 / 2%); }
+  .portrait > div { position: relative; display: flex; aspect-ratio: 4 / 5; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: radial-gradient(ellipse at 50% 35%, rgb(123 44 191 / 24%), transparent 55%), linear-gradient(145deg, #202024, #141416); }
+  .portrait b { position: absolute; top: 1rem; left: 1rem; color: var(--verth-muted); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .12em; }
+  .portrait b i { color: var(--verth-lilac); font-style: normal; }
+  .portrait svg { width: 76%; color: var(--verth-lilac); opacity: .65; }
+  .portrait span { position: absolute; bottom: 1rem; color: var(--verth-muted); font-size: .75rem; }
+  .portrait figcaption { padding: .75rem .35rem .2rem; color: var(--verth-subtle); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 760px) { .about-layout { grid-template-columns: 1fr; } .portrait { justify-self: center; } }
+  @media (max-width: 520px) { .about-page { padding-top: calc(var(--header-height, 72px) + 2rem); } }
+</style>
