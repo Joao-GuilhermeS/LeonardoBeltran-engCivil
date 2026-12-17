@@ -13,7 +13,7 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
 ---
 
 <BaseLayout title="VERTH | Engenharia Civil" description={site.description}>
-  <Header isHome />
+  <Header />
   <main id="conteudo">
     <Hero />
 
@@ -125,18 +125,9 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
     position: relative;
     overflow: hidden;
     padding: clamp(4.5rem, 8vw, 7.5rem) 0;
-    border-top: 1px solid var(--verth-line);
-    background: linear-gradient(180deg, var(--verth-ink), var(--verth-carbon));
+    border-top: 0;
+    background: transparent;
     scroll-margin-top: 84px;
-  }
-  .services-preview { background: linear-gradient(180deg, #141416, #17171a); }
-  .about-preview { background: var(--verth-carbon); }
-  .projects-preview::before, .services-preview::before, .contact-preview::before {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 82% 40%, rgb(123 44 191 / 10%), transparent 48%);
-    content: '';
-    pointer-events: none;
   }
   .section-heading { max-width: 780px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
   .section-index { margin-bottom: .9rem; color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .13em; }
