@@ -1,6 +1,5 @@
 ---
 import { contactLink, site } from '../data/site';
-import VerthLogo from './VerthLogo.astro';
 
 const contactHref = contactLink(site.contactMessage);
 const hasWhatsApp = contactHref.startsWith('https://wa.me/');
@@ -21,12 +20,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     <path class="hero-arc-base" d="M40 808C255 492 492 301 786 112" />
     <path class="hero-arc-beam" d="M40 808C255 492 492 301 786 112" />
   </svg>
-
-  <div class="hero-brand-stage" data-brand-stage>
-    <a class="hero-brand-flight" href="/#home" aria-label="VERTH — Engenharia Civil" data-brand-flight>
-      <VerthLogo idPrefix="hero" class="hero-brand-mark" />
-    </a>
-  </div>
 
   <div class="container hero-layout">
     <div class="hero-copy">
@@ -149,9 +142,9 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const scene = hero?.querySelector<HTMLElement>('[data-hero-scene]');
   const tiltCard = scene?.querySelector<HTMLElement>('[data-tilt-card]');
-  const brandStage = hero?.querySelector<HTMLElement>('[data-brand-stage]');
-  const brandFlight = hero?.querySelector<HTMLAnchorElement>('[data-brand-flight]');
-  const brandSlot = document.querySelector<HTMLAnchorElement>('[data-brand-slot]');
+  const floatingBrand = document.querySelector<HTMLAnchorElement>('#floating-brand-logo');
+  const brandCluster = document.querySelector<HTMLElement>('[data-home-brand]');
+  const headerLogo = brandCluster?.querySelector<HTMLAnchorElement>('#header-logo-target');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
@@ -159,18 +152,27 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     let heroBounds = hero.getBoundingClientRect();
     let sceneBounds = scene?.getBoundingClientRect();
     let heroScrollDistance = Math.max(hero.offsetHeight * .72, 1);
+    let heroDocumentTop = heroBounds.top + window.scrollY;
+    let sceneDocumentTop = sceneBounds ? sceneBounds.top + window.scrollY : 0;
+    let sceneDocumentLeft = sceneBounds?.left ?? 0;
     let scrollFrame = 0;
+    if (floatingBrand && brandCluster) {
+      brandCluster.setAttribute('aria-hidden', 'true');
+      if (headerLogo) headerLogo.tabIndex = -1;
+      floatingBrand.removeAttribute('aria-hidden');
+      floatingBrand.tabIndex = 0;
+    }
 
     const updateScrollState = () => {
       if (scrollFrame) return;
       scrollFrame = window.requestAnimationFrame(() => {
-        const isScrolled = window.scrollY > 40;
-        brandStage?.classList.toggle('is-scrolled', isScrolled);
-        brandSlot?.classList.toggle('brand-is-visible', isScrolled);
-        brandFlight?.setAttribute('aria-hidden', String(isScrolled));
-        if (brandFlight) brandFlight.tabIndex = isScrolled ? -1 : 0;
-        brandSlot?.setAttribute('aria-hidden', String(!isScrolled));
-        if (brandSlot) brandSlot.style.pointerEvents = isScrolled ? 'auto' : 'none';
+        const isScrolled = window.scrollY > 60;
+        floatingBrand?.classList.toggle('is-scrolled', isScrolled);
+        brandCluster?.classList.toggle('is-visible', isScrolled);
+        floatingBrand?.setAttribute('aria-hidden', String(isScrolled));
+        if (floatingBrand) floatingBrand.tabIndex = isScrolled ? -1 : 0;
+        brandCluster?.setAttribute('aria-hidden', String(!isScrolled));
+        if (headerLogo) headerLogo.tabIndex = isScrolled ? 0 : -1;
 
         const progress = Math.min(window.scrollY / heroScrollDistance, 1);
         hero.style.setProperty('--scroll-opacity', (1 - progress * .4).toFixed(3));
@@ -184,13 +186,20 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       heroBounds = hero.getBoundingClientRect();
       sceneBounds = scene?.getBoundingClientRect();
       heroScrollDistance = Math.max(hero.offsetHeight * .72, 1);
+      heroDocumentTop = heroBounds.top + window.scrollY;
+      if (sceneBounds) {
+        const currentProgress = Math.min(window.scrollY / heroScrollDistance, 1);
+        const currentShift = -currentProgress * 28;
+        sceneDocumentTop = sceneBounds.top + window.scrollY - currentShift;
+        sceneDocumentLeft = sceneBounds.left;
+      }
       updateScrollState();
     };
 
     window.addEventListener('scroll', updateScrollState, { passive: true });
     window.addEventListener('resize', refreshMeasurements, { passive: true });
     window.addEventListener('orientationchange', refreshMeasurements, { passive: true });
-    updateScrollState();
+    refreshMeasurements();
 
     if (scene && tiltCard && finePointer.matches) {
       let pointerFrame = 0;
@@ -202,8 +211,9 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
         pointerY = event.clientY;
         if (pointerFrame) return;
         pointerFrame = window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
           hero.style.setProperty('--pointer-x', `${pointerX - heroBounds.left}px`);
-          hero.style.setProperty('--pointer-y', `${pointerY - heroBounds.top}px`);
+          hero.style.setProperty('--pointer-y', `${pointerY + scrollY - heroDocumentTop}px`);
           pointerFrame = 0;
         });
       }, { passive: true });
@@ -213,16 +223,21 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
         pointerY = event.clientY;
         if (pointerFrame) return;
         pointerFrame = window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
           if (sceneBounds) {
-            const x = (pointerX - sceneBounds.left) / Math.max(sceneBounds.width, 1);
-            const y = (pointerY - sceneBounds.top) / Math.max(sceneBounds.height, 1);
+            const progress = Math.min(scrollY / heroScrollDistance, 1);
+            const scrollScale = 1 - progress * .02;
+            const sceneLeft = sceneDocumentLeft + (1 - scrollScale) * sceneBounds.width / 2;
+            const sceneTop = sceneDocumentTop - scrollY - progress * 28 + (1 - scrollScale) * sceneBounds.height / 2;
+            const x = (pointerX - sceneLeft) / Math.max(sceneBounds.width * scrollScale, 1);
+            const y = (pointerY - sceneTop) / Math.max(sceneBounds.height * scrollScale, 1);
             tiltCard.style.setProperty('--tilt-x', `${((.5 - y) * 10).toFixed(2)}deg`);
             tiltCard.style.setProperty('--tilt-y', `${((x - .5) * 10).toFixed(2)}deg`);
-            scene.style.setProperty('--pointer-x', `${pointerX - sceneBounds.left}px`);
-            scene.style.setProperty('--pointer-y', `${pointerY - sceneBounds.top}px`);
+            scene.style.setProperty('--pointer-x', `${pointerX - sceneLeft}px`);
+            scene.style.setProperty('--pointer-y', `${pointerY - sceneTop}px`);
           }
           hero.style.setProperty('--pointer-x', `${pointerX - heroBounds.left}px`);
-          hero.style.setProperty('--pointer-y', `${pointerY - heroBounds.top}px`);
+          hero.style.setProperty('--pointer-y', `${pointerY + scrollY - heroDocumentTop}px`);
           pointerFrame = 0;
         });
       }, { passive: true });
@@ -245,39 +260,14 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     position: relative;
     display: flex;
     min-height: 100svh;
-    align-items: center;
+    align-items: flex-start;
     overflow: hidden;
     isolation: isolate;
-    padding: calc(var(--header-height, 76px) + clamp(3.5rem, 8vh, 6.5rem)) 0 clamp(6.25rem, 10vh, 8rem);
+    padding: calc(var(--header-height, 72px) + 170px) 0 clamp(6.25rem, 10vh, 8rem);
     background:
       radial-gradient(580px circle at var(--pointer-x) var(--pointer-y), rgb(123 44 191 / 12%), transparent 72%),
       linear-gradient(180deg, var(--verth-carbon) 0%, var(--verth-ink) 100%);
   }
-
-  .hero-brand-stage {
-    position: absolute;
-    z-index: 3;
-    top: calc(var(--header-height, 76px) + clamp(1.25rem, 4vh, 3rem));
-    right: 0;
-    left: 0;
-    display: flex;
-    justify-content: center;
-    pointer-events: none;
-  }
-  .hero-brand-flight {
-    display: block;
-    width: clamp(380px, 34vw, 460px);
-    transform-origin: center top;
-    will-change: transform, opacity;
-    pointer-events: auto;
-    transition: opacity 350ms ease, transform 450ms var(--motion-precise);
-  }
-  .hero-brand-stage.is-scrolled .hero-brand-flight {
-    opacity: 0;
-    transform: translateY(-28px) scale(.92);
-    pointer-events: none;
-  }
-  .hero-brand-mark { display: block; width: 100%; height: auto; overflow: visible; }
 
   .hero-aurora {
     position: absolute;
@@ -326,7 +316,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     grid-template-columns: minmax(0, 1.04fr) minmax(350px, .96fr);
     align-items: center;
     gap: clamp(2.75rem, 6vw, 6.75rem);
-    margin-top: clamp(9rem, 15vh, 11rem);
     opacity: 1;
     transform: none;
   }
@@ -466,7 +455,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     background: linear-gradient(145deg, rgb(255 255 255 / 1.5%), transparent 55%);
     transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform 380ms var(--motion-precise);
-    will-change: transform;
   }
   .blueprint-shine { position: absolute; z-index: 1; inset: 0; background: linear-gradient(135deg, rgb(199 125 255 / 8%), transparent 38%, transparent 70%, rgb(123 44 191 / 7%)); pointer-events: none; }
   .blueprint-drawing {
@@ -515,7 +503,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     .hero-layout {
       opacity: var(--scroll-opacity, 1);
       transform: translate3d(0, var(--scroll-shift, 0px), 0) scale(var(--scroll-scale, 1));
-      will-change: transform, opacity;
     }
     .hero-aurora { animation: aurora-breathe 14s var(--motion-precise) infinite alternate; }
     .hero-arc-beam { animation: arc-traverse 11s var(--motion-precise) infinite; }
@@ -554,9 +541,8 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     .scene-topline, .scene-footer { letter-spacing: .06em; }
   }
   @media (max-width: 760px) {
-    .hero { min-height: auto; padding-top: calc(var(--header-height, 72px) + 5rem); padding-bottom: 6.75rem; }
-    .hero-layout { grid-template-columns: 1fr; gap: 3rem; margin-top: 6.5rem; }
-    .hero-brand-flight { width: max(240px, 70vw); max-width: min(460px, calc(100vw - 2rem)); }
+    .hero { min-height: auto; padding-top: calc(var(--header-height, 72px) + 170px); padding-bottom: 6.75rem; }
+    .hero-layout { grid-template-columns: 1fr; gap: 3rem; }
     .hero-copy { max-width: 680px; }
     .hero-title { max-width: 700px; font-size: clamp(3.5rem, 12vw, 6rem); }
     .hero-description { max-width: 540px; }
@@ -565,12 +551,8 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     .hero-aurora { top: -5%; right: -40%; width: 125vw; }
     .hero-arc-motif { width: 100%; opacity: .4; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .hero-brand-stage { display: none; }
-    .hero-brand-flight { transition: none; }
-  }
   @media (max-width: 480px) {
-    .hero { padding-top: calc(var(--header-height, 68px) + 4.5rem); }
+    .hero { padding-top: calc(var(--header-height, 72px) + 170px); }
     .hero-kicker { flex-wrap: wrap; gap: .55rem; font-size: .65rem; letter-spacing: .12em; }
     .hero-title { font-size: clamp(3.1rem, 13.1vw, 4.5rem); letter-spacing: -.035em; }
     .hero-description { font-size: 1rem; }
@@ -590,7 +572,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     }
     .hero-title-highlight > span { background-position: 0 50%; }
     .blueprint-card { transition: none; transform: none; }
-    .hero-layout { opacity: 1; transform: none; will-change: auto; }
+    .hero-layout { opacity: 1; transform: none; }
     .hero-button, .hero-button svg, .hero-button-primary::before, .hero-scroll { transition: none; }
   }
   @media (hover: none) {

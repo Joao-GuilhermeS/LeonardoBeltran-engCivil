@@ -13,11 +13,16 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 ---
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class:list={["brand", isHome && "brand-transition-pending"]} href="/#home" aria-label="VERTH — Engenharia Civil" data-brand-slot>
-      <VerthLogo idPrefix="header" class="brand-mark" />
-      <span class="brand-descriptor">Engenharia civil</span>
-    </a>
+  <div class="header-inner">
+    <div class="brand-cluster" data-home-brand={isHome ? '' : undefined}>
+      <a id="header-logo-target" class="logo-target" href="/#home" aria-label="VERTH — Engenharia Civil">
+        <VerthLogo idPrefix="header" class="brand-static-mark" />
+      </a>
+      <div class="brand-detail" data-brand-detail>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-descriptor">Engenharia civil</span>
+      </div>
+    </div>
 
     <nav class="main-nav" aria-label="Navegação principal">
       {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
@@ -45,6 +50,12 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   </div>
 </header>
 
+{isHome && (
+  <a id="floating-brand-logo" href="/#home" aria-label="VERTH — Engenharia Civil" aria-hidden="true" tabindex="-1">
+    <VerthLogo idPrefix="floating" class="floating-brand-mark" />
+  </a>
+)}
+
 <script>
   const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   const menuSummary = mobileMenu?.querySelector<HTMLElement>('summary');
@@ -66,8 +77,15 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 <style>
   .site-header {
     position: fixed;
-    z-index: 20;
-    inset: 0 0 auto;
+    z-index: 50;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
     border-bottom: 1px solid var(--verth-line);
     background: rgb(26 26 26 / 75%);
     -webkit-backdrop-filter: blur(14px);
@@ -76,27 +94,64 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   }
 
   .header-inner {
-    position: relative;
     display: flex;
-    min-height: var(--header-height);
+    width: 100%;
+    height: 100%;
     align-items: center;
     justify-content: space-between;
-    gap: 2rem;
+    gap: clamp(.75rem, 2vw, 2rem);
   }
 
-  .brand { display: flex; min-width: max-content; align-items: center; gap: 14px; transform: translateY(0); transition: opacity 550ms var(--motion-precise), transform 550ms var(--motion-precise); }
-  .brand-mark { display: block; width: 116px; height: 35px; overflow: visible; }
-  .brand-descriptor { display: flex; min-height: 22px; align-items: center; padding-left: 14px; border-left: 1px solid rgb(255 255 255 / 15%); color: var(--verth-muted); font-size: .78rem; white-space: nowrap; }
-  .js-enabled .brand[data-brand-slot].brand-transition-pending { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-  .js-enabled .brand[data-brand-slot].brand-is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .brand-cluster { display: flex; min-width: max-content; align-items: center; gap: 14px; margin-right: auto; }
+  .logo-target { position: relative; display: block; width: 116px; height: 35px; flex: none; }
+  .brand-static-mark { display: block; width: 100%; height: 100%; overflow: visible; }
+  .brand-cluster[data-home-brand] {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    pointer-events: none;
+    transition: opacity 500ms var(--motion-precise), transform 500ms var(--motion-precise);
+    will-change: transform, opacity;
+  }
+  .brand-cluster[data-home-brand].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+    transition-delay: 400ms;
+  }
+  .brand-detail { display: flex; align-items: center; gap: 14px; opacity: 1; transition: opacity 280ms var(--motion-precise); }
+  .brand-divider { display: block; width: 1px; height: 22px; background: rgb(255 255 255 / 15%); }
+  .brand-descriptor { color: var(--verth-muted); font-size: .78rem; white-space: nowrap; }
+
+  #floating-brand-logo {
+    position: fixed;
+    z-index: 60;
+    top: 110px;
+    left: 50%;
+    display: block;
+    width: clamp(260px, 34vw, 440px);
+    transform: translate3d(-50%, 0, 0) scale(1);
+    transform-origin: center top;
+    filter: blur(0);
+    will-change: transform, opacity, filter;
+    pointer-events: auto;
+    opacity: 1;
+    transition: opacity 400ms var(--motion-precise), transform 400ms var(--motion-precise), filter 400ms var(--motion-precise);
+    transition-delay: 500ms;
+  }
+  #floating-brand-logo.is-scrolled {
+    opacity: 0;
+    transform: translate3d(-50%, -24px, 0) scale(.94);
+    filter: blur(6px);
+    pointer-events: none;
+    transition-delay: 0s;
+  }
+  .floating-brand-mark { display: block; width: 100%; height: auto; overflow: visible; }
 
   .main-nav {
-    position: absolute;
-    left: 50%;
     display: flex;
     align-items: center;
     gap: clamp(1rem, 2.25vw, 2rem);
-    transform: translateX(-50%);
+    margin-right: clamp(1rem, 3vw, 2.5rem);
   }
   .main-nav a, .mobile-menu nav a {
     display: inline-flex;
@@ -187,9 +242,8 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 
   @media (max-width: 520px) {
     .header-inner { gap: .5rem; }
-    .brand { gap: .5rem; }
-    .brand-mark { width: 106px; height: 32px; }
-    .brand-descriptor { display: none; }
+    .brand-cluster { gap: .5rem; }
+    .brand-detail { display: none; }
     .header-cta { gap: .35rem; padding-inline: .6rem; font-size: .74rem; }
     .header-cta svg { width: 15px; }
   }
@@ -201,6 +255,9 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 
   @media (prefers-reduced-motion: reduce) {
     .main-nav a, .mobile-menu nav a, .header-cta { transition: none; }
-    .brand[data-brand-slot] { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+    .brand-cluster[data-home-brand] { opacity: 1; transform: none; pointer-events: auto; transition: none; will-change: auto; }
+    #floating-brand-logo { display: none; }
   }
+  :global(html:not(.js-enabled)) .brand-cluster[data-home-brand] { opacity: 1; transform: none; pointer-events: auto; }
+  :global(html:not(.js-enabled)) #floating-brand-logo { display: none; }
 </style>
