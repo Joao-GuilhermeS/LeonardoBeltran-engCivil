@@ -16,7 +16,7 @@ body {
   min-width: 320px;
   margin: 0;
   overflow-x: hidden;
-  background: #0e0e11;
+  background: #fafafa;
   color: var(--verth-text);
   font: 400 1rem/1.65 var(--font-ui);
   -webkit-font-smoothing: antialiased;

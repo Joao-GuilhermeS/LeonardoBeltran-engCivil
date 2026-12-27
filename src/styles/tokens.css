@@ -1,16 +1,17 @@
 :root {
-  color-scheme: dark;
-  --verth-carbon: #121214;
-  --verth-ink: #1a1a1a;
-  --verth-surface: #1e1e22;
+  color-scheme: light;
+  --verth-carbon: #f5f5f5;
+  --verth-ink: #1a1a1d;
+  --verth-surface: #fafafa;
   --verth-purple: #7b2cbf;
   --verth-purple-deep: #512078;
   --verth-lilac: #c77dff;
-  --verth-text: #f5f5f7;
-  --verth-muted: #a1a1aa;
-  --verth-subtle: #8a8f98;
-  --verth-line: rgb(255 255 255 / 8%);
-  --verth-highlight-edge: inset 0 1px rgb(255 255 255 / 7%);
+  --verth-text: #121214;
+  --verth-muted: #6b6b75;
+  --verth-subtle: #888e96;
+  --verth-line: rgb(0 0 0 / 10%);
+  --verth-highlight-edge: inset 0 1px rgb(0 0 0 / 6%);
+
   --font-ui: Inter, "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --container: 1200px;
