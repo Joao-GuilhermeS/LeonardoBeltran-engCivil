@@ -56,6 +56,7 @@ const { projeto, delay = 0, href = `/projetos/#${projeto.id}` } = Astro.props;
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .portfolio-media img { filter: grayscale(100%) contrast(1.05); }
+    .portfolio-card:hover { border-color: var(--verth-line-accent); }
     .portfolio-card:hover .portfolio-media img, .portfolio-card:focus-visible .portfolio-media img { filter: grayscale(0%) contrast(1); transform: scale(1.03); }
   }
   @media (hover: none) {
