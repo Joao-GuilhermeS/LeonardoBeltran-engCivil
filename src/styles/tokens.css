@@ -23,8 +23,8 @@
   --verth-dot-active: rgb(123 44 191 / 50%);
   --verth-cursor-glow: rgb(123 44 191 / 16%);
 
-  --font-ui: Inter, "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-ui: "Inter Variable", Inter, "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --container: 1200px;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --header-height: 72px;

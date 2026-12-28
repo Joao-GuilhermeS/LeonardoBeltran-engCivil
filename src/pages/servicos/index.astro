@@ -20,7 +20,7 @@ import { serviceWhatsAppLink, site } from '../../data/site';
           <article id={servico.id} class="service-card interactive-card" data-reveal data-reveal-delay={index * 60}>
             <span class="service-number">{servico.numero}</span>
             <div><h2>{servico.title}</h2><p>{servico.description}</p></div>
-            <a href={serviceWhatsAppLink(servico) ?? '/#contato'} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
+            <a href={serviceWhatsAppLink(servico) ?? site.contactFallback} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>

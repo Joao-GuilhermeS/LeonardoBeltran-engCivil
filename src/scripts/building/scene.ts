@@ -100,7 +100,9 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
       });
     const leave = { from: viewport * 0.08, to: Math.max(viewport * 0.2, (tops[0] ?? viewport) - viewport * 0.55) };
 
-    panelRest = panel ? topOf(panel) - end : 0;
+    // Em telas estreitas o rodapé é alto: a amostra final vale até ele aparecer.
+    const footer = small.matches ? document.querySelector<HTMLElement>('.site-footer')?.offsetHeight ?? 0 : 0;
+    panelRest = panel ? topOf(panel) - end + footer : 0;
     // A obra avança sem parar: parte ao lado do título e parte até a seção seguinte apontar.
     let done = 0;
     cues = createCues(leave, sections.flatMap((section, i) => {

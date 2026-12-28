@@ -4,19 +4,21 @@ import type { Projeto } from '../data/projetos';
 interface Props {
   projeto: Projeto;
   delay?: number;
-  href?: string;
+  /** Passe `null` onde o card não leva a lugar nenhum, como na própria página de Projetos. */
+  href?: string | null;
+  titleTag?: 'h2' | 'h3';
 }
 
-const { projeto, delay = 0, href = `/projetos/#${projeto.id}` } = Astro.props;
+const { projeto, delay = 0, href = `/projetos/#${projeto.id}`, titleTag: Title = 'h3' } = Astro.props;
+const Card = href ? 'a' : 'article';
 ---
 
-<a
+<Card
   class="portfolio-card interactive-card reveal-on-scroll"
   id={projeto.id}
   data-reveal
   data-reveal-delay={delay}
-  href={href}
-  aria-label={`${projeto.titulo}, ${projeto.categoria}. Abrir portfólio.`}
+  href={href ?? undefined}
 >
   <div class="portfolio-media">
     <img src={projeto.imagem} alt={projeto.alt} width="1600" height="1000" loading="lazy" decoding="async" />
@@ -24,11 +26,11 @@ const { projeto, delay = 0, href = `/projetos/#${projeto.id}` } = Astro.props;
   </div>
   <div class="portfolio-copy">
     <div class="portfolio-meta"><span>{projeto.categoria}</span><span>{projeto.ano}</span></div>
-    <h3>{projeto.titulo}</h3>
+    <Title class="portfolio-title">{projeto.titulo}</Title>
     <p>{projeto.resumoCurto}</p>
-    <span class="card-link">Prévia do projeto <b aria-hidden="true">↗</b></span>
+    {href && <span class="card-link">Ver no portfólio <b aria-hidden="true">→</b></span>}
   </div>
-</a>
+</Card>
 
 <style>
   .portfolio-card {
@@ -46,10 +48,10 @@ const { projeto, delay = 0, href = `/projetos/#${projeto.id}` } = Astro.props;
   .portfolio-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #ece8f0; }
   .portfolio-media::after { position: absolute; inset: 25% 0 0; background: linear-gradient(to top, rgb(248 246 243 / 92%), transparent); content: ''; pointer-events: none; }
   .portfolio-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter 600ms var(--motion-precise), transform 600ms var(--motion-precise); }
-  .image-caption { position: absolute; z-index: 1; right: 1rem; bottom: .9rem; left: 1rem; color: var(--verth-muted); font: 500 .61rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .image-caption { position: absolute; z-index: 1; right: 1rem; bottom: .9rem; left: 1rem; color: var(--verth-muted); font: 500 .68rem/1.4 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
   .portfolio-copy { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1.15rem 1.2rem; }
-  .portfolio-meta { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; color: var(--verth-muted); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
-  .portfolio-copy h3 { margin: 0 0 .45rem; font-size: 1.15rem; font-weight: 550; letter-spacing: -.025em; }
+  .portfolio-meta { display: flex; justify-content: space-between; gap: .75rem; margin-bottom: .65rem; color: var(--verth-muted); font: 500 .7rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .portfolio-title { margin: 0 0 .45rem; font-size: 1.15rem; font-weight: 550; letter-spacing: -.025em; }
   .portfolio-copy p { margin: 0 0 1rem; color: var(--verth-muted); font-size: .88rem; line-height: 1.55; }
   .card-link { display: flex; justify-content: space-between; gap: .5rem; margin-top: auto; color: var(--verth-accent); font-size: .8rem; }
   .card-link b { color: var(--verth-accent); font-weight: 500; }

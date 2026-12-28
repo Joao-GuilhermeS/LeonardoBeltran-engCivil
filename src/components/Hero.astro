@@ -47,14 +47,14 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     align-items: center;
     overflow: hidden;
     isolation: isolate;
-    padding: 0 24px;
+    padding: 0 var(--gutter);
     background: transparent;
   }
   .hero-layout {
     position: relative;
     z-index: 2;
     display: grid;
-    width: min(100%, 1200px);
+    width: min(100%, var(--container));
     min-height: 0;
     grid-template-columns: 1.15fr .85fr;
     grid-template-areas: 'copy brand';

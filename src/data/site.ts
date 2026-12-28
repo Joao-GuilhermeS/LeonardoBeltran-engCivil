@@ -17,13 +17,14 @@ export const site = {
   contactTitle: 'Vamos conversar sobre o seu projeto.',
   contactDescription: 'Conte em que etapa você está, o tipo de obra e a cidade. Com isso, a primeira conversa já começa pelo que importa.',
   projectPreviewTitle: 'Projetos que traduzem rigor em resultado.',
-  projectPreviewDescription: 'Estudos e obras residenciais, industriais e comerciais, com contexto e ficha técnica.',
+  projectPreviewDescription: 'Portfólio demonstrativo da VERTH: exemplos ilustrativos que darão lugar aos projetos reais.',
   servicePreviewTitle: 'Engenharia para cada etapa.',
-  servicePreviewDescription: 'Do primeiro estudo à entrega da obra, conheça as frentes de atuação da VERTH.',
+  servicePreviewDescription: 'Exemplos de frentes de atuação da VERTH, do primeiro estudo à entrega da obra, em fase de confirmação.',
   aboutPreviewTitle: 'Técnica, clareza e responsabilidade.',
   aboutPreviewDescription: 'A VERTH aproxima o rigor da engenharia de quem vai construir: decisões explicadas, etapas organizadas e atenção ao que acontece no canteiro.',
   whatsappNumber: '', // TODO: incluir DDI + DDD + número, apenas dígitos, após validação.
-  contactFallback: '/#contato',
+  contactPendingDescription: 'O canal direto será ativado assim que os dados de contato forem confirmados. Enquanto isso, conheça os serviços e veja qual se aproxima da sua necessidade.',
+  contactFallback: '/contato/',
   contactPendingLabel: 'Contato provisório: dados do WhatsApp aguardam validação.',
   email: '', // TODO: confirmar se haverá um e-mail público.
   location: '', // TODO: confirmar cidades e regiões atendidas.

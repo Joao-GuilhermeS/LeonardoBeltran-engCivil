@@ -1,16 +1,25 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = `${site.name} | Engenharia Civil`,
   description = site.description,
+  noindex = false,
 } = Astro.props;
+
+// Depende de `site` em astro.config.mjs, a definir junto com o domínio.
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -23,10 +32,17 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div id="global-dot-grid" aria-hidden="true"></div>
@@ -34,6 +50,7 @@ const {
     <div id="global-cursor-glow" aria-hidden="true"></div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <slot />
+    <SiteFooter />
   </body>
 </html>
 
