@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import BuildingScene from '../components/BuildingScene.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projetosEmDestaque } from '../data/projetos';
 import { servicos } from '../data/servicos';
@@ -13,6 +14,7 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
 ---
 
 <BaseLayout title="VERTH | Engenharia Civil" description={site.description}>
+  <BuildingScene />
   <Header />
   <main id="conteudo">
     <Hero />

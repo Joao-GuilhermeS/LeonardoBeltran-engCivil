@@ -12,8 +12,8 @@
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--verth-bg` | `#F8F6F3` | Fundo principal off-white. |
-| `--verth-bg-alt` | `#F1EEEA` | Off-white mais denso para transições de fundo. |
+| `--verth-bg` | `#FFFFFF` | Fundo principal branco. |
+| `--verth-bg-alt` | `#EAEAEA` | Cinza do arquivo do cliente; só apoio. |
 | `--verth-card` | branco → branco 72% | Superfície de cards e painéis, com `--verth-card-shadow`. |
 | `--verth-purple` / `--verth-accent` | `#7B2CBF` | Ação principal, links, ícones e textos de destaque. |
 | `--verth-purple-deep` | `#512078` | Início dos degradês da marca e traços técnicos. |
@@ -29,7 +29,7 @@ O tema claro foi pedido pelo cliente e substitui a versão escura (referência: 
 O vetor contém um degradê horizontal de carvão para violeta e a versão inversa, além de uma área de luz violeta difusa sobre o carvão. Para a interface, usar a transição de forma contida: uma aurora radial no hero ou um destaque em uma seção, mantendo texto e CTA com contraste sólido.
 
 ```css
-background: linear-gradient(105deg, #9D4EDD, #7B2CBF);
+background: linear-gradient(105deg, #512078, #7B2CBF);
 background: radial-gradient(ellipse at 70% 40%, rgb(123 44 191 / 12%), transparent 55%);
 ```
 
@@ -43,10 +43,11 @@ Os valores intermediários dos exemplos são tratamento de interface, não ponto
 
 ## Interface e comportamento
 
-- Direção visual: engenharia contemporânea, precisa e editorial; usar off-white, violeta e áreas de respiro.
+- Direção visual: engenharia contemporânea, precisa e editorial; usar branco, violeta e áreas de respiro.
 - Navbar enxuta inspirada na hierarquia da Linear: marca, categorias principais e CTA secundário contornado.
 - Cabeçalho fixo com vidro branco (`rgba(255, 255, 255, 0.85)`), desfoque de 14px, raio de 14px, sombra suave e CTA contornado em violeta.
-- Hero explica VERTH em uma frase, com ação para explorar serviços e ação para conversar; usa aurora radial, desenho técnico abstrato, entrada escalonada e profundidade 3D sutil.
+- Hero explica VERTH em uma frase, com ação para explorar serviços e ação para conversar; os dois arcos percorrem uma planta baixa, erguem um prédio 3D em linhas e estacionam sob o nome. O prédio continua, suave, atrás das seções da home (`src/scripts/building/`).
+- Arcos: superior de carvão a violeta; inferior de violeta a carvão. Não usar lilás no logo.
 - Movimento de cursor e parallax devem ter limites pequenos e ser desativados com `prefers-reduced-motion`; em toque, a arte permanece estática e legível.
 - Catálogo organizado por categoria/serviço; cada item conduz ao WhatsApp do engenheiro com o nome do serviço pré-preenchido.
 - Portfólio grande e visual. Imagens podem iniciar em escala de cinza e revelar cor em hover/foco. Em telas sem hover, exibir em cor desde o início.

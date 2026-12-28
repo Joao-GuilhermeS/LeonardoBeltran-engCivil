@@ -21,7 +21,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F8F6F3" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,10 +29,6 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <div id="global-ambient-glow" aria-hidden="true">
-      <span class="ambient-orb-wrap ambient-top"><i class="ambient-orb"></i></span>
-      <span class="ambient-orb-wrap ambient-bottom"><i class="ambient-orb"></i></span>
-    </div>
     <div id="global-dot-grid" aria-hidden="true"></div>
     <div id="global-lilac-grid" aria-hidden="true"></div>
     <div id="global-cursor-glow" aria-hidden="true"></div>
@@ -103,20 +99,6 @@ const {
       targetY = event.clientY;
       if (frame) return;
       frame = window.requestAnimationFrame(animateCursor);
-    }, { passive: true });
-  }
-
-  const ambientLayer = document.querySelector<HTMLElement>('#global-ambient-glow');
-  if (ambientLayer && !prefersReducedMotion.matches) {
-    let scrollFrame = 0;
-    window.addEventListener('scroll', () => {
-      if (scrollFrame) return;
-      scrollFrame = window.requestAnimationFrame(() => {
-        const offset = Math.min(window.scrollY * 0.08, 72);
-        ambientLayer.style.setProperty('--ambient-top-y', `${-offset}px`);
-        ambientLayer.style.setProperty('--ambient-bottom-y', `${offset}px`);
-        scrollFrame = 0;
-      });
     }, { passive: true });
   }
 </script>

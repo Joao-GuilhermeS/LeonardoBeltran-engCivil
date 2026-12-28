@@ -15,8 +15,10 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 | D-009 | Não adicionar CMS, backend ou banco antes de confirmar necessidade. | Aprovada como base técnica | Reduz custo e manutenção da primeira versão. |
 | D-010 | Vercel é uma opção de hospedagem; não configurar produção ainda. | A confirmar | Domínio, titularidade, conta e custos precisam ser acordados. |
 | D-011 | Não publicar projetos, credenciais ou depoimentos sem validação e autorização. | Regra do projeto | Evita informação inexata ou divulgação sem consentimento. |
-| D-012 | Usar tema claro off-white `#F8F6F3`, com violeta como acento. | Aprovada pelo cliente | Substitui o fundo escuro; layout, cards, scroll e efeitos de cursor já validados são preservados. |
+| D-012 | Usar tema claro off-white `#F8F6F3`, com violeta como acento. | Substituída por D-014 no fundo | Substitui o fundo escuro; layout, cards, scroll e efeitos de cursor já validados são preservados. |
 | D-013 | Usar projetos e textos fictícios durante o desenvolvimento. | Provisória | Conteúdo sinalizado como demonstrativo; substituir por material aprovado antes de publicar (D-011). |
+| D-014 | Fundo branco `#FFFFFF`, com logo e arcos em carvão e violeta conforme o arquivo do cliente. | Aprovada | Substitui o off-white de D-012; `#EAEAEA` fica só como apoio. |
+| D-015 | Hero com prédio 3D montado pelos arcos da marca, que continua atrás das seções da home. | Aprovada | Canvas próprio, sem biblioteca; estático com movimento reduzido. |
 
 ## Modelo para novas decisões
 
