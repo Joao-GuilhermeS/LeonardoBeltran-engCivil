@@ -82,9 +82,6 @@ summary:focus-visible {
   .interactive-card:hover { border-color: var(--verth-line-accent); }
 }
 
-/* Card que está construindo a sua parte do prédio (scripts/building/scene.ts). */
-.interactive-card.is-building.is-building { border-color: var(--verth-accent); }
-
 @media (prefers-reduced-motion: reduce) {
   .interactive-card { transition: none; }
 }

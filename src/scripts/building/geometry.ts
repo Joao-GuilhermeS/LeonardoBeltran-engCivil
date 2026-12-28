@@ -95,9 +95,6 @@ const FLOORS: Floor[] = [
 ];
 export const HEIGHT = FLOORS[FLOORS.length - 1].top;
 
-/** Onde a linha de chamada toca a obra ao fim de cada etapa, da planta à obra pronta. */
-export const CALLOUTS: Vec3[] = [[-4, GROUND, 0], [-4, 0, 0], [-4, 2.5, 0], [-4, 6.63, 0], [-4, 4.8, 0], [-1.8, 9.39, 0]];
-
 /** Torre de escada e elevador, encaixada no canto interno do L. */
 const CORE = { x1: -1.1, x2: -0.12, z1: 0.12, z2: 1.1 };
 

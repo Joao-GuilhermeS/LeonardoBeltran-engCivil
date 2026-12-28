@@ -129,7 +129,6 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
     padding: clamp(4.5rem, 8vw, 7.5rem) 0;
     border-top: 0;
     background: transparent;
-    scroll-margin-top: 84px;
   }
   .section-heading { max-width: 780px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
   .section-index { margin-bottom: .9rem; color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .13em; }
@@ -209,18 +208,14 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
     .contact-action { justify-content: space-between; white-space: normal; }
   }
 
-  /* A obra se constrói no fundo: o conteúdo abre espaço para ela à direita ou, em telas estreitas, acima. */
+  /* A obra é plano de fundo: os títulos abrem espaço para ela, os cards passam por cima e, no fim, ela pousa sobre o contato. */
+  :global(.js-enabled) :is(.projects-preview, .services-preview) .section-heading { display: flex; min-height: 62svh; flex-direction: column; justify-content: center; }
+  .preview-section { scroll-margin-top: -40px; }
   @media (min-width: 901px) {
-    :global(.js-enabled) .preview-section:not(.contact-preview) .container:not(.about-layout) > * { max-width: 56%; }
-    :global(.js-enabled) .preview-section .section-heading h2 { font-size: clamp(2.1rem, 3.9vw, 3.4rem); }
-    :global(.js-enabled) .project-grid { grid-template-columns: 1fr; gap: clamp(1.5rem, 4vh, 2.5rem); }
-    :global(.js-enabled) .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    :global(.js-enabled) .section-action { justify-content: flex-start; }
-    :global(.js-enabled) .about-preview .about-layout { grid-template-columns: minmax(0, 56%); gap: 2rem; }
-    :global(.js-enabled) .about-preview .about-photo-frame { justify-self: start; }
-    :global(.js-enabled) .contact-preview { padding-top: 58vh; }
+    :global(.js-enabled) :is(.projects-preview, .services-preview) .section-heading > * { max-width: 54%; }
   }
+  :global(.js-enabled) .contact-preview { padding-top: 58vh; scroll-margin-top: calc(60px - 58vh); }
   @media (max-width: 900px) {
-    :global(.js-enabled) .preview-section { padding-top: 62vh; padding-top: 62svh; }
+    :global(.js-enabled) :is(.projects-preview, .services-preview) .section-heading { min-height: 78svh; justify-content: flex-start; }
   }
 </style>

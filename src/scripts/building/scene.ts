@@ -1,5 +1,5 @@
 import { createFlight, createRoute, distanceAt, lengthOf, trailAt, type Point } from './flight.ts';
-import { BUILD_GROWTH, CALLOUTS, GROWTH, HEIGHT, STEPS, createBuilding, type Piece, type Vec3 } from './geometry.ts';
+import { BUILD_GROWTH, GROWTH, HEIGHT, STEPS, createBuilding, type Piece, type Vec3 } from './geometry.ts';
 import { BUILD_END, PACE, between, buildAt, createAnchors, createCues, scrollPosition, smooth, stateAt, type Anchor, type Cue, type State } from './states.ts';
 
 interface Pose {
@@ -21,13 +21,12 @@ const FACE = 1;
 /** Distância, em unidades do prédio, de onde as peças chegam. */
 const DROP = 1.5;
 const SLIDE = 2.4;
-/** Quanto da obra cada grupo de cards constrói, de 0 a STEPS. */
-const GROUPS = [
-  { selector: '#projetos .interactive-card', until: 2 },
-  { selector: '#servicos .interactive-card', until: 4 },
-  { selector: '#sobre .about-pillar', until: STEPS },
-  { selector: '#contato .interactive-card', until: BUILD_END },
-];
+/** Avanço da obra, de 0 a STEPS, ao fim de cada seção: projetos, serviços, sobre e contato. */
+const UNTIL = [2, 4, STEPS, BUILD_END];
+/** Parte do avanço que acontece ao lado do título, com a obra à vista; o resto segue sob os cards. */
+const BESIDE_TITLE = 0.55;
+/** Presença do prédio sob o conteúdo: no desktop os cards deslizam sobre ele; em telas estreitas o texto o cobre. */
+const UNDER_CONTENT = { wide: 0.5, narrow: 0.16 };
 const LABEL_FONT = '500 10px "JetBrains Mono", Consolas, monospace';
 
 const css = ([r, g, b]: Rgb) => `rgb(${r}, ${g}, ${b})`;
@@ -46,7 +45,6 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
 
   const small = window.matchMedia('(max-width: 900px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const groups = GROUPS.map(({ selector, until }) => ({ until, cards: [...document.querySelectorAll<HTMLElement>(selector)] }));
   const panel = document.querySelector<HTMLElement>('#contato .interactive-card');
   const sections = ['projetos', 'servicos', 'sobre', 'contato']
     .map((id) => document.getElementById(id))
@@ -66,13 +64,10 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
   let scroll = 0;
   let anchors: Anchor[] = [];
   let cues: Cue[] = [];
-  /** Cards por linha, com o ponto em que cada linha conclui a sua parte. */
-  let rows: { y: number; cards: HTMLElement[] }[] = [];
-  let active: HTMLElement[] = [];
   /** Altura do painel de contato na tela com a página no fim. */
   let panelRest = 0;
-  /** Faixas verticais da página ocupadas por conteúdo. */
-  let blocks: { top: number; bottom: number }[] = [];
+  /** Áreas da página ocupadas por conteúdo, em pixels. */
+  let blocks: { left: number; right: number; top: number; bottom: number }[] = [];
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
   const resize = () => {
@@ -84,11 +79,11 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
 
-  /** Mede as seções e os cards só quando o layout muda, não a cada quadro. */
+  /** Mede as seções só quando o layout muda, não a cada quadro. */
   const measure = () => {
     const viewport = window.innerHeight;
     const end = document.documentElement.scrollHeight - viewport;
-    // offsetTop ignora o deslocamento da animação de entrada dos cards.
+    // offsetTop ignora o deslocamento das animações de entrada.
     const topOf = (element: HTMLElement) => {
       let top = 0;
       for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
@@ -96,30 +91,29 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     };
     const tops = sections.map(topOf);
     anchors = createAnchors(tops, viewport, end);
-    blocks = sections.map((section) => {
-      const content = section.querySelector<HTMLElement>('.container') ?? section;
-      const top = topOf(content);
-      return { top, bottom: top + content.offsetHeight };
-    });
-    const leave = { from: viewport * 0.08, to: Math.max(viewport * 0.2, (tops[0] ?? viewport) - viewport * 0.5) };
+    // Dos títulos conta só o texto; o respiro em volta deixa a obra à vista.
+    blocks = sections.flatMap((section) => [...section.querySelectorAll<HTMLElement>('.section-heading > *, .container > :not(.section-heading, .about-copy), .about-copy > :not(.section-heading)')])
+      .map((element) => {
+        const top = topOf(element);
+        const { left, right } = element.getBoundingClientRect();
+        return { left, right, top, bottom: top + element.offsetHeight };
+      });
+    const leave = { from: viewport * 0.08, to: Math.max(viewport * 0.2, (tops[0] ?? viewport) - viewport * 0.55) };
 
     panelRest = panel ? topOf(panel) - end : 0;
-    rows = [];
-    if (small.matches) {
-      // Em telas estreitas o conteúdo cobre a largura: a obra avança no respiro acima de cada seção.
-      cues = createCues(leave, groups.map(({ until }, i) => ({ until, spots: blocks[i] ? [blocks[i].top - viewport * 0.62] : [] })), end);
-      return;
-    }
-    cues = createCues(leave, groups.map(({ until, cards }) => ({
-      until,
-      spots: cards.map((card) => {
-        const y = topOf(card) + card.offsetHeight / 2 - viewport * 0.5;
-        const row = rows[rows.length - 1];
-        if (row && Math.abs(row.y - y) < 4) row.cards.push(card);
-        else rows.push({ y, cards: [card] });
-        return y;
-      }),
-    })), end);
+    // A obra avança sem parar: parte ao lado do título e parte até a seção seguinte apontar.
+    let done = 0;
+    cues = createCues(leave, sections.flatMap((section, i) => {
+      const [from, until] = [done, UNTIL[i]];
+      done = until;
+      const heading = section.querySelector<HTMLElement>('.section-heading');
+      if (!heading) return [{ until, spots: [(panel ? topOf(panel) : tops[i]) - viewport * 0.72] }];
+      const beside = topOf(heading) + heading.offsetHeight - viewport * 0.6;
+      return [
+        { until: from + (until - from) * BESIDE_TITLE, spots: [beside] },
+        { until, spots: [(tops[i + 1] ?? end) - viewport * 0.5] },
+      ];
+    }), end);
   };
 
   /** Enquadramento em cada seção; o comportamento do prédio fica em states.ts. */
@@ -136,23 +130,28 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     const ground = panel?.getBoundingClientRect();
     const onPanel = (size: number, x: number, sink: number): Pose => ({ x: width * x, y: (ground?.top ?? height * 0.8) - size * sink, size, fade: 1 });
     // Cabe inteiro entre o cabeçalho e o painel quando a página termina.
-    const room = Math.max(height * 0.2, (panelRest - 80) / 1.45);
+    const room = Math.max(height * 0.2, (panelRest - 116) / 1.36);
     if (compact) {
       const size = Math.min(height * 0.27, width * 0.56);
       const last = Math.min(size, room);
-      const rest = at(0.5, 0.36, size, 1);
+      const rest = at(0.5, 0.67, size, 1);
       return [start, rest, rest, rest, onPanel(last, 0.5, 0.66)];
     }
-    const size = Math.min(height * 0.47, width * 0.27);
-    return [start, at(0.765, 0.5, size, 1), at(0.765, 0.5, size, 1), at(0.765, 0.5, size, 1), onPanel(Math.min(size, room), 0.5, 0.66)];
+    const size = Math.min(height * 0.48, width * 0.28);
+    const rest = at(0.765, 0.52, size, 1);
+    return [start, rest, rest, rest, onPanel(Math.min(size, room), 0.5, 0.66)];
   };
 
-  /** Em telas estreitas, clareia o prédio na proporção em que o conteúdo passa sobre ele. */
+  /** Clareia o prédio aos poucos, na proporção da área que o conteúdo ocupa sobre ele. */
   const openness = (pose: Pose) => {
-    if (!small.matches) return 1;
-    const [top, bottom] = [pose.y - pose.size * 0.7, pose.y + pose.size * 0.7];
-    const covered = blocks.reduce((sum, block) => sum + Math.max(0, Math.min(bottom, block.bottom - window.scrollY) - Math.max(top, block.top - window.scrollY)), 0);
-    return lerp(1, 0.22, smooth(clamp((covered / (bottom - top)) * 1.6)));
+    const [left, right] = [pose.x - pose.size * 0.5, pose.x + pose.size * 0.5];
+    const [top, bottom] = [pose.y - pose.size * 0.66, pose.y + pose.size * 0.66];
+    const covered = blocks.reduce((sum, block) => {
+      const across = Math.min(right, block.right) - Math.max(left, block.left);
+      const down = Math.min(bottom, block.bottom - window.scrollY) - Math.max(top, block.top - window.scrollY);
+      return sum + Math.max(0, across) * Math.max(0, down);
+    }, 0) / ((right - left) * (bottom - top));
+    return small.matches ? lerp(1, UNDER_CONTENT.narrow, smooth(clamp(covered * 2.4))) : lerp(1, UNDER_CONTENT.wide, smooth(clamp(covered * 1.4)));
   };
 
   const poseAt = (list: Pose[], position: number): Pose => {
@@ -269,43 +268,6 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     target.globalAlpha = 1;
   };
 
-  /** Linha de chamada: liga o card que está construindo ao ponto da obra em que ele atua. */
-  const drawCallout = (pose: Pose, state: State, build: number) => {
-    const row = small.matches ? undefined : rows.find(({ y }) => y >= scroll - height * 0.12);
-    const box = row?.cards[row.cards.length - 1].getBoundingClientRect();
-    const inPanel = row?.cards[0] === panel;
-    // Aparece com o card e some antes de ele sair da tela.
-    const middle = box ? box.top + box.height / 2 : 0;
-    const strength = box && row?.cards[0].classList.contains('is-visible') && build > 0.02 && !inPanel ? smooth(clamp((height * 0.92 - middle) / (height * 0.14))) * smooth(clamp((middle - height * 0.2) / (height * 0.12))) : 0;
-    const next = strength > 0.4 && row ? row.cards : [];
-    if (next !== active && (next.length !== active.length || next[0] !== active[0])) {
-      active.forEach((card) => card.classList.remove('is-building'));
-      next.forEach((card) => card.classList.add('is-building'));
-      active = next;
-    }
-    if (!box || strength <= 0) return;
-
-    const step = Math.min(STEPS - 1, Math.floor(build));
-    const t = clamp(build - step);
-    const [a, b] = [CALLOUTS[step], CALLOUTS[step + 1]];
-    const [x, y] = projector(pose, state)([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]);
-    const bend = lerp(box.right, x, 0.45);
-    context.strokeStyle = css(VIOLET);
-    context.fillStyle = css(VIOLET);
-    context.lineWidth = 1;
-    context.globalAlpha = 0.6 * strength;
-    context.beginPath();
-    context.moveTo(box.right, middle);
-    context.lineTo(bend, middle);
-    context.lineTo(x, y);
-    context.stroke();
-    context.globalAlpha = strength;
-    context.beginPath();
-    context.arc(x, y, 3, 0, Math.PI * 2);
-    context.fill();
-    context.globalAlpha = 1;
-  };
-
   /** Clareia o prédio atrás do nome para manter a marca legível. */
   const clearBehindMark = (mark: DOMRect, strength: number) => {
     if (strength <= 0 || mark.bottom < 0) return;
@@ -374,7 +336,8 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     const position = still ? Math.round(scrollPosition(anchors, window.scrollY)) : scrollPosition(anchors, scroll);
     const build = still ? [BUILD_END, 2, 4, BUILD_END, BUILD_END][position] : buildAt(cues, scroll);
     const pose = poseAt(poses(mark), position);
-    if (position > 0) pose.fade *= openness(pose);
+    // No contato o prédio pousa sobre o painel, sem texto por cima.
+    pose.fade *= lerp(1, openness(pose), clamp(position) * clamp(4 - position));
     const state = stateAt(position);
     const inHero = clamp(1 - position);
     if (!still) {
@@ -387,7 +350,6 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     }
     context.clearRect(0, 0, width, height);
     drawBuilding(context, pose, state, build, docked ? 9 : stage);
-    if (!still && docked) drawCallout(pose, state, build);
     clearBehindMark(mark, clamp(stage - 1) * clamp(1 - position * 2));
     if (!docked) drawArcs(pose, state, stage, 1);
     else if (now - dockedAt < FADE) drawArcs(pose, state, 3, 1 - (now - dockedAt) / FADE);

@@ -1,6 +1,6 @@
 # Construção na rolagem — desenho aprovado
 
-> **Revisado em 2026-12-28 (D-018):** o usuário aprovou o prédio e a animação, mas pediu a retirada da tela fixa com as etapas. A obra agora avança no fundo da página, ligada aos cards das seções. O que segue sobre cena fixa, textos de etapa, indicador e link de pular não vale mais.
+> **Revisado em 2026-12-28 (D-018):** o usuário aprovou o prédio e a animação, mas pediu a retirada da tela fixa com as etapas. A obra agora avança no fundo da página, como plano de fundo e com prioridade para o conteúdo (D-019 e D-020). O que segue sobre cena fixa, textos de etapa, indicador e link de pular não vale mais.
 
 Aprovado pelo usuário em 2026-12-28. Substitui a geometria e os estados de rolagem de `2026-12-28-edificio-modular-design.md`. A entrada com os arcos continua valendo.
 
