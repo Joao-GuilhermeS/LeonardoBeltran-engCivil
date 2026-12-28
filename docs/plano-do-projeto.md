@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-A v0.1.0 tem a base visual dark, tokens, Header responsivo, Hero cinematográfica, rotas independentes para cada item da navegação e previews das páginas na Home. O scroll reveal está implementado com fallback para movimento reduzido e navegadores sem `IntersectionObserver`.
+A v0.1.0 tem a base visual clara off-white, tokens, Header responsivo, Hero cinematográfica, rotas independentes para cada item da navegação e previews das páginas na Home. O scroll reveal está implementado com fallback para movimento reduzido e navegadores sem `IntersectionObserver`.
 
 As rotas de Projetos, Serviços, Sobre nós e Contato ainda são previews. A navegação estrutural não significa que o conteúdo comercial esteja concluído. A release aguarda revisão visual, responsiva, de acessibilidade e build; não considerar publicada ou pronta para produção.
 

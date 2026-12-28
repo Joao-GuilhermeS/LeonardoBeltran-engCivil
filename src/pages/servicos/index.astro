@@ -13,14 +13,14 @@ import { serviceWhatsAppLink, site } from '../../data/site';
       <header data-reveal>
         <p class="eyebrow">02 <span>//</span> SERVIÇOS</p>
         <h1 id="page-title">Engenharia para cada etapa.</h1>
-        <p class="intro">Exemplos iniciais de atuação. O escopo de cada serviço deve ser confirmado diretamente com o engenheiro.</p>
+        <p class="intro">Escolha a frente que mais se aproxima da sua necessidade. O escopo é definido em conversa com o engenheiro.</p>
       </header>
       <div class="services-list">
         {servicos.map((servico, index) => (
           <article id={servico.id} class="service-card interactive-card" data-reveal data-reveal-delay={index * 60}>
             <span class="service-number">{servico.numero}</span>
             <div><h2>{servico.title}</h2><p>{servico.description}</p></div>
-            <a href={serviceWhatsAppLink(servico) ?? '/#contato'} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
+            <a href={serviceWhatsAppLink(servico) ?? site.contactFallback} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>
@@ -30,20 +30,20 @@ import { serviceWhatsAppLink, site } from '../../data/site';
 </BaseLayout>
 
 <style>
-  .services-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-carbon); }
+  .services-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-bg); }
   .page-content > header { max-width: 760px; margin-bottom: 2.5rem; }
   .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
   .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
-  .eyebrow span, .service-number { color: var(--verth-lilac); }
+  .eyebrow span, .service-number { color: var(--verth-accent); }
   h1 { margin: 0 0 1rem; font-size: clamp(2.7rem, 6vw, 5rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
   .intro { max-width: 620px; color: var(--verth-muted); }
   .services-list { border-top: 1px solid var(--verth-line); }
-  .service-card { display: grid; grid-template-columns: 55px minmax(0, 1fr) auto; align-items: start; gap: 1rem; padding: 1.4rem 1rem; border-right: 0; border-left: 0; border-radius: 0; background: rgb(255 255 255 / 1%); }
+  .service-card { display: grid; grid-template-columns: 55px minmax(0, 1fr) auto; align-items: start; gap: 1rem; padding: 1.4rem 1rem; border-right: 0; border-left: 0; border-radius: 0; background: rgb(255 255 255 / 60%); }
   .service-number { padding-top: .2rem; font: 500 .7rem/1.5 var(--font-mono); }
   .service-card h2 { margin: 0 0 .35rem; font-size: 1.08rem; font-weight: 550; }
   .service-card p { max-width: 650px; margin: 0; color: var(--verth-muted); font-size: .88rem; }
   .service-card a { display: inline-flex; min-height: 44px; align-items: center; gap: .55rem; color: var(--verth-text); font-size: .82rem; }
-  .service-card a span { color: var(--verth-lilac); }
+  .service-card a span { color: var(--verth-accent); }
   .service-note { margin: 1.5rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
   @media (max-width: 600px) { .services-page { padding-top: calc(var(--header-height, 72px) + 2rem); } .service-card { grid-template-columns: 38px 1fr; gap: .7rem; padding: 1.15rem .6rem; } .service-card a { grid-column: 2; } }
 </style>

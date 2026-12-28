@@ -7,7 +7,7 @@ Este documento descreve o que está implementado no código, como as partes se c
 - **Produto:** site institucional da VERTH, startup de engenharia civil.
 - **Tecnologia:** Astro estático, TypeScript e CSS nativo. Não há backend, banco de dados ou CMS.
 - **Estado:** base visual e rotas estruturais da v0.1.0 em desenvolvimento. O conteúdo comercial, WhatsApp e portfólio ainda dependem de validação.
-- **Conversão:** quando o número estiver configurado, os links podem abrir o WhatsApp com mensagem contextual. Enquanto isso, apontam para a seção provisória de contato na Home.
+- **Conversão:** quando o número estiver configurado, os links podem abrir o WhatsApp com mensagem contextual. Enquanto isso, apontam para a página de Contato, que informa que o canal está pendente.
 - **Qualidade:** a estrutura inclui recursos de acessibilidade e movimento reduzido, mas ainda falta uma revisão visual, responsiva, de acessibilidade e de build antes de considerar a versão validada.
 
 ## Páginas disponíveis
@@ -17,9 +17,9 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 | Página | Rota | Implementação atual |
 | --- | --- | --- |
 | Home | `/` | Header, Hero e previews de Projetos, Serviços, Sobre nós e Contato. |
-| Projetos | `/projetos/` | Página estrutural com título e texto provisórios; sem projetos reais. |
-| Serviços | `/servicos/` | Página estrutural; o catálogo ainda não é apresentado. |
-| Sobre nós | `/sobre/` | Página estrutural; perfil e informações profissionais aguardam validação. |
+| Projetos | `/projetos/` | Grade com três projetos fictícios, sinalizados como demonstrativos. |
+| Serviços | `/servicos/` | Lista dos seis serviços provisórios com link contextual. |
+| Sobre nós | `/sobre/` | Apresentação e pilares; retrato e dados profissionais aguardam validação. |
 | Contato | `/contato/` | Página estrutural com aviso de que os dados de contato estão pendentes. |
 
 ## Como o site está organizado
@@ -29,7 +29,7 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 - [`src/layouts/BaseLayout.astro`](../src/layouts/BaseLayout.astro) fornece o documento HTML em português, título, descrição, favicon, cor do navegador e carregamento das fontes Inter e JetBrains Mono. Também inicializa os reveals e destaca a rota atual na navegação.
 - [`src/components/Header.astro`](../src/components/Header.astro) renderiza a marca, navegação para páginas, estado da rota ativa e CTA de contato. Em telas menores, usa um menu expansível com `aria-expanded` que fecha quando uma rota é selecionada.
 - [`src/components/Hero.astro`](../src/components/Hero.astro) contém a apresentação principal, desenho técnico vetorial, arcos de marca, iluminação radial, efeito de cursor, inclinação 3D e parallax de rolagem.
-- [`src/components/PagePreview.astro`](../src/components/PagePreview.astro) reaproveita o layout das páginas estruturais de Projetos, Serviços, Sobre nós e Contato.
+- [`src/components/PagePreview.astro`](../src/components/PagePreview.astro) fornece o layout da página de Contato.
 - [`src/pages/index.astro`](../src/pages/index.astro) monta Header, Hero e os quatro previews com IDs para navegação interna e teste do reveal.
 - `src/pages/{projetos,servicos,sobre,contato}/index.astro` fornece as rotas próprias e passa os textos correspondentes ao componente `PagePreview`.
 - `src/components/SiteFooter.astro` existe como componente, mas ainda não é incluído nas páginas; o rodapé pertence a uma etapa futura.
@@ -40,14 +40,14 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 
 - `whatsappNumber` está vazio até o cliente fornecer o telefone público com DDI e DDD.
 - `createWhatsAppLink(message)` remove caracteres não numéricos do telefone e retorna um link `wa.me` codificado. Sem telefone, retorna `null`.
-- `contactLink(message)` usa o link do WhatsApp quando possível; caso contrário, retorna `/#contato`, levando a pessoa da página atual ao aviso provisório na Home.
-- `serviceCategories` contém seis exemplos de serviços e `serviceWhatsAppLink(service)` gera mensagens com o nome do serviço. O catálogo ainda não está conectado à interface da fase atual.
-- `projects` está vazio. Não há imagens de obras aprovadas no diretório público.
+- `contactLink(message)` usa o link do WhatsApp quando possível; caso contrário, retorna `/contato/`, que avisa que o canal ainda será ativado e aponta para os serviços.
+- `serviceCategories` contém seis exemplos de serviços e `serviceWhatsAppLink(service)` gera mensagens com o nome do serviço. O catálogo aparece na Home e na página de Serviços.
+- `projetos.ts` contém três projetos fictícios com ilustrações. Não há imagens de obras aprovadas no diretório público.
 - `email` e `location` também estão vazios.
 
 ### Estilos e movimento
 
-- [`src/styles/tokens.css`](../src/styles/tokens.css) define a paleta carvão/violeta, fontes, dimensões e a curva de movimento da interface.
+- [`src/styles/tokens.css`](../src/styles/tokens.css) define a paleta off-white/violeta e os tokens de superfície, linha e efeitos, fontes, dimensões e a curva de movimento da interface.
 - `src/styles/global.css` aplica estilos base, container, foco de teclado e rolagem suave quando o usuário não solicita movimento reduzido.
 - Os elementos com `data-reveal` usam `IntersectionObserver`. Ao entrarem na área visível, recebem `.is-visible` uma vez e deixam de ser observados. `data-reveal-delay` define o atraso em milissegundos para o escalonamento.
 - Sem JavaScript ou suporte a `IntersectionObserver`, o conteúdo permanece visível. Com `prefers-reduced-motion: reduce`, os reveals e o parallax não ocultam nem deslocam o conteúdo.
@@ -57,12 +57,12 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 ## O que já foi feito
 
 - Base Astro organizada para páginas estáticas, dados compartilhados e componentes reutilizáveis.
-- Direção visual dark com tokens de cor, tipografia, superfícies, bordas e foco visível.
+- Direção visual clara off-white com tokens de cor, tipografia, superfícies, bordas e foco visível.
 - Header responsivo com navegação para cinco páginas e CTA provisório.
 - Hero com entrada escalonada, aurora violeta, desenho técnico, spotlight, perspectiva e parallax com respeito a movimento reduzido.
 - Rotas iniciais para Home, Projetos, Serviços, Sobre nós e Contato.
 - Previews estruturais das quatro áreas secundárias na Home, todos equipados com scroll reveal.
-- Fallback de contato que funciona a partir das páginas internas e retorna à seção `#contato` da Home.
+- Fallback de contato que leva todas as páginas a `/contato/` enquanto não há número de WhatsApp.
 
 ## O que falta
 

@@ -6,7 +6,7 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 | --- | --- | --- | --- |
 | D-001 | A marca principal do produto é VERTH; Leonardo Beltran é o engenheiro responsável pela iniciativa. | Aprovada pelo cliente | Identidade e textos do site devem priorizar VERTH. |
 | D-002 | Usar Astro estático, TypeScript e CSS nativo para a primeira versão. | Aprovada como base técnica | Landing page e catálogo editorial não precisam de servidor ou banco neste início. |
-| D-003 | Usar carvão `#1A1A1A`, violeta `#7B2CBF` e degradês derivados do SVG VERTH. | Aprovada como direção | Ver tokens e limites em `design-system/verth/MASTER.md`. |
+| D-003 | Usar carvão `#1A1A1A`, violeta `#7B2CBF` e degradês derivados do SVG VERTH. | Substituída por D-012 no fundo; violeta mantido | Ver tokens e limites em `design-system/verth/MASTER.md`. |
 | D-004 | Usar navegação enxuta inspirada na hierarquia da Linear. | Aprovada como referência | Referência de layout; não copiar componentes, textos ou identidade. |
 | D-005 | Mostrar fotos do portfólio em cinza e revelar cor no hover. | Aprovada como referência | Em touch, mostrar cor por padrão; a informação não pode depender do hover. |
 | D-006 | Principal fluxo: visitante escolhe serviço, lê resumo e conversa com o engenheiro pelo WhatsApp. | Aprovada | Link terá mensagem pré-preenchida com o serviço selecionado. Ativar após receber o número. |
@@ -15,6 +15,8 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 | D-009 | Não adicionar CMS, backend ou banco antes de confirmar necessidade. | Aprovada como base técnica | Reduz custo e manutenção da primeira versão. |
 | D-010 | Vercel é uma opção de hospedagem; não configurar produção ainda. | A confirmar | Domínio, titularidade, conta e custos precisam ser acordados. |
 | D-011 | Não publicar projetos, credenciais ou depoimentos sem validação e autorização. | Regra do projeto | Evita informação inexata ou divulgação sem consentimento. |
+| D-012 | Usar tema claro off-white `#F8F6F3`, com violeta como acento. | Aprovada pelo cliente | Substitui o fundo escuro; layout, cards, scroll e efeitos de cursor já validados são preservados. |
+| D-013 | Usar projetos e textos fictícios durante o desenvolvimento. | Provisória | Conteúdo sinalizado como demonstrativo; substituir por material aprovado antes de publicar (D-011). |
 
 ## Modelo para novas decisões
 

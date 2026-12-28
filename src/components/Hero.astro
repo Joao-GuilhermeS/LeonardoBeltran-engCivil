@@ -12,12 +12,12 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       <svg class="hero-wireframe" viewBox="0 0 500 390" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="hero-arc-gradient" x2="100%" y2="0%">
-            <stop stop-color="#7B2CBF" />
-            <stop offset=".55" stop-color="#E0AAFF" />
-            <stop offset="1" stop-color="#FFFFFF" />
+            <stop stop-color="#512078" />
+            <stop offset=".55" stop-color="#7B2CBF" />
+            <stop offset="1" stop-color="#B45CF0" />
           </linearGradient>
         </defs>
-        <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+        <g stroke="rgba(81,32,120,.13)" stroke-width="1">
           <path d="M250 20 425 120v150L250 370 75 270V120L250 20Z" />
           <path d="m75 120 175 100 175-100M250 220v150M162 70v200m176-200v200M75 195h350M162 70l176 100M338 70 162 170m0 100 176-100m0 100L162 70" />
           <path d="M0 170h500M0 220h500M100 0v390M400 0v390" stroke-opacity=".55" />
@@ -159,7 +159,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     padding: 0 24px;
     background: transparent;
   }
-  .hero::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: clamp(120px, 20vh, 210px); background: linear-gradient(to bottom, transparent, #0e0e11); content: ''; pointer-events: none; }
+  .hero::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: clamp(120px, 20vh, 210px); background: linear-gradient(to bottom, transparent, var(--verth-bg)); content: ''; pointer-events: none; }
   .hero-layout {
     position: relative;
     z-index: 2;
@@ -176,20 +176,20 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   .hero-brand-mark { position: relative; z-index: 1; display: block; width: clamp(280px, 28vw, 420px); height: auto; overflow: visible; }
   .hero-wireframe { position: absolute; top: 50%; left: 50%; width: 125%; max-width: 520px; transform: translate(-50%, -50%); }
   .hero-copy { position: relative; z-index: 2; grid-area: copy; max-width: 670px; }
-  .hero-kicker { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem; padding: .45rem .7rem; border: 1px solid rgb(255 255 255 / 10%); border-radius: 9999px; color: var(--verth-muted); font: 500 .72rem/1.5 var(--font-mono); letter-spacing: .06em; }
+  .hero-kicker { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem; padding: .45rem .7rem; border: 1px solid var(--verth-line); border-radius: 9999px; color: var(--verth-muted); font: 500 .72rem/1.5 var(--font-mono); letter-spacing: .06em; }
   .hero-kicker-mark { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #9d4edd; box-shadow: 0 0 12px rgb(157 78 221 / 85%); }
-  .hero-kicker-text i { padding-inline: .2rem; color: rgb(161 161 170 / 55%); font-style: normal; }
+  .hero-kicker-text i { padding-inline: .2rem; color: var(--verth-subtle); font-style: normal; }
   .hero-title { display: grid; margin: 0 0 1.25rem; font-size: clamp(2.6rem, 4.4vw, 3.9rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; }
   .hero-title-line { display: block; white-space: nowrap; }
-  .text-gradient { width: fit-content; background: linear-gradient(105deg, #c77dff, #7b2cbf); background-clip: text; color: transparent; }
-  .hero-description { max-width: 48ch; margin: 0 0 0; color: #a1a1aa; font-size: 1rem; line-height: 1.7; }
+  .text-gradient { width: fit-content; background: var(--verth-text-gradient); background-clip: text; color: transparent; }
+  .hero-description { max-width: 48ch; margin: 0 0 0; color: var(--verth-muted); font-size: 1rem; line-height: 1.7; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .hero-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .75rem; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: 9999px; font-size: .87rem; font-weight: 550; }
   .hero-button svg { width: 18px; height: 18px; }
-  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #9d4edd, #7b2cbf); box-shadow: 0 0 28px rgb(123 44 191 / 45%); }
-  .hero-button-secondary { border-color: rgb(255 255 255 / 18%); color: var(--verth-text); background: rgb(20 20 24 / 35%); }
+  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #9d4edd, #7b2cbf); box-shadow: 0 8px 28px rgb(123 44 191 / 30%); }
+  .hero-button-secondary { border-color: var(--verth-line-strong); color: var(--verth-text); background: rgb(255 255 255 / 70%); }
   .hero-footnote { margin: 1.3rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
-  .hero-footnote span { color: #ded9e4; }
+  .hero-footnote span { color: var(--verth-text); }
 
   :global(.hero-brand-mark .verth-official-arc) {
     stroke: url(#hero-arc-gradient);

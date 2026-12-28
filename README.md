@@ -14,7 +14,7 @@ Site institucional da VERTH, startup em desenvolvimento por Leonardo Beltran. O 
 ## Direção aprovada até agora
 
 - **Marca:** VERTH.
-- **Paleta extraída do SVG:** carvão `#1A1A1A` e violeta `#7B2CBF`, com degradês horizontais entre essas cores e um brilho violeta sobre fundo escuro. Veja [`design-system/verth/MASTER.md`](design-system/verth/MASTER.md).
+- **Paleta extraída do SVG:** carvão `#1A1A1A` e violeta `#7B2CBF`, aplicados na interface sobre fundo off-white `#F8F6F3`. Veja [`design-system/verth/MASTER.md`](design-system/verth/MASTER.md).
 - **Referência de navegação:** clareza e hierarquia de navbar, hero e CTA inspiradas na Linear; sem copiar sua identidade.
 - **Referência de portfólio:** imagens de projetos em escala de cinza que revelam cor no hover e no foco por teclado, inspirada na Studio MK27. Em telas touch as imagens permanecem coloridas.
 - **Conversão:** selecionar/consultar o serviço → abrir WhatsApp do engenheiro com mensagem de contexto.

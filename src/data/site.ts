@@ -15,15 +15,16 @@ export const site = {
   heroSecondaryLabel: 'Ver projetos',
   contactMessage: 'Olá! Encontrei a VERTH pelo site e gostaria de conversar.',
   contactTitle: 'Vamos conversar sobre o seu projeto.',
-  contactDescription: 'O canal direto será ativado assim que os dados de contato forem confirmados.',
+  contactDescription: 'Conte em que etapa você está, o tipo de obra e a cidade. Com isso, a primeira conversa já começa pelo que importa.',
   projectPreviewTitle: 'Projetos que traduzem rigor em resultado.',
-  projectPreviewDescription: 'Uma seleção de estudos e obras com contexto e ficha técnica será apresentada aqui.',
+  projectPreviewDescription: 'Portfólio demonstrativo da VERTH: exemplos ilustrativos que darão lugar aos projetos reais.',
   servicePreviewTitle: 'Engenharia para cada etapa.',
-  servicePreviewDescription: 'As frentes de atuação da VERTH serão organizadas para facilitar a escolha do próximo passo.',
+  servicePreviewDescription: 'Exemplos de frentes de atuação da VERTH, do primeiro estudo à entrega da obra, em fase de confirmação.',
   aboutPreviewTitle: 'Técnica, clareza e responsabilidade.',
-  aboutPreviewDescription: 'Conheça a equipe e a visão por trás da VERTH em uma próxima etapa.',
+  aboutPreviewDescription: 'A VERTH aproxima o rigor da engenharia de quem vai construir: decisões explicadas, etapas organizadas e atenção ao que acontece no canteiro.',
   whatsappNumber: '', // TODO: incluir DDI + DDD + número, apenas dígitos, após validação.
-  contactFallback: '/#contato',
+  contactPendingDescription: 'O canal direto será ativado assim que os dados de contato forem confirmados. Enquanto isso, conheça os serviços e veja qual se aproxima da sua necessidade.',
+  contactFallback: '/contato/',
   contactPendingLabel: 'Contato provisório: dados do WhatsApp aguardam validação.',
   email: '', // TODO: confirmar se haverá um e-mail público.
   location: '', // TODO: confirmar cidades e regiões atendidas.

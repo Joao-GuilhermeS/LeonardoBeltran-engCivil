@@ -34,7 +34,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       href={contactHref}
       target={hasWhatsApp ? '_blank' : undefined}
       rel={hasWhatsApp ? 'noreferrer' : undefined}
-      aria-label={hasWhatsApp ? 'Conversar pelo WhatsApp' : site.contactPendingLabel}
+      aria-label={hasWhatsApp ? 'Falar com Engenheiro pelo WhatsApp' : 'Falar com Engenheiro: página de contato'}
     >
       <span class="cta-label">Falar com Engenheiro</span>
       <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -74,9 +74,10 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--verth-line);
     border-radius: 14px;
-    background: rgba(18, 18, 22, 0.78);
+    box-shadow: 0 4px 20px rgba(18, 18, 20, 0.04);
+    background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     transform: translateX(-50%);
@@ -95,8 +96,8 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   .logo-target { position: relative; display: block; width: 74px; height: 23px; flex: none; }
   .brand-static-mark { display: block; width: 100%; height: 100%; overflow: visible; }
   .brand-detail { display: flex; align-items: center; gap: 12px; }
-  .brand-divider { display: block; width: 1px; height: 20px; background: rgba(255, 255, 255, 0.16); }
-  .brand-descriptor { color: #a1a1aa; font-size: .875rem; white-space: nowrap; }
+  .brand-divider { display: block; width: 1px; height: 20px; background: var(--verth-line-strong); }
+  .brand-descriptor { color: var(--verth-muted); font-size: .875rem; white-space: nowrap; }
 
   .main-nav {
     display: flex;
@@ -123,9 +124,9 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     justify-content: center;
     gap: .65rem;
     padding: 8px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 1px solid rgb(123 44 191 / 22%);
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(123, 44, 191, 0.1);
     color: var(--verth-text);
     font-size: .85rem;
     font-weight: 600;
@@ -134,7 +135,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     transition: border-color 220ms var(--motion-precise), background-color 220ms var(--motion-precise), box-shadow 220ms var(--motion-precise);
   }
   .header-cta:hover { border-color: rgb(123 44 191 / 65%); box-shadow: 0 0 22px rgb(123 44 191 / 14%), var(--verth-highlight-edge); }
-  .header-cta svg { width: 17px; height: 17px; color: var(--verth-lilac); }
+  .header-cta svg { width: 17px; height: 17px; color: var(--verth-accent); }
   .mobile-menu { display: none; }
 
   @media (max-width: 980px) {
@@ -172,11 +173,11 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
       padding: .55rem;
       border: 1px solid var(--verth-line);
       border-radius: .45rem;
-      background: rgb(30 30 34 / 96%);
+      background: rgb(255 255 255 / 97%);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       transform: translateZ(0);
-      box-shadow: 0 18px 50px rgb(0 0 0 / 42%);
+      box-shadow: 0 18px 50px rgb(18 18 20 / 14%);
     }
     .mobile-menu nav a { padding-inline: .7rem; border-radius: .25rem; }
     .mobile-menu nav a:hover { background: rgb(123 44 191 / 13%); }
