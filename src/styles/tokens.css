@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --verth-bg: #f8f6f3;
-  --verth-bg-alt: #f1eeea;
+  --verth-bg: #ffffff;
+  --verth-bg-alt: #eaeaea;
   --verth-purple: #7b2cbf;
   --verth-purple-deep: #512078;
   --verth-lilac: #c77dff; /* decorativo: contraste insuficiente para texto no claro */
@@ -9,7 +9,7 @@
   --verth-text: #121214;
   --verth-muted: #4f4d56;
   --verth-subtle: #5b5962;
-  --verth-text-gradient: linear-gradient(105deg, #9d4edd, #7b2cbf);
+  --verth-text-gradient: linear-gradient(105deg, #512078, #7b2cbf);
 
   --verth-line: rgb(18 18 20 / 10%);
   --verth-line-strong: rgb(18 18 20 / 18%);
@@ -23,8 +23,8 @@
   --verth-dot-active: rgb(123 44 191 / 50%);
   --verth-cursor-glow: rgb(123 44 191 / 16%);
 
-  --font-ui: "Inter Variable", Inter, "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-ui: Inter, "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --container: 1200px;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
   --header-height: 72px;

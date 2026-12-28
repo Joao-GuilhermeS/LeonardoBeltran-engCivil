@@ -1,10 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
-import { contactLink, site } from '../../data/site';
-
-const contactHref = contactLink(site.contactMessage);
-const hasWhatsApp = contactHref !== site.contactFallback;
+import { site } from '../../data/site';
 ---
 
 <BaseLayout title={`Sobre | ${site.name}`} description={site.aboutPreviewDescription}>
@@ -22,7 +19,7 @@ const hasWhatsApp = contactHref !== site.contactFallback;
           <article class="interactive-card" data-reveal data-reveal-delay="80"><span>02</span><h2>Clareza</h2><p>Escopo e próximos passos explicados com objetividade.</p></article>
           <article class="interactive-card" data-reveal data-reveal-delay="160"><span>03</span><h2>Responsabilidade</h2><p>Acompanhamento cuidadoso em cada etapa.</p></article>
         </div>
-        <a class="contact-link" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined}>Fale com a VERTH <span aria-hidden="true">↗</span></a>
+        <a class="contact-link" href="/#contato">Fale com a VERTH <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="portrait interactive-card" data-reveal data-reveal-delay="120" aria-label="Moldura reservada para fotografia profissional do engenheiro">
         <div aria-hidden="true"><b>VERTH <i>///</i></b><svg viewBox="0 0 400 500" fill="none"><path d="M72 424V154l128-76 128 76v270M72 202l128 77 128-77M200 279v145M104 424V221m64 241V256m64 206V256m64 168V221" stroke="currentColor" stroke-width="2" /></svg><span>Retrato profissional em preparação</span></div>
@@ -33,7 +30,7 @@ const hasWhatsApp = contactHref !== site.contactFallback;
 </BaseLayout>
 
 <style>
-  .about-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 3rem) 0 5rem; background: radial-gradient(ellipse at 82% 26%, rgb(123 44 191 / 12%), transparent 35%), var(--verth-bg); }
+  .about-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 3rem) 0 5rem; background: transparent; }
   .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
   .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
   .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
@@ -55,6 +52,6 @@ const hasWhatsApp = contactHref !== site.contactFallback;
   .portrait svg { width: 76%; color: var(--verth-accent); opacity: .65; }
   .portrait span { position: absolute; bottom: 1rem; color: var(--verth-muted); font-size: .75rem; }
   .portrait figcaption { padding: .75rem .35rem .2rem; color: var(--verth-subtle); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-  @media (max-width: 760px) { .about-layout { grid-template-columns: minmax(0, 1fr); } .portrait { justify-self: center; } }
-  @media (max-width: 520px) { .about-page { padding-top: calc(var(--header-height, 72px) + 2rem); } h1 { font-size: clamp(2.1rem, 11vw, 2.7rem); } }
+  @media (max-width: 760px) { .about-layout { grid-template-columns: 1fr; } .portrait { justify-self: center; } }
+  @media (max-width: 520px) { .about-page { padding-top: calc(var(--header-height, 72px) + 2rem); } }
 </style>

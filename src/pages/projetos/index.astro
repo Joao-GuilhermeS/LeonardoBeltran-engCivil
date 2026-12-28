@@ -3,10 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projetos } from '../../data/projetos';
-import { contactLink, site } from '../../data/site';
-
-const contactHref = contactLink(site.contactMessage);
-const hasWhatsApp = contactHref !== site.contactFallback;
+import { site } from '../../data/site';
 ---
 
 <BaseLayout title={`Projetos | ${site.name}`} description={site.projectPreviewDescription}>
@@ -21,15 +18,15 @@ const hasWhatsApp = contactHref !== site.contactFallback;
       </header>
       <p class="portfolio-note" role="note">Conteúdo demonstrativo: projetos e imagens são ilustrativos e darão lugar ao portfólio real.</p>
       <div class="projects-grid">
-        {projetos.map((projeto, index) => <ProjectCard projeto={projeto} delay={index * 80} href={null} titleTag="h2" />)}
+        {projetos.map((projeto, index) => <ProjectCard projeto={projeto} delay={index * 80} />)}
       </div>
-      <a class="contact-link" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined}>Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+      <a class="contact-link" href="/#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  .projects-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-bg); }
+  .projects-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: transparent; }
   .page-content > header { max-width: 760px; margin-bottom: 2rem; }
   .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
   .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }

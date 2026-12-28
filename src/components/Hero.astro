@@ -9,20 +9,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 <section class="hero" id="home" aria-labelledby="hero-title" data-hero>
   <div class="hero-layout">
     <div class="hero-brand" role="img" aria-label="VERTH — Engenharia Civil">
-      <svg class="hero-wireframe" viewBox="0 0 500 390" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="hero-arc-gradient" x2="100%" y2="0%">
-            <stop stop-color="#512078" />
-            <stop offset=".55" stop-color="#7B2CBF" />
-            <stop offset="1" stop-color="#B45CF0" />
-          </linearGradient>
-        </defs>
-        <g stroke="rgba(81,32,120,.13)" stroke-width="1">
-          <path d="M250 20 425 120v150L250 370 75 270V120L250 20Z" />
-          <path d="m75 120 175 100 175-100M250 220v150M162 70v200m176-200v200M75 195h350M162 70l176 100M338 70 162 170m0 100 176-100m0 100L162 70" />
-          <path d="M0 170h500M0 220h500M100 0v390M400 0v390" stroke-opacity=".55" />
-        </g>
-      </svg>
       <VerthLogo idPrefix="hero-brand" class="hero-brand-mark" />
     </div>
 
@@ -53,101 +39,6 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   </div>
 </section>
 
-<script>
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const logo = hero?.querySelector<SVGSVGElement>('.hero-brand-mark');
-  const title = hero?.querySelector<HTMLElement>('#hero-title');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function animateArcs(hero: HTMLElement, logo: SVGSVGElement, title: HTMLElement) {
-    const animations: Animation[] = [];
-    const listeners = new AbortController();
-    const parkArcs = () => {
-      hero.dataset.arcsReady = '';
-      animations.forEach((animation) => animation.cancel());
-      listeners.abort();
-    };
-
-    if (reduceMotion.matches || !('animate' in Element.prototype)) {
-      parkArcs();
-      return;
-    }
-
-    reduceMotion.addEventListener('change', parkArcs, { signal: listeners.signal });
-    void document.fonts.ready.then(() => requestAnimationFrame(() => {
-      if (listeners.signal.aborted) return;
-
-      const heroRect = hero.getBoundingClientRect();
-      const visibleTop = Math.max(0, heroRect.top);
-      const visibleBottom = Math.min(window.innerHeight, heroRect.bottom);
-      if (visibleBottom - visibleTop < 48) {
-        parkArcs();
-        return;
-      }
-
-      const titleRect = title.getBoundingClientRect();
-      const mobile = window.matchMedia('(max-width: 900px)').matches;
-      const titleY = titleRect.top + titleRect.height * (mobile ? .3 : .55);
-      const startY = Math.max(visibleTop + 24, Math.min(titleY, visibleBottom - 24));
-      const startX = Math.max(6, heroRect.left + 6);
-      const wave = Math.min(mobile ? 12 : 28, titleRect.height * .15);
-      const paths = [...logo.querySelectorAll<SVGPathElement>('.verth-official-arc')];
-      const screenToPath = paths[0]?.getScreenCTM()?.inverse();
-      if (paths.length !== 2 || !screenToPath) {
-        parkArcs();
-        return;
-      }
-
-      const arcs = paths.map((path) => ({ path, rect: path.getBoundingClientRect() }));
-      const arcTop = Math.min(...arcs.map(({ rect }) => rect.top));
-      const arcBottom = Math.max(...arcs.map(({ rect }) => rect.bottom));
-      const birth = 350;
-      const dock = 1600;
-      const duration = dock + 400;
-      const trail = 'drop-shadow(-8px 0 12px rgba(199, 125, 255, .55))';
-
-      arcs.forEach(({ path, rect }, index) => {
-        const fromX = startX - rect.left;
-        const fromY = startY - (arcTop + arcBottom) / 2;
-        const delay = index * 120;
-        // Sample the curve once. Translation uses SVG units, while the route is measured in viewport pixels.
-        const route = Array.from({ length: 33 }, (_, step) => {
-          const progress = step / 32;
-          const remaining = 1 - progress;
-          const x = fromX * remaining;
-          const y = fromY * remaining ** 2 * (1 + 2 * progress)
-            + 3 * wave * remaining * progress * (2 * progress - 1);
-          const localX = screenToPath.a * x + screenToPath.c * y;
-          const localY = screenToPath.b * x + screenToPath.d * y;
-          const scale = .85 + .15 * progress + .114 * Math.sin(Math.PI * progress);
-          return { transform: `translate(${localX}px, ${localY}px) scale(${scale})` };
-        });
-
-        animations.push(path.animate(route, {
-          delay: birth + delay,
-          duration: dock - birth,
-          easing: 'cubic-bezier(.22, 1, .36, 1)',
-          fill: 'both',
-        }), path.animate([
-          { offset: 0, opacity: 0, strokeDashoffset: 1, filter: 'drop-shadow(0 0 12px rgba(199, 125, 255, .55))' },
-          { offset: birth / duration, opacity: 1, strokeDashoffset: .74, filter: trail },
-          { offset: .6, opacity: 1, strokeDashoffset: 0, filter: trail },
-          { offset: dock / duration, opacity: 1, strokeDashoffset: 0, filter: trail },
-          { offset: 1, opacity: 1, strokeDashoffset: 0, filter: 'drop-shadow(0 0 0 rgba(199, 125, 255, 0))' },
-        ], { duration, delay, fill: 'both' }));
-      });
-
-      hero.dataset.arcsReady = '';
-      window.addEventListener('resize', parkArcs, { once: true, signal: listeners.signal });
-      void Promise.allSettled(animations.map((animation) => animation.finished)).then(parkArcs);
-    }));
-  }
-
-  if (hero && logo && title) {
-    animateArcs(hero, logo, title);
-  }
-</script>
-
 <style>
   .hero {
     position: relative;
@@ -156,15 +47,14 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     align-items: center;
     overflow: hidden;
     isolation: isolate;
-    padding: 0 var(--gutter);
+    padding: 0 24px;
     background: transparent;
   }
-  .hero::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: clamp(120px, 20vh, 210px); background: linear-gradient(to bottom, transparent, var(--verth-bg)); content: ''; pointer-events: none; }
   .hero-layout {
     position: relative;
     z-index: 2;
     display: grid;
-    width: min(100%, var(--container));
+    width: min(100%, 1200px);
     min-height: 0;
     grid-template-columns: 1.15fr .85fr;
     grid-template-areas: 'copy brand';
@@ -173,11 +63,10 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     margin-inline: auto;
   }
   .hero-brand { position: relative; grid-area: brand; display: grid; justify-items: center; }
-  .hero-brand-mark { position: relative; z-index: 1; display: block; width: clamp(280px, 28vw, 420px); height: auto; overflow: visible; }
-  .hero-wireframe { position: absolute; top: 50%; left: 50%; width: 125%; max-width: 520px; transform: translate(-50%, -50%); }
+  .hero-brand :global(.hero-brand-mark) { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
   .hero-copy { position: relative; z-index: 2; grid-area: copy; max-width: 670px; }
-  .hero-kicker { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem; padding: .45rem .7rem; border: 1px solid var(--verth-line); border-radius: 9999px; color: var(--verth-muted); font: 500 .72rem/1.5 var(--font-mono); letter-spacing: .06em; }
-  .hero-kicker-mark { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #9d4edd; box-shadow: 0 0 12px rgb(157 78 221 / 85%); }
+  .hero-kicker { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem; padding: .45rem .7rem; border: 1px solid var(--verth-line); border-radius: 9999px; background: rgb(255 255 255 / 90%); color: var(--verth-muted); font: 500 .72rem/1.5 var(--font-mono); letter-spacing: .06em; }
+  .hero-kicker-mark { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--verth-purple); }
   .hero-kicker-text i { padding-inline: .2rem; color: var(--verth-subtle); font-style: normal; }
   .hero-title { display: grid; margin: 0 0 1.25rem; font-size: clamp(2.6rem, 4.4vw, 3.9rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.06; }
   .hero-title-line { display: block; white-space: nowrap; }
@@ -186,26 +75,21 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .hero-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .75rem; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: 9999px; font-size: .87rem; font-weight: 550; }
   .hero-button svg { width: 18px; height: 18px; }
-  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #8f3fd1, #7b2cbf); box-shadow: 0 8px 28px rgb(123 44 191 / 30%); }
+  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #7b2cbf, #512078); box-shadow: 0 8px 28px rgb(123 44 191 / 30%); }
   .hero-button-secondary { border-color: var(--verth-line-strong); color: var(--verth-text); background: rgb(255 255 255 / 70%); }
   .hero-footnote { margin: 1.3rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
   .hero-footnote span { color: var(--verth-text); }
 
-  :global(.hero-brand-mark .verth-official-arc) {
-    stroke: url(#hero-arc-gradient);
-    transform-box: fill-box;
-    transform-origin: left center;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-
+  /* Se a animação não iniciar, o logo aparece completo mesmo assim. */
+  @keyframes arcs-fallback { to { opacity: 1; } }
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js-enabled) .hero:not([data-arcs-ready]) :global(.verth-official-arc) { opacity: 0; }
+    :global(.js-enabled) .hero:not([data-arcs-ready]) :global(.verth-official-arc) { opacity: 0; animation: arcs-fallback 0s 7s forwards; }
   }
   @media (max-width: 900px) {
     .hero { min-height: 100svh; padding: 104px clamp(1.5rem, 6vw, 3rem) 4rem; }
     .hero-layout { width: min(100%, 720px); min-height: 0; grid-template-columns: 1fr; grid-template-areas: 'brand' 'copy'; gap: 2.5rem; }
-    .hero-brand-mark { width: clamp(220px, 68vw, 320px); }
+    .hero-brand { padding-block: 4.75rem 3.25rem; }
+    .hero-brand :global(.hero-brand-mark) { width: clamp(220px, 68vw, 320px); }
     .hero-copy { margin-inline: auto; }
   }
   @media (max-width: 520px) {

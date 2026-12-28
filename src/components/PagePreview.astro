@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
-import { createWhatsAppLink, site } from '../data/site';
+import { site } from '../data/site';
 
 interface Props {
   sectionId: string;
@@ -12,7 +12,6 @@ interface Props {
 }
 
 const { sectionId, index, label, title, description } = Astro.props;
-const whatsappHref = createWhatsAppLink(site.contactMessage);
 ---
 
 <BaseLayout title={`${label} | ${site.name}`} description={description}>
@@ -25,13 +24,12 @@ const whatsappHref = createWhatsAppLink(site.contactMessage);
           <p class="route-index">{index} <span>//</span> {label.toUpperCase()}</p>
           <h1 id="page-title">{title}</h1>
           <p class="route-description">{description}</p>
-          {sectionId !== 'contato' && <p class="route-status">Mais informações serão apresentadas nesta página em breve.</p>}
-          {sectionId === 'contato' && !whatsappHref && <p class="route-status" id="contact-status" role="status">{site.contactPendingLabel}</p>}
-          {whatsappHref ? (
-            <a class="route-cta" href={whatsappHref} target="_blank" rel="noreferrer">Conversar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+          {sectionId === 'contato' ? (
+            <p class="route-status" id="contact-status" role="status">{site.contactPendingLabel}</p>
           ) : (
-            <a class="route-cta" href="/servicos/">Conhecer os serviços <span aria-hidden="true">→</span></a>
+            <p class="route-status">Mais informações serão apresentadas nesta página em breve.</p>
           )}
+          <a class="route-cta" href="/#contato">Conversar com a VERTH <span aria-hidden="true">↗</span></a>
         </div>
         <div class="route-art reveal-on-scroll" data-reveal data-reveal-delay="140" aria-hidden="true">
           <span>{site.name}</span>
@@ -50,9 +48,7 @@ const whatsappHref = createWhatsAppLink(site.contactMessage);
     align-items: center;
     overflow: hidden;
     padding: calc(var(--header-height) + 3rem) 0 5rem;
-    background:
-      radial-gradient(ellipse at 80% 34%, rgb(123 44 191 / 12%), transparent 44%),
-      linear-gradient(180deg, var(--verth-bg), var(--verth-bg-alt));
+    background: transparent;
   }
   .route-layout {
     position: relative;

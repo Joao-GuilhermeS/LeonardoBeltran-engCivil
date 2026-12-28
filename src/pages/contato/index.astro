@@ -1,6 +1,6 @@
 ---
 import PagePreview from '../../components/PagePreview.astro';
-import { createWhatsAppLink, site } from '../../data/site';
+import { site } from '../../data/site';
 ---
 
 <PagePreview
@@ -8,5 +8,5 @@ import { createWhatsAppLink, site } from '../../data/site';
   index="04"
   label="Contato"
   title={site.contactTitle}
-  description={createWhatsAppLink(site.contactMessage) ? site.contactDescription : site.contactPendingDescription}
+  description={site.contactDescription}
 />

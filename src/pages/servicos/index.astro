@@ -20,7 +20,7 @@ import { serviceWhatsAppLink, site } from '../../data/site';
           <article id={servico.id} class="service-card interactive-card" data-reveal data-reveal-delay={index * 60}>
             <span class="service-number">{servico.numero}</span>
             <div><h2>{servico.title}</h2><p>{servico.description}</p></div>
-            <a href={serviceWhatsAppLink(servico) ?? site.contactFallback} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
+            <a href={serviceWhatsAppLink(servico) ?? '/#contato'} target={serviceWhatsAppLink(servico) ? '_blank' : undefined} rel={serviceWhatsAppLink(servico) ? 'noreferrer' : undefined} aria-label={`Consultar sobre ${servico.title}`}>Consultar <span aria-hidden="true">↗</span></a>
           </article>
         ))}
       </div>
@@ -30,7 +30,7 @@ import { serviceWhatsAppLink, site } from '../../data/site';
 </BaseLayout>
 
 <style>
-  .services-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: radial-gradient(ellipse at 80% 20%, rgb(123 44 191 / 12%), transparent 36%), var(--verth-bg); }
+  .services-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 4.5rem) 0 5rem; background: transparent; }
   .page-content > header { max-width: 760px; margin-bottom: 2.5rem; }
   .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
   .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
