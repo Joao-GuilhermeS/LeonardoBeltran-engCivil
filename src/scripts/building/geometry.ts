@@ -11,10 +11,15 @@ export const LAYERS = [
 ] as const;
 export type Layer = (typeof LAYERS)[number];
 
-/** Níveis que se separam na vista explodida, de baixo para cima. */
+/** Níveis de baixo para cima; definem a ordem de pintura. */
 export const LEVELS = [
-  'subsolo', 'solo', 'terreo', 'andar_02', 'andar_03', 'andar_04', 'andar_05', 'andar_06', 'andar_07', 'andar_08', 'barrilete',
+  'solo', 'subsolo', 'calcada', 'terreo', 'andar_02', 'transicao',
+  'andar_03', 'andar_04', 'andar_05', 'andar_06', 'andar_07', 'andar_08', 'andar_09', 'topo',
 ] as const;
+type Level = (typeof LEVELS)[number];
+
+/** Etapas da obra: fundação, pódio, estrutura, fachada e obra pronta. */
+export const STEPS = 5;
 
 export interface Segment {
   a: Vec3;
@@ -22,282 +27,342 @@ export interface Segment {
   tone: 'main' | 'fine';
 }
 
+/** draw: o traço corre; grow: cresce da base; drop: pousa de cima; slide: encaixa pela lateral. */
+export type Motion = 'draw' | 'grow' | 'drop' | 'slide';
+
 export interface Piece {
   layer: Layer;
   /** Índice em LEVELS. */
   floor: number;
-  /** Proximidade da câmera dentro do pavimento: maior é pintado depois. */
+  /** Proximidade da câmera dentro do nível: maior é pintado depois. */
   depth: number;
   faces: Vec3[][];
   segments: Segment[];
-  /** Momento em que a peça nasce: 0–1 na planta baixa, 1–2 na subida. */
+  motion: Motion;
+  /** Direção de onde a peça chega, em `slide`. */
+  from?: 'front' | 'left';
+  /** Cota da base, de onde a peça cresce em `grow`. */
+  base: number;
+  /** Etapa da obra (1–5); 0 é a planta, sempre visível na cena. */
+  step: number;
+  /** Início da peça na cena de rolagem, de 0 a STEPS. */
+  build: number;
+  /** Início da peça na entrada: 0–1 na planta baixa, 1–2 na subida. */
   born: number;
-  /** O topo acompanha o nível seguinte: mantém o núcleo contínuo na vista explodida. */
-  stretch?: boolean;
+  /** Peça sempre em violeta. */
+  accent?: boolean;
+  dashed?: boolean;
   label?: { at: Vec3; text: string };
 }
 
-/** Duração do crescimento de cada peça, na mesma escala de `born`. */
-export const GROWTH = 0.12;
+/** Duração do movimento de cada peça na entrada, na escala de `born`. */
+export const GROWTH = 0.18;
+/** Duração do movimento de cada peça na rolagem, na escala de `build`. */
+export const BUILD_GROWTH = 0.3;
+/** Trecho de cada etapa em que as peças começam; no resto, a última termina de encaixar. */
+const ACTIVE = 0.58;
+
 export const TURNS = 2;
 /** Raios da elipse que os arcos percorrem em torno do prédio. */
-export const ORBIT = { x: 7, z: 6.2 };
+export const ORBIT = { x: 7.8, z: 7.4 };
 
-const AXES = [-3.9, -1.3, 1.3, 3.9];
-const [MIN, , , MAX] = AXES;
-/** Cotas do piso do térreo ao topo do 8º pavimento; térreo com pé-direito duplo. */
-const HEIGHTS = [0, 1.9, 3.1, 4.25, 5.4, 6.55, 7.7, 8.8, 9.9];
-export const HEIGHT = HEIGHTS[8];
-const SLAB = 0.18;
-const BEAM = 0.3;
-const PARAPET = 0.38;
+/** Nível do terreno na escavação, onde ficam os eixos e as sapatas. */
+const GROUND = -1.7;
+const SLAB = 0.17;
+const RAIL = 0.27;
+const POST = 0.11;
+const OVERHANG = 0.12;
+
+/** Planta em L: vértice nos fundos em (back, −back), braços até `reach` e canto interno em (−notch, notch). */
+interface Shape { reach: number; back: number; notch: number }
+const BASE: Shape = { reach: 4, back: 4, notch: 0 };
+const NECK: Shape = { reach: 3.6, back: 3.6, notch: -0.35 };
+const terrace = (reach: number): Shape => ({ ...BASE, reach });
+
+interface Floor { level: Level; shape: Shape; bottom: number; top: number; step: number; layer: Layer }
+const floor = (level: Level, shape: Shape, bottom: number, top: number, step: number, layer: Layer): Floor => ({ level, shape, bottom, top, step, layer });
+const FLOORS: Floor[] = [
+  floor('terreo', BASE, 0, 1.45, 2, 'layer_terreo_podio'),
+  floor('andar_02', BASE, 1.45, 2.5, 2, 'layer_terreo_podio'),
+  floor('transicao', NECK, 2.5, 2.95, 3, 'layer_torre_tipo'),
+  floor('andar_03', BASE, 2.95, 3.87, 3, 'layer_torre_tipo'),
+  floor('andar_04', BASE, 3.87, 4.79, 3, 'layer_torre_tipo'),
+  floor('andar_05', BASE, 4.79, 5.71, 3, 'layer_torre_tipo'),
+  floor('andar_06', BASE, 5.71, 6.63, 3, 'layer_torre_tipo'),
+  floor('andar_07', terrace(3.1), 6.63, 7.55, 5, 'layer_cobertura'),
+  floor('andar_08', terrace(2.45), 7.55, 8.47, 5, 'layer_cobertura'),
+  floor('andar_09', terrace(1.8), 8.47, 9.39, 5, 'layer_cobertura'),
+];
+export const HEIGHT = FLOORS[FLOORS.length - 1].top;
+
+/** Onde a linha de chamada toca a obra ao fim de cada etapa, da planta à obra pronta. */
+export const CALLOUTS: Vec3[] = [[-4, GROUND, 0], [-4, 0, 0], [-4, 2.5, 0], [-4, 6.63, 0], [-4, 4.8, 0], [-1.8, 9.39, 0]];
+
 /** Torre de escada e elevador, encaixada no canto interno do L. */
-const CORE = { x1: -0.2, x2: 1.3, z1: -1.3, z2: 0.2 };
-
-type Cell = [number, number];
-const ALL: Cell[] = [0, 1, 2].flatMap((x) => [0, 1, 2].map((z): Cell => [x, z]));
-const L_SHAPE = ALL.filter(([x, z]) => z === 0 || x === 2);
-const SETBACK: Cell[] = [[1, 0], [2, 0], [2, 1]];
-const PENTHOUSE: Cell[] = [[1, 0], [2, 0]];
-const PLANS = [ALL, ALL, L_SHAPE, L_SHAPE, L_SHAPE, L_SHAPE, SETBACK, PENTHOUSE];
+const CORE = { x1: -1.1, x2: -0.12, z1: 0.12, z2: 1.1 };
 
 /** A câmera olha da frente (+z) e da esquerda (−x). */
 const depthOf = (x: number, z: number) => z - x;
+const BEHIND = -1000;
+/** Guarda-corpos contornam o nível por fora; o núcleo fica no canto aberto, à frente de todos. */
+const RIM = 500;
+const FRONT = 1000;
 
-type Side = 'front' | 'back' | 'left' | 'right';
-interface Edge { from: [number, number]; to: [number, number]; side: Side }
+const split = (from: number, to: number, size: number) => {
+  const count = Math.max(1, Math.round((to - from) / size));
+  return Array.from({ length: count + 1 }, (_, i) => from + ((to - from) * i) / count);
+};
 
-/** Trechos do contorno: lados dos vãos que não têm vizinho. */
-function outline(cells: Cell[]): Edge[] {
-  const has = (x: number, z: number) => cells.some(([cx, cz]) => cx === x && cz === z);
-  return cells.flatMap(([x, z]) => {
-    const [x1, x2, z1, z2] = [AXES[x], AXES[x + 1], AXES[z], AXES[z + 1]];
-    const edges: Edge[] = [];
-    if (!has(x, z - 1)) edges.push({ from: [x1, z1], to: [x2, z1], side: 'back' });
-    if (!has(x + 1, z)) edges.push({ from: [x2, z1], to: [x2, z2], side: 'right' });
-    if (!has(x - 1, z)) edges.push({ from: [x1, z1], to: [x1, z2], side: 'left' });
-    if (!has(x, z + 1)) edges.push({ from: [x1, z2], to: [x2, z2], side: 'front' });
-    return edges;
-  });
+const grown = ({ reach, back, notch }: Shape, by: number): Shape => ({ reach: reach + by, back: back + by, notch: notch + by });
+
+const plan = ({ reach, back, notch }: Shape, y: number): Vec3[] => [
+  [-reach, y, -back], [back, y, -back], [back, y, reach], [-notch, y, reach], [-notch, y, notch], [-reach, y, notch],
+];
+
+interface Wall { a: [number, number]; b: [number, number]; side: 'front' | 'left' }
+
+/** Vãos das quatro fachadas voltadas para a câmera. */
+function walls({ reach, back, notch }: Shape, size: number): Wall[] {
+  const bays = (from: number, to: number, at: (t: number) => [number, number], side: Wall['side']) =>
+    split(from, to, size).slice(1).map((t, i, all): Wall => ({ a: at(i ? all[i - 1] : from), b: at(t), side }));
+  return [
+    ...bays(-reach, -notch, (x) => [x, notch], 'front'),
+    ...bays(-notch, back, (x) => [x, reach], 'front'),
+    ...bays(-back, notch, (z) => [-reach, z], 'left'),
+    ...bays(notch, reach, (z) => [-notch, z], 'left'),
+  ];
 }
 
-const seen = (side: Side) => side === 'front' || side === 'left';
-const wall = ({ from, to }: Pick<Edge, 'from' | 'to'>, bottom: number, top: number): Vec3[] => [
-  [from[0], bottom, from[1]], [to[0], bottom, to[1]], [to[0], top, to[1]], [from[0], top, from[1]],
-];
-const ring = (x1: number, z1: number, x2: number, z2: number, y: number): Vec3[] => [[x1, y, z1], [x2, y, z1], [x2, y, z2], [x1, y, z2]];
-const loop = (points: Vec3[], tone: Segment['tone']): Segment[] =>
-  points.map((a, i) => ({ a, b: points[(i + 1) % points.length], tone }));
-const upright = (x: number, z: number, bottom: number, top: number, tone: Segment['tone']): Segment => ({ a: [x, bottom, z], b: [x, top, z], tone });
+/** Posições dos pilares; `inner` inclui os que não estão no contorno. */
+function nodes({ reach, back, notch }: Shape, size: number, inner: boolean): [number, number][] {
+  const inset = POST;
+  const xs = [...split(-reach + inset, -notch + inset, size), ...split(-notch + inset, back - inset, size).slice(1)];
+  const zs = [...split(-back + inset, notch - inset, size), ...split(notch - inset, reach - inset, size).slice(1)];
+  const inside = (x: number, z: number) => x > -notch || z < notch;
+  return xs.flatMap((x, i) => zs.map((z, j): [number, number, boolean] => {
+    const edge = i === 0 || j === 0 || i === xs.length - 1 || j === zs.length - 1
+      || (Math.abs(x - (-notch + inset)) < 0.01 && z > notch - inset - 0.01)
+      || (Math.abs(z - (notch - inset)) < 0.01 && x < -notch + inset + 0.01);
+    return [x, z, edge];
+  })).filter(([x, z, edge]) => inside(x, z) && (edge || inner)).map(([x, z]) => [x, z]);
+}
 
-function box(x1: number, z1: number, x2: number, z2: number, bottom: number, top: number): Pick<Piece, 'faces' | 'segments'> {
+const upright = (x: number, z: number, bottom: number, top: number, tone: Segment['tone']): Segment => ({ a: [x, bottom, z], b: [x, top, z], tone });
+const loop = (points: Vec3[], tone: Segment['tone']): Segment[] => points.map((a, i) => ({ a, b: points[(i + 1) % points.length], tone }));
+const raise = (points: Vec3[], by: number): Vec3[] => points.map(([x, y, z]) => [x, y + by, z]);
+
+type Solid = Pick<Piece, 'faces' | 'segments'>;
+
+function box(x1: number, z1: number, x2: number, z2: number, bottom: number, top: number, tone: Segment['tone'] = 'main', lid = true): Solid {
+  const roof: Vec3[] = [[x1, top, z1], [x2, top, z1], [x2, top, z2], [x1, top, z2]];
   return {
     faces: [
-      ring(x1, z1, x2, z2, top),
-      wall({ from: [x1, z1], to: [x1, z2] }, bottom, top),
-      wall({ from: [x1, z2], to: [x2, z2] }, bottom, top),
+      ...(lid ? [roof] : []),
+      [[x1, bottom, z1], [x1, bottom, z2], [x1, top, z2], [x1, top, z1]],
+      [[x1, bottom, z2], [x2, bottom, z2], [x2, top, z2], [x1, top, z2]],
     ],
     segments: [
-      { a: [x1, bottom, z1], b: [x1, bottom, z2], tone: 'main' },
-      { a: [x1, bottom, z2], b: [x2, bottom, z2], tone: 'main' },
-      upright(x1, z1, bottom, top, 'main'),
-      upright(x1, z2, bottom, top, 'main'),
-      upright(x2, z2, bottom, top, 'main'),
-      ...loop(ring(x1, z1, x2, z2, top), 'main'),
+      { a: [x1, bottom, z1], b: [x1, bottom, z2], tone },
+      { a: [x1, bottom, z2], b: [x2, bottom, z2], tone },
+      upright(x1, z1, bottom, top, tone),
+      upright(x1, z2, bottom, top, tone),
+      upright(x2, z2, bottom, top, tone),
+      ...(lid ? loop(roof, tone) : []),
     ],
   };
 }
 
-/** Na planta, um arco varre a frente da esquerda para a direita e o outro, o fundo no sentido oposto. */
-function planBirth(x: number, z: number) {
-  const sweep = Math.min(1, Math.max(0, (x + 8) / 16));
-  return (z >= 0 ? sweep : 1 - sweep) * 0.85;
+/** Laje com espessura; `y` é a face superior. */
+function slab(shape: Shape, y: number, thickness = SLAB): Solid {
+  const top = plan(shape, y);
+  const low = raise(top, -thickness);
+  // Arestas 2 a 5 do contorno são as voltadas para a câmera.
+  const front = [2, 3, 4, 5];
+  return {
+    faces: [top, ...front.map((i) => [top[i], top[(i + 1) % 6], low[(i + 1) % 6], low[i]])],
+    segments: [
+      ...loop(top, 'main'),
+      ...front.map((i): Segment => ({ a: low[i], b: low[(i + 1) % 6], tone: 'main' })),
+      ...[0, 2, 3, 5].map((i): Segment => ({ a: top[i], b: low[i], tone: 'main' })),
+    ],
+  };
 }
 
 export function createBuilding(detailed: boolean): Piece[] {
   const pieces: Piece[] = [];
-  const add = (piece: Piece) => pieces.push(piece);
+  /** Vão entre pilares, igual ao espaçamento dos eixos da planta. */
+  const bay = 2;
 
-  const layerOf = (index: number): Layer =>
-    index < 2 ? 'layer_terreo_podio' : index < 6 ? 'layer_torre_tipo' : 'layer_cobertura';
-  /** Início da estrutura de cada pavimento; o ritmo encurta conforme o prédio sobe. */
-  const RISE = [1.1, 1.22, 1.34, 1.44, 1.53, 1.61, 1.69, 1.75];
-
-  const slab = (cells: Cell[], y: number, common: Pick<Piece, 'layer' | 'floor' | 'born'>) => {
-    const edges = outline(cells);
-    add({
-      ...common,
-      depth: -Infinity,
-      faces: [
-        ...cells.map(([x, z]) => ring(AXES[x], AXES[z], AXES[x + 1], AXES[z + 1], y)),
-        ...edges.filter(({ side }) => seen(side)).map((edge) => wall(edge, y - SLAB, y)),
-      ],
-      segments: edges.flatMap(({ from, to, side }): Segment[] => [
-        { a: [from[0], y, from[1]], b: [to[0], y, to[1]], tone: 'main' },
-        ...(seen(side) ? [{ a: [from[0], y - SLAB, from[1]], b: [to[0], y - SLAB, to[1]], tone: 'fine' } as Segment] : []),
-      ]),
+  /** `at` vai de 0 a 1 dentro da etapa. */
+  const add = (level: Level, layer: Layer, step: number, at: number, motion: Motion, depth: number, solid: Solid, extra: Partial<Piece> = {}) => {
+    const build = step - 1 + Math.min(1, Math.max(0, at)) * ACTIVE;
+    const ys = [...solid.faces.flat(), ...solid.segments.flatMap(({ a, b }) => [a, b])].map((point) => point[1]);
+    pieces.push({
+      layer, floor: LEVELS.indexOf(level), depth, motion, step, build,
+      base: Math.min(...ys), born: 0.9 + (build / STEPS) * 1, ...solid, ...extra,
     });
   };
+  const middle = ({ a, b }: Wall) => depthOf((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
 
-  const nodesOf = (cells: Cell[]) => {
-    const nodes = new Map<string, [number, number]>();
-    for (const [x, z] of cells) {
-      for (const [i, j] of [[x, z], [x + 1, z], [x, z + 1], [x + 1, z + 1]]) nodes.set(`${i},${j}`, [AXES[i], AXES[j]]);
-    }
-    return [...nodes.values()];
+  // Planta: eixos com balões e cotas sem valores.
+  const mark = (solid: Solid, x: number, z: number, extra: Partial<Piece> = {}) => {
+    // Um arco varre a frente e o outro, o fundo no sentido oposto.
+    const sweep = Math.min(1, Math.max(0, (x + 8) / 16));
+    add('solo', 'layer_grid_cotas', 0, 0, 'draw', BEHIND, solid, { build: -1, born: (z >= 0 ? sweep : 1 - sweep) * 0.8, ...extra });
   };
-
-  // Subsolo: contenção, sapatas e vigas baldrame.
-  const under = { layer: 'layer_fundacao', floor: 0 } as const;
-  const deep = -1.5;
-  for (const [x, z] of nodesOf(ALL)) {
-    const edge = x === MIN || x === MAX || z === MIN || z === MAX;
-    if (!detailed && !edge) continue;
-    const size = 0.42;
-    const footing = box(x - size, z - size, x + size, z + size, deep - 0.4, deep);
-    add({ ...under, ...footing, depth: depthOf(x, z), born: 0.8 + (x - MIN) * 0.01 });
-    add({ ...under, faces: [], segments: [upright(x, z, deep, -SLAB, 'main')], depth: depthOf(x, z) + 0.01, born: 0.9 });
-  }
-  for (const line of detailed ? AXES : [MIN, MAX]) {
-    for (let i = 0; i < 3; i += 1) {
-      const middle = (AXES[i] + AXES[i + 1]) / 2;
-      const beams: [Vec3, Vec3, number][] = [
-        [[AXES[i], deep + 0.12, line], [AXES[i + 1], deep + 0.12, line], depthOf(middle, line)],
-        [[line, deep + 0.12, AXES[i]], [line, deep + 0.12, AXES[i + 1]], depthOf(line, middle)],
-      ];
-      for (const [a, b, depth] of beams) add({ ...under, faces: [], segments: [{ a, b, tone: 'fine' }], depth, born: 0.86 });
-    }
-  }
-
-  // Pavimentos: laje, pilares, vigas e, em camada própria, a fachada.
-  PLANS.forEach((cells, index) => {
-    const [bottom, top] = [HEIGHTS[index], HEIGHTS[index + 1]];
-    const floor = index + 2;
-    const layer = layerOf(index);
-    const born = RISE[index];
-    // A laje de cobertura do pavimento de baixo é o piso, inclusive nos terraços.
-    slab(PLANS[Math.max(0, index - 1)], bottom, { layer, floor, born });
-
-    for (const [x, z] of nodesOf(cells)) {
-      add({ layer, floor, born: born + 0.03, depth: depthOf(x, z), faces: [], segments: [upright(x, z, bottom, top - SLAB, 'main')] });
-    }
-    // Vigas nos eixos; vãos vizinhos compartilham a mesma viga.
-    const beams = new Map<string, Segment>();
-    for (const [x, z] of cells) {
-      for (const beam of loop(ring(AXES[x], AXES[z], AXES[x + 1], AXES[z + 1], top - BEAM), 'fine')) {
-        beams.set([beam.a, beam.b].map(String).sort().join('|'), beam);
-      }
-    }
-    for (const beam of beams.values()) {
-      const [x, z] = [(beam.a[0] + beam.b[0]) / 2, (beam.a[2] + beam.b[2]) / 2];
-      add({ layer, floor, born: born + 0.06, depth: depthOf(x, z), faces: [], segments: [beam] });
-    }
-
-    const skin = 1.5 + index * 0.05;
-    for (const edge of outline(cells)) {
-      if (!seen(edge.side)) continue;
-      const { from, to, side } = edge;
-      const segments: Segment[] = loop(wall(edge, bottom, top - SLAB), 'fine');
-      const mix = (t: number): [number, number] => [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t];
-      // Esquadrias na frente; brises verticais na lateral.
-      const parts = side === 'front' ? (detailed ? 4 : 2) : detailed ? 7 : 2;
-      for (let i = 1; i < parts; i += 1) segments.push(upright(...mix(i / parts), bottom, top - SLAB, 'fine'));
-      if (side === 'front' && detailed) {
-        const sill = bottom + (top - bottom) * 0.36;
-        segments.push({ a: [from[0], sill, from[1]], b: [to[0], sill, to[1]], tone: 'fine' });
-      }
-      add({
-        layer: 'layer_fachada', floor, born: skin, faces: [wall(edge, bottom, top - SLAB)], segments,
-        depth: depthOf((from[0] + to[0]) / 2, (from[1] + to[1]) / 2) + 0.02,
+  const line = (a: [number, number], b: [number, number], tone: Segment['tone'], dashed = false) =>
+    mark({ faces: [], segments: [{ a: [a[0], GROUND, a[1]], b: [b[0], GROUND, b[1]], tone }] }, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { dashed });
+  const axes = split(-4, 4, 2);
+  axes.forEach((axis, i) => {
+    line([axis, -5.6], [axis, 6.3], 'fine', true);
+    line([5.6, axis], [-6.3, axis], 'fine', true);
+    for (const [x, z, text] of [[axis, 6.68, 'ABCDE'[i]], [-6.68, axis, String(i + 1)]] as [number, number, string][]) {
+      const steps = detailed ? 16 : 10;
+      const ring = Array.from({ length: steps }, (_, k): Vec3 => {
+        const angle = (k / steps) * Math.PI * 2;
+        return [x + 0.36 * Math.cos(angle), GROUND, z + 0.36 * Math.sin(angle)];
       });
+      mark({ faces: [], segments: loop(ring, 'main') }, x, z, { label: { at: [x, GROUND, z], text } });
     }
-
-    // Guarda-corpos onde o pavimento recua e sobra terraço.
-    const below = PLANS[Math.max(0, index - 1)];
-    if (below.length > cells.length) {
-      const terrace = below.filter(([x, z]) => !cells.some(([cx, cz]) => cx === x && cz === z));
-      const rim = outline(below).filter(({ from, to }) => terrace.some(([x, z]) =>
-        from[0] >= AXES[x] && to[0] <= AXES[x + 1] && from[1] >= AXES[z] && to[1] <= AXES[z + 1]));
-      for (const { from, to } of rim) {
-        add({
-          layer: 'layer_fachada', floor, born: skin, faces: [],
-          depth: depthOf((from[0] + to[0]) / 2, (from[1] + to[1]) / 2) + 0.03,
-          segments: [
-            { a: [from[0], bottom + PARAPET, from[1]], b: [to[0], bottom + PARAPET, to[1]], tone: 'fine' },
-            upright(from[0], from[1], bottom, bottom + PARAPET, 'fine'),
-            upright(to[0], to[1], bottom, bottom + PARAPET, 'fine'),
-          ],
-        });
-      }
-    }
-  });
-
-  // Cobertura: laje, platibanda e barrilete.
-  const roof = { layer: 'layer_cobertura', floor: LEVELS.length - 1 } as const;
-  slab(PENTHOUSE, HEIGHT, { ...roof, born: 1.8 });
-  for (const { from, to } of outline(PENTHOUSE)) {
-    add({
-      ...roof, born: 1.84, faces: [],
-      depth: depthOf((from[0] + to[0]) / 2, (from[1] + to[1]) / 2),
-      segments: [{ a: [from[0], HEIGHT + 0.25, from[1]], b: [to[0], HEIGHT + 0.25, to[1]], tone: 'main' }, upright(from[0], from[1], HEIGHT, HEIGHT + 0.25, 'fine')],
-    });
-  }
-  add({ ...roof, ...box(1.7, -3.4, 3.4, -1.9, HEIGHT, HEIGHT + 0.95), depth: depthOf(2.5, -2.6), born: 1.86 });
-
-  // Núcleo rígido: um trecho por nível, do subsolo ao topo.
-  const levels = [deep, ...HEIGHTS, HEIGHT + 0.5];
-  for (let i = 0; i < levels.length - 1; i += 1) {
-    const [bottom, top] = [levels[i], levels[i + 1]];
-    const { x1, x2, z1, z2 } = CORE;
-    const shaft = box(x1, z1, x2, z2, bottom, top);
-    // Lances de escada em zigue-zague na face da frente.
-    if (detailed) {
-      const middle = (bottom + top) / 2;
-      shaft.segments.push(
-        { a: [x1, bottom, z2], b: [x2, middle, z2], tone: 'fine' },
-        { a: [x2, middle, z2], b: [x1, top, z2], tone: 'fine' },
-      );
-    }
-    add({
-      ...shaft, layer: 'layer_nucleo_roxo', floor: i === 0 ? 0 : i + 1, stretch: i < levels.length - 2,
-      depth: depthOf((x1 + x2) / 2, (z1 + z2) / 2), born: 1 + i * 0.075,
-    });
-  }
-
-  // Grid de referência, eixos com balões e cotas sem valores.
-  const line = (a: Vec3, b: Vec3, tone: Segment['tone'] = 'fine') => add({
-    layer: 'layer_grid_cotas', floor: 1, depth: 0, faces: [], segments: [{ a, b, tone }],
-    born: planBirth((a[0] + b[0]) / 2, (a[2] + b[2]) / 2),
-  });
-  const balloon = (x: number, z: number, text: string) => {
-    const steps = detailed ? 14 : 8;
-    const points = Array.from({ length: steps }, (_, i): Vec3 => {
-      const angle = (i / steps) * Math.PI * 2;
-      return [x + 0.42 * Math.cos(angle), 0, z + 0.42 * Math.sin(angle)];
-    });
-    add({ layer: 'layer_grid_cotas', floor: 1, depth: 0, faces: [], segments: loop(points, 'main'), born: planBirth(x, z), label: { at: [x, 0, z], text } });
-  };
-  AXES.forEach((axis, i) => {
-    for (const [from, to] of [[-5.4, 0], [0, 6.2]]) {
-      line([axis, 0, from], [axis, 0, to]);
-      line([-(to === 0 ? 6.2 : 0), 0, axis], [to === 0 ? 0 : 5.4, 0, axis]);
-    }
-    balloon(axis, 6.62, 'ABCD'[i]);
-    balloon(-6.62, axis, String(4 - i));
-    // Marcas das linhas de cota.
-    line([axis - 0.12, 0, 5.32], [axis + 0.12, 0, 5.08], 'main');
-    line([-5.32, 0, axis - 0.12], [-5.08, 0, axis + 0.12], 'main');
+    line([axis - 0.12, 5.72], [axis + 0.12, 5.48], 'main');
+    line([-5.72, axis - 0.12], [-5.48, axis + 0.12], 'main');
     if (i === 0) return;
-    line([AXES[i - 1], 0, 5.2], [axis, 0, 5.2]);
-    line([-5.2, 0, AXES[i - 1]], [-5.2, 0, axis]);
+    line([axes[i - 1], 5.6], [axis, 5.6], 'fine');
+    line([-5.6, axes[i - 1]], [-5.6, axis], 'fine');
   });
-  if (detailed) {
-    for (let step = -5.2; step <= 5.3; step += 2.6) {
-      if (AXES.some((axis) => Math.abs(axis - step) < 0.1)) continue;
-      line([step, 0, -5.4], [step, 0, 5.2]);
-      line([-5.2, 0, step], [5.4, 0, step]);
-    }
+
+  // 1. Fundação: sapatas, pilares do subsolo, vigas baldrame, bloco do elevador e calçada.
+  const footings = nodes(BASE, bay, detailed);
+  footings.forEach(([x, z], i) => {
+    const at = (i / footings.length) * 0.35;
+    const depth = depthOf(x, z);
+    add('subsolo', 'layer_fundacao', 1, at, 'grow', depth - 0.05, box(x - 0.3, z - 0.3, x + 0.3, z + 0.3, GROUND, GROUND + 0.24));
+    add('subsolo', 'layer_fundacao', 1, at + 0.25, 'grow', depth, box(x - POST, z - POST, x + POST, z + POST, GROUND + 0.24, -0.45, 'main', false));
+  });
+  const nearest = (values: number[]) => [...new Set(values.map((value) => value.toFixed(3)))].map(Number).sort((a, b) => a - b);
+  const [xs, zs] = [nearest(footings.map(([x]) => x)), nearest(footings.map(([, z]) => z))];
+  const has = (x: number, z: number) => footings.some(([fx, fz]) => Math.abs(fx - x) < 0.01 && Math.abs(fz - z) < 0.01);
+  const beam = (x1: number, z1: number, x2: number, z2: number) =>
+    add('subsolo', 'layer_fundacao', 1, 0.62, 'drop', depthOf((x1 + x2) / 2, (z1 + z2) / 2) + 0.06, box(x1 - 0.08, z1 - 0.08, x2 + 0.08, z2 + 0.08, -0.45, -0.25));
+  for (const x of xs) for (let j = 1; j < zs.length; j += 1) if (has(x, zs[j - 1]) && has(x, zs[j])) beam(x, zs[j - 1], x, zs[j]);
+  for (const z of zs) for (let i = 1; i < xs.length; i += 1) if (has(xs[i - 1], z) && has(xs[i], z)) beam(xs[i - 1], z, xs[i], z);
+
+  const outer = grown(BASE, 0.75);
+  const pavement = slab(outer, 0, 0.12);
+  const hole = plan(BASE, 0);
+  pavement.faces[0] = [...pavement.faces[0], pavement.faces[0][0], hole[0], ...[...hole].reverse()];
+  pavement.segments.push(...loop(hole, 'fine'));
+  add('calcada', 'layer_fundacao', 1, 1, 'drop', BEHIND, pavement);
+
+  // Contenção do subsolo, fechada só na obra pronta.
+  for (const wall of walls(BASE, 4)) {
+    const { a, b } = wall;
+    const [bottom, top] = [GROUND + 0.24, -0.12];
+    const face: Vec3[] = [[a[0], bottom, a[1]], [b[0], bottom, b[1]], [b[0], top, b[1]], [a[0], top, a[1]]];
+    add('subsolo', 'layer_fundacao', 5, 0, 'grow', middle(wall) + 20, { faces: [face], segments: loop(face, 'main') });
   }
+
+  const guard = (level: Level, shape: Shape, y: number, step: number, at: number, accent = false) => {
+    const rim = grown(shape, OVERHANG);
+    const top = plan(rim, y + RAIL);
+    add(level, 'layer_fachada', step, at, 'grow', BEHIND + 1, {
+      faces: [],
+      segments: [{ a: top[0], b: top[1], tone: 'main' }, { a: top[1], b: top[2], tone: 'main' }, upright(rim.back, -rim.back, y, y + RAIL, 'fine')],
+    }, { accent });
+    for (const wall of walls(rim, detailed ? bay : 4)) {
+      const { a, b } = wall;
+      add(level, 'layer_fachada', step, at, 'grow', RIM + middle(wall), {
+        faces: [[[a[0], y, a[1]], [b[0], y, b[1]], [b[0], y + RAIL, b[1]], [a[0], y + RAIL, a[1]]]],
+        segments: [{ a: [a[0], y + RAIL, a[1]], b: [b[0], y + RAIL, b[1]], tone: 'main' }, upright(a[0], a[1], y, y + RAIL, 'fine'), upright(b[0], b[1], y, y + RAIL, 'fine')],
+      }, { accent });
+    }
+  };
+
+  // 2, 3 e 5. Pavimentos: a laje de piso pousa e os pilares sobem.
+  FLOORS.forEach(({ level, shape, bottom, top, step, layer }, index) => {
+    const same = FLOORS.filter((other) => other.step === step);
+    const order = same.findIndex((other) => other.level === level);
+    // Reserva o fim da etapa para a laje que fecha o conjunto.
+    const at = (order / (same.length + 0.4)) * 0.9;
+    const pause = 0.35 / same.length;
+
+    // O piso é a laje de cobertura do nível de baixo, então nasce junto com o fim dele.
+    const under = index ? FLOORS[index - 1] : undefined;
+    const base = under && under.shape !== NECK ? under.shape : shape;
+    const closes = under && under.step !== step;
+    add(level, layer, closes ? under.step : step, closes ? 0.95 : at, 'drop', BEHIND, slab(grown(base, OVERHANG), bottom));
+
+    for (const [x, z] of nodes(shape, bay, detailed && step === 3)) {
+      add(level, layer, step, at + pause, 'grow', depthOf(x, z), box(x - POST, z - POST, x + POST, z + POST, bottom, top - SLAB, 'main', false));
+    }
+
+    if (under && under.shape.reach > shape.reach) {
+      const parapet = level === 'transicao';
+      const band = level === 'andar_07';
+      guard(level, under.shape, bottom, parapet ? 2 : band ? 4 : 5, parapet ? 1 : band ? 0.95 : at + 0.2, band);
+    }
+
+    // Vedação: vitrines no térreo, vidro nas alas e brises junto ao canto interno.
+    const skin = step === 3 || level === 'andar_02' ? 4 : step;
+    const rank = FLOORS.filter((other) => other.step === 3 || other.level === 'andar_02').findIndex((other) => other.level === level);
+    for (const wall of walls(shape, bay)) {
+      const { a, b, side } = wall;
+      const [low, high] = [bottom, top - SLAB];
+      const face: Vec3[] = [[a[0], low, a[1]], [b[0], low, b[1]], [b[0], high, b[1]], [a[0], high, a[1]]];
+      const segments = loop(face, 'fine');
+      const at3 = (t: number, y: number): Vec3 => [a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t];
+      const inner = Math.abs(middle(wall)) < 1.6 && step === 3 && level !== 'transicao';
+      const parts = inner ? (detailed ? 13 : 5) : detailed ? 6 : 3;
+      for (let i = 1; i < parts; i += 1) segments.push({ a: at3(i / parts, low), b: at3(i / parts, high), tone: 'fine' });
+      if (!inner && detailed) {
+        const rail = low + (high - low) * (level === 'terreo' ? 0.72 : 0.3);
+        segments.push({ a: at3(0, rail), b: at3(1, rail), tone: 'fine' });
+      }
+      const wave = skin === 4 ? (rank / 6) * 0.6 + (Math.abs(middle(wall)) / 8) * 0.3 : at + pause + 0.15;
+      add(level, 'layer_fachada', skin, wave, 'slide', middle(wall) + 0.03, { faces: [face], segments }, { from: side });
+    }
+  });
+
+  // Faixa violeta na base da torre.
+  const band = plan(grown(BASE, OVERHANG), 2.95);
+  add('andar_03', 'layer_fachada', 4, 0.95, 'draw', BEHIND + 1, {
+    faces: [],
+    segments: [2, 3, 4, 5].flatMap((i) => [0, -SLAB].map((dy): Segment => ({ a: raise(band, dy)[i], b: raise(band, dy)[(i + 1) % 6], tone: 'main' }))),
+  }, { accent: true });
+
+  // 5. Topo: laje, guarda-corpo, casa de máquinas e pergolado.
+  const last = FLOORS[FLOORS.length - 1];
+  add('topo', 'layer_cobertura', 5, 0.8, 'drop', BEHIND, slab(grown(last.shape, OVERHANG), HEIGHT));
+  guard('topo', last.shape, HEIGHT, 5, 0.9);
+  add('topo', 'layer_cobertura', 5, 0.9, 'grow', depthOf(2.4, -2.4), box(1.1, -3.7, 3.7, -1.1, HEIGHT, HEIGHT + 0.85));
+  const roof = { x1: 1.1, x2: 3.5, z1: -0.7, z2: 1.3, y: HEIGHT + 0.7 };
+  for (const [x, z] of [[roof.x1, roof.z1], [roof.x2, roof.z1], [roof.x2, roof.z2], [roof.x1, roof.z2]]) {
+    add('topo', 'layer_cobertura', 5, 0.95, 'grow', depthOf(x, z) + 0.1, { faces: [], segments: [upright(x, z, HEIGHT, roof.y, 'main')] });
+  }
+  const slats = split(roof.z1, roof.z2, detailed ? 0.25 : 0.5).map((z): Segment => ({ a: [roof.x1, roof.y, z], b: [roof.x2, roof.y, z], tone: 'fine' }));
+  add('topo', 'layer_cobertura', 5, 1, 'drop', 400, {
+    faces: [], segments: [...loop([[roof.x1, roof.y, roof.z1], [roof.x2, roof.y, roof.z1], [roof.x2, roof.y, roof.z2], [roof.x1, roof.y, roof.z2]], 'main'), ...slats],
+  });
+
+  // Núcleo rígido: um trecho por nível, sempre um passo à frente da estrutura.
+  const { x1, x2, z1, z2 } = CORE;
+  const shaft = (level: Level, bottom: number, top: number, step: number, at: number, lid = false) => {
+    const solid = box(x1, z1, x2, z2, bottom, top, 'main', lid);
+    // Porta em cada pavimento.
+    if (detailed && !lid && bottom >= 0) {
+      const [d1, d2, high] = [x1 + 0.32, x2 - 0.32, bottom + (top - bottom) * 0.62];
+      solid.segments.push(upright(d1, z2, bottom, high, 'fine'), upright(d2, z2, bottom, high, 'fine'), { a: [d1, high, z2], b: [d2, high, z2], tone: 'fine' });
+    }
+    add(level, 'layer_nucleo_roxo', step, at, 'grow', FRONT, solid, { accent: true });
+  };
+  add('subsolo', 'layer_nucleo_roxo', 1, 0.3, 'grow', FRONT - 1, box(x1 - 0.25, z1, x2, z2 + 0.25, GROUND, GROUND + 0.4), { accent: true });
+  shaft('subsolo', GROUND + 0.4, 0, 1, 0.5);
+  FLOORS.forEach(({ level, bottom, top, step }) => {
+    const same = FLOORS.filter((other) => other.step === step);
+    const order = same.findIndex((other) => other.level === level);
+    shaft(level, bottom, top, step, (order / (same.length + 0.4)) * 0.9);
+  });
+  shaft('topo', HEIGHT, HEIGHT + 0.6, 5, 0.85, true);
 
   return pieces.sort((a, b) => a.floor - b.floor || a.depth - b.depth);
 }

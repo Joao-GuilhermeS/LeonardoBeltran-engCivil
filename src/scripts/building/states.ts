@@ -1,48 +1,27 @@
-import type { Layer } from './geometry.ts';
-
-/** Deslocamento vertical de cada nível (ver LEVELS) com a vista totalmente explodida. */
-export const SPREAD = [-1.9, 0, 0, 0.9, 2, 2.7, 3.4, 4.1, 5.2, 5.9, 6.6];
+import { STEPS } from './geometry.ts';
 
 /** Segundos da entrada: planta, subida em cascata e pouso dos arcos. */
 export const PACE = { plan: 0.5, rise: 1.8, land: 0.8, mobile: 0.7, hurry: 4 };
 
+/** A obra passa um pouco de STEPS para o violeta das últimas peças esfriar. */
+export const BUILD_END = STEPS + 0.35;
+
 export interface State {
-  /** 0 = montado, 1 = explodido. */
-  spread: number;
-  /** Quanto a fachada sobe ao se soltar da estrutura. */
-  lift: number;
   yaw: number;
   pitch: number;
-  /** Opacidade geral das linhas. */
+  /** Opacidade geral do traço. */
   ink: number;
-  alpha: Record<Layer, number>;
-  /** Quanto cada camada puxa para o violeta. */
-  focus: Record<Layer, number>;
+  /** Opacidade da planta: eixos e cotas. */
+  grid: number;
 }
 
-/** Valores na ordem de LAYERS: grid, fundação, núcleo, pódio, torre, cobertura, fachada. */
-const by = (grid: number, foundation: number, core: number, podium: number, tower: number, roof: number, skin: number): Record<Layer, number> => ({
-  layer_grid_cotas: grid,
-  layer_fundacao: foundation,
-  layer_nucleo_roxo: core,
-  layer_terreo_podio: podium,
-  layer_torre_tipo: tower,
-  layer_cobertura: roof,
-  layer_fachada: skin,
-});
-
-/** Ajuste aqui o comportamento de cada seção. */
+/** Ajuste aqui a câmera e a presença do prédio em cada momento. */
 const STATES: State[] = [
-  // Hero: montado.
-  { spread: 0, lift: 0, yaw: 0.72, pitch: 0.44, ink: 1, alpha: by(0.5, 0.7, 1, 1, 1, 1, 1), focus: by(0, 0, 1, 0, 0, 0, 0) },
-  // Projetos: vista explodida.
-  { spread: 1, lift: 0, yaw: 0.86, pitch: 0.4, ink: 0.95, alpha: by(0.35, 1, 1, 1, 1, 1, 1), focus: by(0, 0, 1, 0, 0.7, 0, 0) },
-  // Serviços: estrutura exposta.
-  { spread: 0.35, lift: 1.4, yaw: 0.62, pitch: 0.5, ink: 0.95, alpha: by(0.35, 1, 1, 1, 1, 1, 0.1), focus: by(0, 0, 1, 0, 0, 0, 0) },
-  // Sobre nós: reencaixe.
-  { spread: 0.1, lift: 0, yaw: 0.8, pitch: 0.42, ink: 0.85, alpha: by(0.5, 0.8, 1, 1, 1, 1, 0.9), focus: by(0, 0, 1, 0.35, 0.35, 0, 0) },
-  // Contato: projeto executivo.
-  { spread: 0, lift: 0, yaw: 0.7, pitch: 0.52, ink: 1, alpha: by(1, 0.8, 1, 1, 1, 1, 1), focus: by(0.35, 0, 1, 0, 0, 0, 0) },
+  { yaw: 0.76, pitch: 0.48, ink: 1, grid: 0.5 }, // Hero
+  { yaw: 0.7, pitch: 0.54, ink: 1, grid: 1 }, // Projetos
+  { yaw: 0.84, pitch: 0.5, ink: 1, grid: 0.8 }, // Serviços
+  { yaw: 0.92, pitch: 0.46, ink: 1, grid: 0.6 }, // Sobre nós
+  { yaw: 0.78, pitch: 0.42, ink: 1, grid: 1 }, // Contato
 ];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -56,21 +35,44 @@ export function between(position: number, count: number) {
   return { from, to: from + 1, t: smooth(place - from) };
 }
 
-/** Estado do prédio em uma posição: 0 = hero, 1 = projetos… 4 = contato. */
+/** Câmera em uma posição: 0 = hero, 1 = projetos, 2 = serviços, 3 = sobre, 4 = contato. */
 export function stateAt(position: number): State {
   const { from, to, t } = between(position, STATES.length);
   const [a, b] = [STATES[from], STATES[to]];
-  const mix = (key: 'alpha' | 'focus') =>
-    Object.fromEntries(Object.entries(a[key]).map(([layer, value]) => [layer, lerp(value, b[key][layer as Layer], t)])) as Record<Layer, number>;
-  return {
-    spread: lerp(a.spread, b.spread, t),
-    lift: lerp(a.lift, b.lift, t),
-    yaw: lerp(a.yaw, b.yaw, t),
-    pitch: lerp(a.pitch, b.pitch, t),
-    ink: lerp(a.ink, b.ink, t),
-    alpha: mix('alpha'),
-    focus: mix('focus'),
-  };
+  return { yaw: lerp(a.yaw, b.yaw, t), pitch: lerp(a.pitch, b.pitch, t), ink: lerp(a.ink, b.ink, t), grid: lerp(a.grid, b.grid, t) };
+}
+
+/** Ponto da rolagem em que a obra chega a um certo avanço. */
+export interface Cue {
+  y: number;
+  build: number;
+}
+
+/**
+ * Liga a obra ao conteúdo: o prédio se recolhe em `leave` e cada grupo o leva até `until`,
+ * dividindo o avanço por igual entre os seus elementos (`spots`, em pixels de rolagem).
+ */
+export function createCues(leave: { from: number; to: number }, groups: { until: number; spots: number[] }[], end: number): Cue[] {
+  const cues: Cue[] = [{ y: leave.from, build: BUILD_END }, { y: leave.to, build: 0 }];
+  let built = 0;
+  for (const { until, spots } of groups) {
+    spots.forEach((spot, i) => {
+      const y = Math.max(cues[cues.length - 1].y, Math.min(end, spot));
+      cues.push({ y, build: built + ((until - built) * (i + 1)) / spots.length });
+    });
+    built = until;
+  }
+  return cues;
+}
+
+/** Avanço da obra, de 0 a BUILD_END, na rolagem `y`. */
+export function buildAt(cues: Cue[], y: number): number {
+  let last = cues[0];
+  for (const cue of cues) {
+    if (cue.y > y) return cue === last ? cue.build : lerp(last.build, cue.build, (y - last.y) / (cue.y - last.y));
+    last = cue;
+  }
+  return last.build;
 }
 
 export interface Anchor {
@@ -78,10 +80,7 @@ export interface Anchor {
   to: number;
 }
 
-/**
- * Trecho de rolagem de cada transição: começa quando a seção aponta na tela
- * e termina quando ela chega ao topo. Entre um trecho e outro, o estado fica parado.
- */
+/** Trecho de rolagem de cada transição: começa quando a seção aponta e termina quando chega ao topo. */
 export function createAnchors(tops: number[], viewport: number, end: number): Anchor[] {
   let previous = 0;
   return tops.map((top) => {

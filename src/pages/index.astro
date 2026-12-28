@@ -132,13 +132,6 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
     scroll-margin-top: 84px;
   }
   .section-heading { max-width: 780px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
-  /* Respiro para o prédio se abrir ao lado do título; no celular, abaixo dele. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js-enabled) :is(.projects-preview, .services-preview) .section-heading { display: flex; min-height: 62svh; flex-direction: column; justify-content: center; }
-    @media (max-width: 900px) {
-      :global(.js-enabled) :is(.projects-preview, .services-preview) .section-heading { min-height: 78svh; justify-content: flex-start; }
-    }
-  }
   .section-index { margin-bottom: .9rem; color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .13em; }
   .section-index span { color: var(--verth-accent); }
   .section-heading h2, .contact-copy h2 {
@@ -214,5 +207,20 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
     .contact-panel { gap: 1.25rem; padding: 1.25rem; }
     .contact-actions, .contact-action { width: 100%; }
     .contact-action { justify-content: space-between; white-space: normal; }
+  }
+
+  /* A obra se constrói no fundo: o conteúdo abre espaço para ela à direita ou, em telas estreitas, acima. */
+  @media (min-width: 901px) {
+    :global(.js-enabled) .preview-section:not(.contact-preview) .container:not(.about-layout) > * { max-width: 56%; }
+    :global(.js-enabled) .preview-section .section-heading h2 { font-size: clamp(2.1rem, 3.9vw, 3.4rem); }
+    :global(.js-enabled) .project-grid { grid-template-columns: 1fr; gap: clamp(1.5rem, 4vh, 2.5rem); }
+    :global(.js-enabled) .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :global(.js-enabled) .section-action { justify-content: flex-start; }
+    :global(.js-enabled) .about-preview .about-layout { grid-template-columns: minmax(0, 56%); gap: 2rem; }
+    :global(.js-enabled) .about-preview .about-photo-frame { justify-self: start; }
+    :global(.js-enabled) .contact-preview { padding-top: 58vh; }
+  }
+  @media (max-width: 900px) {
+    :global(.js-enabled) .preview-section { padding-top: 62vh; padding-top: 62svh; }
   }
 </style>

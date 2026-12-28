@@ -1,6 +1,6 @@
 import { createFlight, createRoute, distanceAt, lengthOf, trailAt, type Point } from './flight.ts';
-import { GROWTH, HEIGHT, createBuilding, type Piece, type Vec3 } from './geometry.ts';
-import { PACE, SPREAD, between, createAnchors, scrollPosition, smooth, stateAt, type Anchor, type State } from './states.ts';
+import { BUILD_GROWTH, CALLOUTS, GROWTH, HEIGHT, STEPS, createBuilding, type Piece, type Vec3 } from './geometry.ts';
+import { BUILD_END, PACE, between, buildAt, createAnchors, createCues, scrollPosition, smooth, stateAt, type Anchor, type Cue, type State } from './states.ts';
 
 interface Pose {
   x: number;
@@ -17,7 +17,17 @@ const VIOLET: Rgb = [123, 44, 191];
 const DISTANCE = 46;
 const FADE = 320;
 /** Opacidade das faces brancas que escondem as linhas de trás. */
-const FACE = 0.8;
+const FACE = 1;
+/** Distância, em unidades do prédio, de onde as peças chegam. */
+const DROP = 1.5;
+const SLIDE = 2.4;
+/** Quanto da obra cada grupo de cards constrói, de 0 a STEPS. */
+const GROUPS = [
+  { selector: '#projetos .interactive-card', until: 2 },
+  { selector: '#servicos .interactive-card', until: 4 },
+  { selector: '#sobre .about-pillar', until: STEPS },
+  { selector: '#contato .interactive-card', until: BUILD_END },
+];
 const LABEL_FONT = '500 10px "JetBrains Mono", Consolas, monospace';
 
 const css = ([r, g, b]: Rgb) => `rgb(${r}, ${g}, ${b})`;
@@ -36,6 +46,8 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
 
   const small = window.matchMedia('(max-width: 900px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const groups = GROUPS.map(({ selector, until }) => ({ until, cards: [...document.querySelectorAll<HTMLElement>(selector)] }));
+  const panel = document.querySelector<HTMLElement>('#contato .interactive-card');
   const sections = ['projetos', 'servicos', 'sobre', 'contato']
     .map((id) => document.getElementById(id))
     .filter((element): element is HTMLElement => element !== null);
@@ -50,8 +62,17 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
   let sway = 0;
   let docked = false;
   let dockedAt = 0;
+  /** Rolagem suavizada, em pixels; dela saem o enquadramento e o avanço da obra. */
   let scroll = 0;
   let anchors: Anchor[] = [];
+  let cues: Cue[] = [];
+  /** Cards por linha, com o ponto em que cada linha conclui a sua parte. */
+  let rows: { y: number; cards: HTMLElement[] }[] = [];
+  let active: HTMLElement[] = [];
+  /** Altura do painel de contato na tela com a página no fim. */
+  let panelRest = 0;
+  /** Faixas verticais da página ocupadas por conteúdo. */
+  let blocks: { top: number; bottom: number }[] = [];
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
   const resize = () => {
@@ -63,27 +84,75 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
 
-  /** Mede as seções só quando o layout muda, não a cada quadro. */
+  /** Mede as seções e os cards só quando o layout muda, não a cada quadro. */
   const measure = () => {
-    const tops = sections.map((element) => element.getBoundingClientRect().top + window.scrollY);
-    anchors = createAnchors(tops, window.innerHeight, document.documentElement.scrollHeight - window.innerHeight);
-  };
+    const viewport = window.innerHeight;
+    const end = document.documentElement.scrollHeight - viewport;
+    // offsetTop ignora o deslocamento da animação de entrada dos cards.
+    const topOf = (element: HTMLElement) => {
+      let top = 0;
+      for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+      return top;
+    };
+    const tops = sections.map(topOf);
+    anchors = createAnchors(tops, viewport, end);
+    blocks = sections.map((section) => {
+      const content = section.querySelector<HTMLElement>('.container') ?? section;
+      const top = topOf(content);
+      return { top, bottom: top + content.offsetHeight };
+    });
+    const leave = { from: viewport * 0.08, to: Math.max(viewport * 0.2, (tops[0] ?? viewport) - viewport * 0.5) };
 
-  /** 0 = hero, 1 = primeira seção, 2 = segunda… */
-  const scrollTarget = () => scrollPosition(anchors, window.scrollY);
+    panelRest = panel ? topOf(panel) - end : 0;
+    rows = [];
+    if (small.matches) {
+      // Em telas estreitas o conteúdo cobre a largura: a obra avança no respiro acima de cada seção.
+      cues = createCues(leave, groups.map(({ until }, i) => ({ until, spots: blocks[i] ? [blocks[i].top - viewport * 0.62] : [] })), end);
+      return;
+    }
+    cues = createCues(leave, groups.map(({ until, cards }) => ({
+      until,
+      spots: cards.map((card) => {
+        const y = topOf(card) + card.offsetHeight / 2 - viewport * 0.5;
+        const row = rows[rows.length - 1];
+        if (row && Math.abs(row.y - y) < 4) row.cards.push(card);
+        else rows.push({ y, cards: [card] });
+        return y;
+      }),
+    })), end);
+  };
 
   /** Enquadramento em cada seção; o comportamento do prédio fica em states.ts. */
   const poses = (mark: DOMRect): Pose[] => {
     const compact = small.matches;
-    const at = (x: number, y: number, size: number, mobileY: number, mobileSize: number, mobileFade = 1): Pose =>
-      ({ x: width * (compact ? 0.5 : x), y: height * (compact ? mobileY : y), size: height * (compact ? mobileSize : size), fade: compact ? mobileFade : 1 });
-    return [
-      { x: mark.left + mark.width / 2, y: mark.top + mark.height / 2, size: compact ? Math.min(height * 0.2, width * 0.44) : Math.min(height * 0.5, width * 0.32), fade: 1 },
-      at(0.77, 0.61, 0.335, 0.72, 0.2),
-      at(0.77, 0.56, 0.43, 0.7, 0.26),
-      at(0.76, 0.52, 0.5, 0.66, 0.26, 0.4),
-      at(0.75, 0.5, 0.5, 0.42, 0.3, 0.7),
-    ];
+    const at = (x: number, y: number, size: number, fade: number): Pose => ({ x: width * x, y: height * y, size, fade });
+    const start: Pose = {
+      x: mark.left + mark.width / 2,
+      y: mark.top + mark.height / 2 - (compact ? 0 : height * 0.02),
+      size: compact ? Math.min(height * 0.19, width * 0.4) : Math.min(height * 0.42, width * 0.26),
+      fade: 1,
+    };
+    // No fim, o painel de contato vira o terreno: o prédio pousa sobre ele e rola junto.
+    const ground = panel?.getBoundingClientRect();
+    const onPanel = (size: number, x: number, sink: number): Pose => ({ x: width * x, y: (ground?.top ?? height * 0.8) - size * sink, size, fade: 1 });
+    // Cabe inteiro entre o cabeçalho e o painel quando a página termina.
+    const room = Math.max(height * 0.2, (panelRest - 80) / 1.45);
+    if (compact) {
+      const size = Math.min(height * 0.27, width * 0.56);
+      const last = Math.min(size, room);
+      const rest = at(0.5, 0.36, size, 1);
+      return [start, rest, rest, rest, onPanel(last, 0.5, 0.66)];
+    }
+    const size = Math.min(height * 0.47, width * 0.27);
+    return [start, at(0.765, 0.5, size, 1), at(0.765, 0.5, size, 1), at(0.765, 0.5, size, 1), onPanel(Math.min(size, room), 0.5, 0.66)];
+  };
+
+  /** Em telas estreitas, clareia o prédio na proporção em que o conteúdo passa sobre ele. */
+  const openness = (pose: Pose) => {
+    if (!small.matches) return 1;
+    const [top, bottom] = [pose.y - pose.size * 0.7, pose.y + pose.size * 0.7];
+    const covered = blocks.reduce((sum, block) => sum + Math.max(0, Math.min(bottom, block.bottom - window.scrollY) - Math.max(top, block.top - window.scrollY)), 0);
+    return lerp(1, 0.22, smooth(clamp((covered / (bottom - top)) * 1.6)));
   };
 
   const poseAt = (list: Pose[], position: number): Pose => {
@@ -115,72 +184,125 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     });
   };
 
-  const drawBuilding = (pose: Pose, state: State, stage: number) => {
+  /**
+   * `build` é o avanço da obra na rolagem; `stage`, o da entrada na hero.
+   * Vale o menor dos dois, então rolar durante a entrada não causa salto.
+   */
+  const drawBuilding = (target: CanvasRenderingContext2D, pose: Pose, state: State, build: number, stage: number) => {
     const project = projector(pose, state);
-    const spread = state.spread * (small.matches ? 0.75 : 1);
 
-    const drawPiece = ({ layer, floor, faces, segments, born, stretch, label }: Piece) => {
-      const age = stage - born;
-      const alpha = state.alpha[layer];
-      if (age <= 0 || alpha < 0.01) return;
-      const grown = 1 - (1 - clamp(age / GROWTH)) ** 3;
-      const lift = layer === 'layer_fachada' ? state.lift : 0;
-      const low = SPREAD[floor] * spread + lift;
-      const high = stretch ? SPREAD[floor + 1] * spread : low;
-      let middle = -Infinity;
-      if (stretch) {
-        let [min, max] = [Infinity, -Infinity];
-        for (const { a, b } of segments) {
-          min = Math.min(min, a[1], b[1]);
-          max = Math.max(max, a[1], b[1]);
-        }
-        middle = (min + max) / 2;
-      }
-      const place = ([x, y, z]: Vec3) =>
-        project([x, y + (stretch ? (y > middle + 0.01 ? high : y < middle - 0.01 ? low : (low + high) / 2) : low), z]);
+    const drawPiece = (piece: Piece) => {
+      const { layer, faces, segments, motion, from: side, base, label } = piece;
+      const inScene = (build - piece.build) / BUILD_GROWTH;
+      const inEntrance = (stage - piece.born) / GROWTH;
+      const age = Math.min(inScene, inEntrance);
+      if (age <= 0) return;
+      const grown = 1 - (1 - clamp(age)) ** 3;
+      const away = 1 - grown;
+      const alpha = layer === 'layer_grid_cotas' ? state.grid : 1;
+      const arriving = motion === 'drop' || motion === 'slide' ? clamp(age * 2.5) : 1;
+
+      const place = ([x, y, z]: Vec3): Point => {
+        if (motion === 'grow') return project([x, base + (y - base) * grown, z]);
+        if (motion === 'drop') return project([x, y + DROP * away, z]);
+        if (motion === 'slide') return project(side === 'left' ? [x - SLIDE * away, y, z] : [x, y, z + SLIDE * away]);
+        return project([x, y, z]);
+      };
 
       if (faces.length) {
-        context.fillStyle = '#fff';
-        context.globalAlpha = FACE * alpha * grown;
-        context.beginPath();
+        target.fillStyle = '#fff';
+        target.globalAlpha = FACE * arriving;
         for (const face of faces) {
-          face.forEach((point, i) => (i ? context.lineTo(...place(point)) : context.moveTo(...place(point))));
-          context.closePath();
+          target.beginPath();
+          face.forEach((point, i) => (i ? target.lineTo(...place(point)) : target.moveTo(...place(point))));
+          target.fill('evenodd');
         }
-        context.fill();
       }
 
-      // Traço recém-desenhado nasce violeta e esfria até o carvão.
-      const heat = clamp(1 - age / 0.35);
-      const focus = state.focus[layer];
-      const accent = Math.max(focus, heat);
-      context.strokeStyle = tint(accent);
+      // Peça em movimento é violeta e esfria até o carvão depois de encaixar.
+      const heat = clamp(1 - (age - 1) * 0.9);
+      const accent = piece.accent ? 1 : heat;
+      target.strokeStyle = tint(accent);
+      if (piece.dashed) target.setLineDash([9, 3, 1.5, 3]);
       for (const tone of ['main', 'fine'] as const) {
-        context.lineWidth = tone === 'main' ? 1.1 : 0.8;
-        const strength = tone === 'main' ? lerp(0.5, 0.85, accent) : lerp(0.2, 0.38, accent);
-        context.globalAlpha = strength * alpha * state.ink * pose.fade;
-        context.beginPath();
+        target.lineWidth = tone === 'main' ? 1 : 0.75;
+        const strength = tone === 'main' ? lerp(0.56, 0.85, accent) : lerp(0.3, 0.5, accent);
+        target.globalAlpha = strength * alpha * arriving * state.ink * pose.fade;
+        target.beginPath();
         for (const { a, b, tone: own } of segments) {
           if (own !== tone) continue;
           const from = place(a);
           const to = place(b);
-          context.moveTo(...from);
-          context.lineTo(lerp(from[0], to[0], grown), lerp(from[1], to[1], grown));
+          target.moveTo(...from);
+          if (motion === 'draw') target.lineTo(lerp(from[0], to[0], grown), lerp(from[1], to[1], grown));
+          else target.lineTo(...to);
         }
-        context.stroke();
+        target.stroke();
+      }
+      if (piece.dashed) target.setLineDash([]);
+
+      // Linhas de encaixe entre o painel que chega e o seu lugar.
+      if (motion === 'slide' && grown < 0.98) {
+        target.setLineDash([3, 3]);
+        target.lineWidth = 0.7;
+        target.globalAlpha = 0.4 * arriving * state.ink * pose.fade;
+        target.beginPath();
+        for (const corner of [faces[0][2], faces[0][3]]) {
+          target.moveTo(...place(corner));
+          target.lineTo(...project(corner));
+        }
+        target.stroke();
+        target.setLineDash([]);
       }
 
-      if (label && pose.size > 260) {
-        context.fillStyle = tint(accent);
-        context.globalAlpha = 0.75 * alpha * grown * pose.fade;
-        context.fillText(label.text, ...place(label.at));
+      if (label && pose.size > 230) {
+        target.fillStyle = tint(accent);
+        target.globalAlpha = 0.75 * alpha * grown * pose.fade * state.ink;
+        target.fillText(label.text, ...place(label.at));
       }
     };
 
-    context.font = LABEL_FONT;
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
+    target.font = LABEL_FONT;
+    target.textAlign = 'center';
+    target.textBaseline = 'middle';
     building.forEach(drawPiece);
+    target.globalAlpha = 1;
+  };
+
+  /** Linha de chamada: liga o card que está construindo ao ponto da obra em que ele atua. */
+  const drawCallout = (pose: Pose, state: State, build: number) => {
+    const row = small.matches ? undefined : rows.find(({ y }) => y >= scroll - height * 0.12);
+    const box = row?.cards[row.cards.length - 1].getBoundingClientRect();
+    const inPanel = row?.cards[0] === panel;
+    // Aparece com o card e some antes de ele sair da tela.
+    const middle = box ? box.top + box.height / 2 : 0;
+    const strength = box && row?.cards[0].classList.contains('is-visible') && build > 0.02 && !inPanel ? smooth(clamp((height * 0.92 - middle) / (height * 0.14))) * smooth(clamp((middle - height * 0.2) / (height * 0.12))) : 0;
+    const next = strength > 0.4 && row ? row.cards : [];
+    if (next !== active && (next.length !== active.length || next[0] !== active[0])) {
+      active.forEach((card) => card.classList.remove('is-building'));
+      next.forEach((card) => card.classList.add('is-building'));
+      active = next;
+    }
+    if (!box || strength <= 0) return;
+
+    const step = Math.min(STEPS - 1, Math.floor(build));
+    const t = clamp(build - step);
+    const [a, b] = [CALLOUTS[step], CALLOUTS[step + 1]];
+    const [x, y] = projector(pose, state)([lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]);
+    const bend = lerp(box.right, x, 0.45);
+    context.strokeStyle = css(VIOLET);
+    context.fillStyle = css(VIOLET);
+    context.lineWidth = 1;
+    context.globalAlpha = 0.6 * strength;
+    context.beginPath();
+    context.moveTo(box.right, middle);
+    context.lineTo(bend, middle);
+    context.lineTo(x, y);
+    context.stroke();
+    context.globalAlpha = strength;
+    context.beginPath();
+    context.arc(x, y, 3, 0, Math.PI * 2);
+    context.fill();
     context.globalAlpha = 1;
   };
 
@@ -248,10 +370,13 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     const mark = logo.getBoundingClientRect();
     const still = reduced.matches;
     const stage = docked ? 3 : stageAt(clock);
-    const position = still ? 0 : scroll;
+    // Sem movimento, cada seção mostra a obra parada na sua etapa.
+    const position = still ? Math.round(scrollPosition(anchors, window.scrollY)) : scrollPosition(anchors, scroll);
+    const build = still ? [BUILD_END, 2, 4, BUILD_END, BUILD_END][position] : buildAt(cues, scroll);
     const pose = poseAt(poses(mark), position);
+    if (position > 0) pose.fade *= openness(pose);
     const state = stateAt(position);
-    const inHero = clamp(1 - scroll);
+    const inHero = clamp(1 - position);
     if (!still) {
       state.yaw += Math.sin(sway * 0.3) * 0.07 * inHero + pointer.x * 0.05;
       state.pitch += pointer.y * 0.03;
@@ -261,8 +386,9 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
       state.pitch = lerp(1.05, state.pitch, smooth(clamp((stage - 0.5) / 1.2)));
     }
     context.clearRect(0, 0, width, height);
-    drawBuilding(pose, state, docked ? 9 : stage);
-    clearBehindMark(mark, clamp(stage - 1) * clamp(1 - scroll * 2));
+    drawBuilding(context, pose, state, build, docked ? 9 : stage);
+    if (!still && docked) drawCallout(pose, state, build);
+    clearBehindMark(mark, clamp(stage - 1) * clamp(1 - position * 2));
     if (!docked) drawArcs(pose, state, stage, 1);
     else if (now - dockedAt < FADE) drawArcs(pose, state, 3, 1 - (now - dockedAt) / FADE);
   };
@@ -271,15 +397,15 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
     frame = 0;
     const elapsed = previous ? Math.min((now - previous) / 1000, 0.05) : 0;
     previous = now;
-    const target = scrollTarget();
+    const target = window.scrollY;
     // Rolar antes do fim acelera a entrada em vez de cortá-la.
-    if (!docked) clock += elapsed * (target > 0.05 ? PACE.hurry : 1);
+    if (!docked) clock += elapsed * (target > 40 ? PACE.hurry : 1);
     else sway += elapsed;
 
     const ease = 1 - Math.exp(-elapsed * 9);
     scroll += (target - scroll) * ease;
     // Encaixa no valor exato para que ida e volta terminem no mesmo desenho.
-    if (Math.abs(target - scroll) < 0.0005) scroll = target;
+    if (Math.abs(target - scroll) < 0.3) scroll = target;
     pointer.x += (pointer.tx - pointer.x) * ease * 0.5;
     pointer.y += (pointer.ty - pointer.y) * ease * 0.5;
 
@@ -288,7 +414,7 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
 
     const moving = scroll !== target
       || Math.abs(pointer.tx - pointer.x) + Math.abs(pointer.ty - pointer.y) > 0.002;
-    if (!docked || now - dockedAt < FADE || moving || scroll < 1) wake();
+    if (!docked || now - dockedAt < FADE || moving || scroll < height) wake();
     else previous = 0;
   };
 
@@ -300,7 +426,7 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', () => { resize(); measure(); wake(); }, { passive: true });
   new ResizeObserver(() => { measure(); wake(); }).observe(document.body);
-  small.addEventListener('change', () => { building = createBuilding(!small.matches); wake(); });
+  small.addEventListener('change', () => { building = createBuilding(!small.matches); measure(); wake(); });
   reduced.addEventListener('change', () => { finish(-FADE); previous = 0; wake(); });
   document.addEventListener('visibilitychange', () => { previous = 0; wake(); });
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -313,8 +439,9 @@ export function startBuilding(canvas: HTMLCanvasElement, hero: HTMLElement, logo
 
   resize();
   measure();
-  scroll = scrollTarget();
-  if (reduced.matches || scroll > 0.35) finish(-FADE);
+
+  scroll = window.scrollY;
+  if (reduced.matches || scroll > height * 0.3) finish(-FADE);
   // As fontes mudam a altura do texto e, com ela, a posição do logo.
   void document.fonts.ready.then(wake);
 }

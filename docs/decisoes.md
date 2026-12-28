@@ -19,7 +19,9 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 | D-013 | Usar projetos e textos fictícios durante o desenvolvimento. | Provisória | Conteúdo sinalizado como demonstrativo; substituir por material aprovado antes de publicar (D-011). |
 | D-014 | Fundo branco `#FFFFFF`, com logo e arcos em carvão e violeta conforme o arquivo do cliente. | Aprovada | Substitui o off-white de D-012; `#EAEAEA` fica só como apoio. |
 | D-015 | Hero com prédio 3D montado pelos arcos da marca, que continua atrás das seções da home. | Aprovada | Canvas próprio, sem biblioteca; estático com movimento reduzido. |
-| D-016 | Edifício em L com sete camadas, montado em cascata pelos arcos e desmontado conforme a rolagem. | Aprovada | Evolui D-015 no mesmo canvas, sem biblioteca; Projetos e Serviços ganham respiro no título. |
+| D-016 | Edifício em L com sete camadas, montado em cascata pelos arcos e desmontado conforme a rolagem. | Substituída por D-017 na rolagem | Evolui D-015 no mesmo canvas, sem biblioteca; Projetos e Serviços ganham respiro no título. |
+| D-017 | Cena fixa após a hero em que a rolagem constrói o edifício em cinco etapas, da fundação à obra pronta. | Substituída por D-018 | Guiada pelas imagens do usuário e redesenhada no canvas; substitui a vista explodida e o respiro nos títulos. |
+| D-018 | A obra se constrói no fundo da home conforme a rolagem, sem tela de etapas: cada card conclui uma parte do prédio e se liga a ela por uma linha de chamada. | Aprovada | Pedido do usuário; o conteúdo ocupa a coluna esquerda no desktop e ganha respiro acima de cada seção em telas de até 900 px, para o prédio aparecer. O visual do prédio e dos cards não muda. |
 
 ## Modelo para novas decisões
 
