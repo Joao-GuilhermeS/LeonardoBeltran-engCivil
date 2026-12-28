@@ -19,6 +19,7 @@ Registre aqui escolhas que afetam escopo, implementação, custos, conteúdo ou 
 | D-013 | Usar projetos e textos fictícios durante o desenvolvimento. | Provisória | Conteúdo sinalizado como demonstrativo; substituir por material aprovado antes de publicar (D-011). |
 | D-014 | Fundo branco `#FFFFFF`, com logo e arcos em carvão e violeta conforme o arquivo do cliente. | Aprovada | Substitui o off-white de D-012; `#EAEAEA` fica só como apoio. |
 | D-015 | Hero com prédio 3D montado pelos arcos da marca, que continua atrás das seções da home. | Aprovada | Canvas próprio, sem biblioteca; estático com movimento reduzido. |
+| D-016 | Edifício em L com sete camadas, montado em cascata pelos arcos e desmontado conforme a rolagem. | Aprovada | Evolui D-015 no mesmo canvas, sem biblioteca; Projetos e Serviços ganham respiro no título. |
 
 ## Modelo para novas decisões
 

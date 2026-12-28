@@ -46,7 +46,7 @@ Os valores intermediários dos exemplos são tratamento de interface, não ponto
 - Direção visual: engenharia contemporânea, precisa e editorial; usar branco, violeta e áreas de respiro.
 - Navbar enxuta inspirada na hierarquia da Linear: marca, categorias principais e CTA secundário contornado.
 - Cabeçalho fixo com vidro branco (`rgba(255, 255, 255, 0.85)`), desfoque de 14px, raio de 14px, sombra suave e CTA contornado em violeta.
-- Hero explica VERTH em uma frase, com ação para explorar serviços e ação para conversar; os dois arcos percorrem uma planta baixa, erguem um prédio 3D em linhas e estacionam sob o nome. O prédio continua, suave, atrás das seções da home (`src/scripts/building/`).
+- Hero explica VERTH em uma frase, com ação para explorar serviços e ação para conversar; os dois arcos percorrem a planta, um edifício em L se monta em cascata e os arcos estacionam sob o nome. Com a rolagem, o edifício se abre em Projetos, expõe a estrutura em Serviços e se fecha até Contato. Ajustes de cada seção em `src/scripts/building/states.ts`.
 - Arcos: superior de carvão a violeta; inferior de violeta a carvão. Não usar lilás no logo.
 - Movimento de cursor e parallax devem ter limites pequenos e ser desativados com `prefers-reduced-motion`; em toque, a arte permanece estática e legível.
 - Catálogo organizado por categoria/serviço; cada item conduz ao WhatsApp do engenheiro com o nome do serviço pré-preenchido.

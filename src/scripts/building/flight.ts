@@ -22,9 +22,10 @@ function spline(points: Vec3[], steps: number): Vec3[] {
 /** Trecho 3D de cada arco: percorre a planta e sobe em hélice. O último ponto é o topo. */
 export function createRoute(index: number): Vec3[] {
   const start = index * Math.PI;
-  const plan: Vec3[] = index === 0
-    ? [[-20, 0, 8], [-11, 0, 6.4], [-4, 0, 3.4], [3, 0, 3.6], [ORBIT.x, 0, 0]]
-    : [[-20, 0, -7], [-4, 0, -8], [10, 0, -5.5], [3, 0, -2.6], [-4, 0, -3.6], [-ORBIT.x, 0, 0]];
+  // Um arco entra pela frente e o outro, espelhado, pelo fundo; ambos já chegam tangentes à hélice.
+  const side = index === 0 ? 1 : -1;
+  const plan = [[-20, 8], [-11, 7.6], [-4, 7.1], [1.5, 6.3], [ORBIT.x * Math.cos(0.6), ORBIT.z * Math.sin(0.6)], [ORBIT.x, 0]]
+    .map(([x, z]): Vec3 => [x * side, 0, z * side]);
   const rise = Array.from({ length: RISE_STEPS + 1 }, (_, step): Vec3 => {
     const u = step / RISE_STEPS;
     const angle = start - 2 * Math.PI * TURNS * u;
