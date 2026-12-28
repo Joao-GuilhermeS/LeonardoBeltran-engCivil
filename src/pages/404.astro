@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Página não encontrada | ${site.name}`} description="O endereço acessado não existe no site da VERTH." noindex>
+  <Header />
+  <main id="conteudo" class="not-found">
+    <div class="container">
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado ou sido digitado com erro. Volte à Home ou veja os serviços da {site.name}.</p>
+      <div class="not-found-actions">
+        <a class="primary" href="/">Ir para a Home</a>
+        <a href="/servicos/">Ver serviços</a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found { display: flex; min-height: 100svh; align-items: center; padding: calc(var(--header-height) + 3rem) 0 4rem; }
+  h1 { max-width: 760px; margin-bottom: 1rem; font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
+  p { max-width: 560px; margin-bottom: 1.75rem; color: var(--verth-muted); }
+  .not-found-actions { display: flex; flex-wrap: wrap; gap: .85rem; }
+  .not-found-actions a { display: inline-flex; min-height: 48px; align-items: center; padding: .7rem 1.1rem; border: 1px solid var(--verth-line-strong); border-radius: 9999px; font-size: .88rem; font-weight: 550; }
+  .not-found-actions .primary { border-color: transparent; background: var(--verth-purple); color: #fff; }
+</style>
