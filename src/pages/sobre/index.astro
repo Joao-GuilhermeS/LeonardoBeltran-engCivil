@@ -30,26 +30,26 @@ import { site } from '../../data/site';
 </BaseLayout>
 
 <style>
-  .about-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 3rem) 0 5rem; background: radial-gradient(ellipse at 82% 26%, rgb(123 44 191 / 12%), transparent 35%), var(--verth-carbon); }
+  .about-page { min-height: 100vh; padding: calc(var(--header-height, 72px) + 3rem) 0 5rem; background: radial-gradient(ellipse at 82% 26%, rgb(123 44 191 / 12%), transparent 35%), var(--verth-bg); }
   .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); align-items: center; gap: clamp(2rem, 7vw, 6rem); }
   .back-home { display: inline-flex; min-height: 44px; align-items: center; margin-bottom: 2rem; color: var(--verth-muted); font-size: .85rem; }
   .eyebrow { color: var(--verth-muted); font: 500 .7rem/1.5 var(--font-mono); letter-spacing: .14em; }
-  .eyebrow span, .pillars article > span { color: var(--verth-lilac); }
+  .eyebrow span, .pillars article > span { color: var(--verth-accent); }
   h1 { max-width: 760px; margin: 0 0 1rem; font-size: clamp(2.7rem, 5.7vw, 4.8rem); font-weight: 550; letter-spacing: -.045em; line-height: 1.06; }
   .intro { color: var(--verth-muted); }
   .pending { margin: 1.5rem 0; padding: .9rem 1rem; border: 1px solid var(--verth-line); border-radius: 8px; color: var(--verth-subtle); font-size: .78rem; }
   .pillars { display: grid; gap: .65rem; }
-  .pillars article { padding: 1rem; border-radius: 10px; background: rgb(255 255 255 / 2%); }
+  .pillars article { padding: 1rem; border-radius: 10px; background: var(--verth-card); box-shadow: var(--verth-card-shadow); }
   .pillars article > span { font: 500 .65rem/1.4 var(--font-mono); }
   .pillars h2 { margin: .25rem 0; font-size: .95rem; font-weight: 550; }
   .pillars p { margin: 0; color: var(--verth-muted); font-size: .82rem; }
   .contact-link { display: inline-flex; min-height: 48px; align-items: center; gap: .65rem; margin-top: 1rem; }
-  .contact-link span { color: var(--verth-lilac); }
-  .portrait { width: min(100%, 430px); justify-self: end; overflow: hidden; padding: .6rem; border-radius: 12px; background: rgb(255 255 255 / 2%); }
-  .portrait > div { position: relative; display: flex; aspect-ratio: 4 / 5; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: radial-gradient(ellipse at 50% 35%, rgb(123 44 191 / 24%), transparent 55%), linear-gradient(145deg, #202024, #141416); }
+  .contact-link span { color: var(--verth-accent); }
+  .portrait { width: min(100%, 430px); justify-self: end; overflow: hidden; padding: .6rem; border-radius: 12px; background: var(--verth-card); box-shadow: var(--verth-card-shadow); }
+  .portrait > div { position: relative; display: flex; aspect-ratio: 4 / 5; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: var(--verth-portrait); }
   .portrait b { position: absolute; top: 1rem; left: 1rem; color: var(--verth-muted); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .12em; }
-  .portrait b i { color: var(--verth-lilac); font-style: normal; }
-  .portrait svg { width: 76%; color: var(--verth-lilac); opacity: .65; }
+  .portrait b i { color: var(--verth-accent); font-style: normal; }
+  .portrait svg { width: 76%; color: var(--verth-accent); opacity: .65; }
   .portrait span { position: absolute; bottom: 1rem; color: var(--verth-muted); font-size: .75rem; }
   .portrait figcaption { padding: .75rem .35rem .2rem; color: var(--verth-subtle); font: 500 .62rem/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
   @media (max-width: 760px) { .about-layout { grid-template-columns: 1fr; } .portrait { justify-self: center; } }
