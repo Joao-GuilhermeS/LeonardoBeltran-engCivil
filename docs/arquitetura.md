@@ -30,7 +30,7 @@ O site usa Astro para gerar páginas estáticas e TypeScript/CSS para os dados e
 
 `site` centraliza conteúdo geral, textos da Home e previews, além de `whatsappNumber`, `contactMessage` e `contactFallback`.
 
-`createWhatsAppLink(message)` transforma o telefone configurado em dígitos e cria um link `wa.me` com a mensagem codificada. Se o telefone estiver vazio, retorna `null`. `contactLink(message)` fornece o fallback `/#contato` enquanto o número aguarda validação.
+`createWhatsAppLink(message)` transforma o telefone configurado em dígitos e cria um link `wa.me` com a mensagem codificada. Se o telefone estiver vazio, retorna `null`. `contactLink(message)` fornece o fallback `/contato/` enquanto o número aguarda validação.
 
 `serviceCategories` contém seis exemplos provisórios. `serviceWhatsAppLink(service)` já prepara uma mensagem contextual, usada na página de Serviços. `projetos.ts` contém três projetos fictícios de teste; nenhum projeto real é mostrado.
 

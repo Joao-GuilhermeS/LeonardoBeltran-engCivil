@@ -7,7 +7,7 @@ Este documento descreve o que está implementado no código, como as partes se c
 - **Produto:** site institucional da VERTH, startup de engenharia civil.
 - **Tecnologia:** Astro estático, TypeScript e CSS nativo. Não há backend, banco de dados ou CMS.
 - **Estado:** base visual e rotas estruturais da v0.1.0 em desenvolvimento. O conteúdo comercial, WhatsApp e portfólio ainda dependem de validação.
-- **Conversão:** quando o número estiver configurado, os links podem abrir o WhatsApp com mensagem contextual. Enquanto isso, apontam para a seção provisória de contato na Home.
+- **Conversão:** quando o número estiver configurado, os links podem abrir o WhatsApp com mensagem contextual. Enquanto isso, apontam para a página de Contato, que informa que o canal está pendente.
 - **Qualidade:** a estrutura inclui recursos de acessibilidade e movimento reduzido, mas ainda falta uma revisão visual, responsiva, de acessibilidade e de build antes de considerar a versão validada.
 
 ## Páginas disponíveis
@@ -40,7 +40,7 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 
 - `whatsappNumber` está vazio até o cliente fornecer o telefone público com DDI e DDD.
 - `createWhatsAppLink(message)` remove caracteres não numéricos do telefone e retorna um link `wa.me` codificado. Sem telefone, retorna `null`.
-- `contactLink(message)` usa o link do WhatsApp quando possível; caso contrário, retorna `/#contato`, levando a pessoa da página atual ao aviso provisório na Home.
+- `contactLink(message)` usa o link do WhatsApp quando possível; caso contrário, retorna `/contato/`, que avisa que o canal ainda será ativado e aponta para os serviços.
 - `serviceCategories` contém seis exemplos de serviços e `serviceWhatsAppLink(service)` gera mensagens com o nome do serviço. O catálogo aparece na Home e na página de Serviços.
 - `projetos.ts` contém três projetos fictícios com ilustrações. Não há imagens de obras aprovadas no diretório público.
 - `email` e `location` também estão vazios.
@@ -62,7 +62,7 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 - Hero com entrada escalonada, aurora violeta, desenho técnico, spotlight, perspectiva e parallax com respeito a movimento reduzido.
 - Rotas iniciais para Home, Projetos, Serviços, Sobre nós e Contato.
 - Previews estruturais das quatro áreas secundárias na Home, todos equipados com scroll reveal.
-- Fallback de contato que funciona a partir das páginas internas e retorna à seção `#contato` da Home.
+- Fallback de contato que leva todas as páginas a `/contato/` enquanto não há número de WhatsApp.
 
 ## O que falta
 

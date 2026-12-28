@@ -3,7 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { projetos } from '../../data/projetos';
-import { site } from '../../data/site';
+import { contactLink, site } from '../../data/site';
+
+const contactHref = contactLink(site.contactMessage);
+const hasWhatsApp = contactHref !== site.contactFallback;
 ---
 
 <BaseLayout title={`Projetos | ${site.name}`} description={site.projectPreviewDescription}>
@@ -20,7 +23,7 @@ import { site } from '../../data/site';
       <div class="projects-grid">
         {projetos.map((projeto, index) => <ProjectCard projeto={projeto} delay={index * 80} />)}
       </div>
-      <a class="contact-link" href="/#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+      <a class="contact-link" href={contactHref} target={hasWhatsApp ? '_blank' : undefined} rel={hasWhatsApp ? 'noreferrer' : undefined}>Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 </BaseLayout>

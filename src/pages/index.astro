@@ -8,8 +8,8 @@ import { servicos } from '../data/servicos';
 import { createWhatsAppLink, site } from '../data/site';
 
 const whatsappHref = createWhatsAppLink(site.contactMessage);
-const contactHref = whatsappHref ?? '/contato/';
-const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de contato';
+const contactHref = whatsappHref ?? site.contactFallback;
+const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver página de contato';
 ---
 
 <BaseLayout title="VERTH | Engenharia Civil" description={site.description}>
@@ -42,7 +42,7 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
         <header class="section-heading" data-reveal>
           <p class="section-index">02 <span>//</span> SERVIÇOS</p>
           <h2 id="services-title">Engenharia para cada etapa.</h2>
-          <p>Do primeiro estudo à entrega, apoio técnico para decidir com segurança e construir com previsibilidade.</p>
+          <p>Do primeiro estudo à entrega, apoio técnico para decidir com segurança e construir com previsibilidade. Exemplos iniciais, sujeitos à confirmação do engenheiro.</p>
         </header>
 
         <div class="service-grid">
@@ -106,13 +106,13 @@ const contactLabel = whatsappHref ? 'Conversar pelo WhatsApp' : 'Ver opções de
         <div class="contact-copy" data-reveal>
           <p class="section-index">04 <span>//</span> CONTATO</p>
           <h2 id="contact-title">Vamos conversar sobre o seu projeto.</h2>
-          <p>Conte à VERTH o que você precisa e receba orientação sobre os próximos passos.</p>
+          <p>{whatsappHref ? 'Conte à VERTH o que você precisa e receba orientação sobre os próximos passos.' : 'O canal direto será ativado assim que os dados de contato forem confirmados.'}</p>
         </div>
         <div class="contact-actions" data-reveal data-reveal-delay="120">
           <a class="contact-action" href={contactHref} target={whatsappHref ? '_blank' : undefined} rel={whatsappHref ? 'noreferrer' : undefined}>
-            {contactLabel}<span aria-hidden="true">↗</span>
+            {contactLabel}<span aria-hidden="true">{whatsappHref ? '↗' : '→'}</span>
           </a>
-          <a class="contact-secondary" href="/contato/">Página de contato</a>
+          {whatsappHref && <a class="contact-secondary" href="/contato/">Página de contato</a>}
         </div>
         {!whatsappHref && <p class="contact-status" id="contact-status" role="status">{site.contactPendingLabel}</p>}
       </div>
