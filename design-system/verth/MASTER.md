@@ -6,6 +6,7 @@
 - Design compartilhado no Canva: VERTH, duas páginas, texto rasterizado; consultado pelo conector Canva.
 - O vetor contém duas sequências de degradê horizontal com 255 pontos. A leitura dos extremos dá carvão `#1A1A1A` e violeta `#7B2CBF`; há também um brilho violeta sobre fundo carvão.
 - O SVG entregue traz retângulos de fundo branco/cinza e não se integra ao cabeçalho. O header usa um wordmark responsivo com dois arcos em degradê inspirado na assinatura original; o arquivo recebido permanece intacto em `public/images/brand/VERTH.svg`.
+- Navbar: alinhada à grade da página, sem cápsula, vidro ou brilho. Item ativo marcado pelo arco da marca; ação principal em `--verth-purple` sólido. Até 860 px, os links ficam em um painel branco opaco que fecha com Esc, toque fora ou ao sair pelo teclado.
 - O arquivo não declara de forma legível uma família tipográfica. Tratar tipografia abaixo como escolha de interface, não como fonte oficial da marca.
 
 ## Paleta
