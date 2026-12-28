@@ -156,7 +156,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     align-items: center;
     overflow: hidden;
     isolation: isolate;
-    padding: 0 24px;
+    padding: 0 var(--gutter);
     background: transparent;
   }
   .hero::after { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: clamp(120px, 20vh, 210px); background: linear-gradient(to bottom, transparent, var(--verth-bg)); content: ''; pointer-events: none; }
@@ -164,7 +164,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     position: relative;
     z-index: 2;
     display: grid;
-    width: min(100%, 1200px);
+    width: min(100%, var(--container));
     min-height: 0;
     grid-template-columns: 1.15fr .85fr;
     grid-template-areas: 'copy brand';
@@ -186,7 +186,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
   .hero-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .75rem; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: 9999px; font-size: .87rem; font-weight: 550; }
   .hero-button svg { width: 18px; height: 18px; }
-  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #9d4edd, #7b2cbf); box-shadow: 0 8px 28px rgb(123 44 191 / 30%); }
+  .hero-button-primary { color: #fff; background: linear-gradient(135deg, #8f3fd1, #7b2cbf); box-shadow: 0 8px 28px rgb(123 44 191 / 30%); }
   .hero-button-secondary { border-color: var(--verth-line-strong); color: var(--verth-text); background: rgb(255 255 255 / 70%); }
   .hero-footnote { margin: 1.3rem 0 0; color: var(--verth-subtle); font-size: .78rem; }
   .hero-footnote span { color: var(--verth-text); }

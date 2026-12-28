@@ -32,7 +32,8 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 - [`src/components/PagePreview.astro`](../src/components/PagePreview.astro) fornece o layout da página de Contato.
 - [`src/pages/index.astro`](../src/pages/index.astro) monta Header, Hero e os quatro previews com IDs para navegação interna e teste do reveal.
 - `src/pages/{projetos,servicos,sobre,contato}/index.astro` fornece as rotas próprias e passa os textos correspondentes ao componente `PagePreview`.
-- `src/components/SiteFooter.astro` existe como componente, mas ainda não é incluído nas páginas; o rodapé pertence a uma etapa futura.
+- `src/components/SiteFooter.astro` é o rodapé, incluído em todas as páginas pelo `BaseLayout`.
+- `src/pages/404.astro` é a página exibida para endereços inexistentes.
 
 ### Dados editáveis e contato
 
@@ -83,11 +84,9 @@ Cada item principal da navegação abre uma rota própria. A Home também conté
 
 ### Revisão técnica e publicação
 
-- Executar o build do Astro e corrigir erros antes de aprovar a release.
 - Conferir as cinco rotas, links, âncoras, estados do menu e CTA do WhatsApp em desktop e mobile.
 - Revisar tamanhos de tela de 320 px a ultrawide, incluindo overflow horizontal e menu.
 - Fazer auditoria de contraste, teclado, leitor de tela, alvos touch, texto alternativo e movimento reduzido.
-- Revisar o uso de fontes externas do Google Fonts e medir o impacto de desempenho.
 - Alinhar `package.json` com a versão de release aprovada (o valor atual informado é `0.0.1`).
 - Definir metadados sociais, imagem de compartilhamento, domínio, hospedagem, titularidade e responsável por custos.
 - Obter aprovação final do engenheiro antes da publicação.
@@ -122,4 +121,4 @@ Para editar textos, links ou telefone, atualizar `src/data/site.ts`. Para ajusta
 
 ## Observação sobre validação
 
-Esta documentação descreve a estrutura encontrada no código-fonte. Ela não confirma que o site já passou por build, testes automatizados, auditoria de acessibilidade ou revisão visual em navegadores. Essas verificações seguem pendentes antes da validação da v0.1.0.
+Esta documentação descreve a estrutura encontrada no código-fonte. O build, a verificação automática de acessibilidade e a conferência visual foram feitos apenas no Chromium. Outros navegadores, aparelhos reais e leitor de tela seguem pendentes antes da validação da v0.1.0.

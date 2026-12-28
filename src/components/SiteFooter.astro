@@ -1,11 +1,27 @@
 ---
-import { site } from '../data/site';
+import { navigation, site } from '../data/site';
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <a class="footer-brand" href="#inicio" aria-label="VERTH — voltar ao início">VERTH<span aria-hidden="true">.</span></a>
-    <p>Uma iniciativa de {site.engineer} · Engenharia civil</p>
-    <a class="back-top" href="#inicio">Voltar ao início</a>
+    <div>
+      <a class="footer-brand" href="/" aria-label={`${site.name}, ir para a Home`}>{site.name}</a>
+      <p>Uma iniciativa de {site.engineer}, engenharia civil.</p>
+    </div>
+    <nav aria-label="Navegação do rodapé">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="back-top" href="#top">Voltar ao início</a>
   </div>
 </footer>
+
+<style>
+  .site-footer { position: relative; z-index: 1; border-top: 1px solid var(--verth-line); background: var(--verth-bg-alt); }
+  .footer-inner { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1rem clamp(1.5rem, 4vw, 3.5rem); padding-block: 2rem; }
+  .footer-inner a { display: inline-flex; min-height: 44px; align-items: center; color: var(--verth-muted); font-size: .88rem; }
+  .footer-inner a:hover { color: var(--verth-text); }
+  .footer-inner .footer-brand { color: var(--verth-text); font-size: 1.05rem; font-weight: 650; }
+  .footer-inner p { margin: 0; color: var(--verth-muted); font-size: .82rem; }
+  .footer-inner nav { display: flex; flex-wrap: wrap; column-gap: 1.35rem; }
+  @media (max-width: 980px) { .footer-inner { grid-template-columns: 1fr; justify-items: start; } }
+</style>

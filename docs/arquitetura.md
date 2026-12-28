@@ -23,7 +23,7 @@ O site usa Astro para gerar páginas estáticas e TypeScript/CSS para os dados e
 - `src/data/site.ts`: textos, destinos da navegação, número do WhatsApp, mensagens, categorias provisórias e coleção de projetos.
 - `src/styles/tokens.css`: tokens de identidade, tipografia, espaçamentos, movimento e utilitário de reveal.
 - `src/styles/global.css`: estilos globais, container, foco, skip link e rolagem.
-- `src/components/SiteFooter.astro`: componente disponível para uso futuro; ainda não está montado nas páginas.
+- `src/components/SiteFooter.astro`: rodapé com navegação, montado em todas as páginas pelo `BaseLayout`.
 - `public/images/brand/VERTH.svg`: ativo original da marca. O Header usa um wordmark vetorial inline em degradê violeta, adaptado ao fundo claro.
 
 ## Dados e links de contato
@@ -45,7 +45,7 @@ O site usa Astro para gerar páginas estáticas e TypeScript/CSS para os dados e
 
 ## Estilos e recursos externos
 
-As cores e fontes usam tokens em `tokens.css`. Inter e JetBrains Mono são carregadas pelo Google Fonts no layout. Essa dependência deve ser revisada em relação à privacidade, disponibilidade e desempenho antes do lançamento.
+As cores e fontes usam tokens em `tokens.css`. Inter e JetBrains Mono são servidas pelo próprio site, via pacotes `@fontsource-variable`, sem requisições ao Google Fonts.
 
 O projeto não adiciona framework de UI ou integração de dados. O JavaScript de cliente serve apenas ao scroll reveal, estado da rota, menu mobile e efeitos da Hero.
 

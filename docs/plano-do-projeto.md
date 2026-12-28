@@ -15,28 +15,29 @@ As rotas de Projetos, Serviços, Sobre nós e Contato ainda são previews. A nav
 - [x] Hero com iluminação, arte técnica, spotlight, tilt e parallax.
 - [x] Scroll reveal reaproveitável com atraso escalonado.
 - [x] Previews e rotas estruturais para as páginas do site.
-- [ ] Revisar em navegadores e tamanhos de tela.
-- [ ] Executar build e corrigir eventuais problemas.
-- [ ] Revisar acessibilidade e desempenho.
+- [ ] Revisar em navegadores e tamanhos de tela. Chromium conferido de 320 a 1920 px; faltam Safari, Firefox e aparelhos reais.
+- [x] Executar build e corrigir eventuais problemas.
+- [ ] Revisar acessibilidade e desempenho. Verificação automática e contraste conferidos; falta teste manual com leitor de tela.
 - [ ] Validar conteúdo visual da v0.1.0 com o cliente.
 
 ### v0.2.0 — Projetos
 
 - [ ] Inserir projetos e imagens autorizadas.
 - [ ] Adicionar fichas técnicas aprovadas.
-- [ ] Implementar tratamento em escala de cinza com cor em hover/foco; mostrar cor por padrão em touch.
+- [x] Implementar tratamento em escala de cinza com cor em hover/foco; mostrar cor por padrão em touch.
 
 ### v0.3.0 — Serviços
 
 - [ ] Validar os seis exemplos atuais ou substituir/remover categorias.
 - [ ] Apresentar descrições e diferenciais técnicos aprovados.
-- [ ] Ligar cada serviço a uma mensagem contextual de WhatsApp/Contato.
+- [ ] Ligar cada serviço a uma mensagem contextual de WhatsApp/Contato. Código pronto; aguarda o número.
 
 ### v0.4.0 — Sobre, Contato e lançamento
 
 - [ ] Publicar perfil aprovado do engenheiro e informações da startup.
-- [ ] Finalizar canal de contato e rodapé.
-- [ ] Completar metadados, Open Graph e imagem de compartilhamento.
+- [x] Incluir rodapé e página 404.
+- [ ] Finalizar canal de contato.
+- [ ] Completar metadados, Open Graph e imagem de compartilhamento. Título e descrição prontos; URL e imagem aguardam o domínio.
 - [ ] Fazer auditoria final de conteúdo, acessibilidade, responsividade e performance.
 - [ ] Definir hospedagem, domínio e responsável por custos; publicar após aprovação.
 

@@ -23,7 +23,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     </nav>
 
     <details class="mobile-menu">
-      <summary aria-label="Abrir navegação" aria-expanded="false">Menu</summary>
+      <summary aria-expanded="false">Menu</summary>
       <nav aria-label="Navegação móvel">
         {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
       </nav>
@@ -50,14 +50,12 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
 
   mobileMenu?.addEventListener('toggle', () => {
     menuSummary?.setAttribute('aria-expanded', String(mobileMenu.open));
-    menuSummary?.setAttribute('aria-label', mobileMenu.open ? 'Fechar navegação' : 'Abrir navegação');
   }, { passive: true });
 
   mobileMenu?.querySelectorAll<HTMLAnchorElement>('nav a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu.open = false;
       menuSummary?.setAttribute('aria-expanded', 'false');
-      menuSummary?.setAttribute('aria-label', 'Abrir navegação');
     }, { passive: true });
   });
 </script>
@@ -141,7 +139,7 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
   @media (max-width: 980px) {
     .header-inner { gap: .5rem; }
     .main-nav { display: none; }
-    .mobile-menu { position: relative; display: block; grid-column: 2; justify-self: center; }
+    .mobile-menu { display: block; grid-column: 2; justify-self: center; }
     .mobile-menu summary {
       display: flex;
       min-height: 44px;
@@ -165,10 +163,10 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     }
     .mobile-menu nav {
       position: absolute;
-      top: calc(100% + .65rem);
+      top: calc(100% + .5rem);
       right: 0;
+      width: min(100%, 360px);
       display: grid;
-      min-width: 180px;
       gap: .15rem;
       padding: .55rem;
       border: 1px solid var(--verth-line);
@@ -188,10 +186,11 @@ const hasWhatsApp = contactHref.startsWith('https://wa.me/');
     .brand-cluster { gap: .45rem; }
     .brand-detail { display: none; }
     .site-header { padding-inline: 12px; }
-    .header-cta { gap: .2rem; padding: 6px 6px; font-size: .65rem; }
+    .header-cta { gap: .2rem; padding: 6px 10px; font-size: .75rem; }
     .header-cta svg { width: 14px; flex: none; }
     .logo-target { width: 68px; }
   }
+  @media (max-width: 360px) { .header-cta svg { display: none; } }
 
   @media (prefers-reduced-motion: reduce) {
     .main-nav a, .mobile-menu nav a, .header-cta { transition: none; }
